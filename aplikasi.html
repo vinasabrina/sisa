@@ -1651,7 +1651,7 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
     <div class="side-bawah">
       <div><button id="tema-btn" type="button">Mode gelap</button></div>
       <div><button id="keluar" type="button" hidden>Keluar</button></div>
-      <div style="margin-top:8px">Versi 2026-12-04-dashboard-v6.15</div>
+      <div style="margin-top:8px">Versi 2026-12-04-dashboard-v6.16</div>
     </div>
   </aside>
 
@@ -2063,8 +2063,8 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
           <button class="btn" id="ocr-kamera" type="button">Foto struk / QRIS</button>
           <button class="btn-ghost" id="ocr-galeri" type="button">Pilih dari galeri</button>
         </div>
-        <input id="ocr-file-kamera" type="file" accept="image/*" capture="environment" hidden>
-        <input id="ocr-file-galeri" type="file" accept="image/*" hidden>
+        <input id="ocr-file-kamera" type="file" accept="image/*" capture="environment" hidden aria-label="Foto struk dengan kamera">
+        <input id="ocr-file-galeri" type="file" accept="image/*" hidden aria-label="Pilih foto struk dari galeri">
         <div class="ocr-status" id="ocr-status" role="status" aria-live="polite"></div>
         <div class="ocr-bar" id="ocr-bar" hidden><i id="ocr-barisi"></i></div>
         <div class="card" id="ocr-hasil" hidden style="margin-top:14px">
@@ -2257,7 +2257,7 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
           <button class="menu-row" type="button" data-goto="tema"><span class="ic">&#127769;</span><span>Mode gelap<span class="sub">Ikuti sistem, terang, atau gelap</span></span><span class="panah">&#8250;</span></button>
         </div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-dashboard-v6.15</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-dashboard-v6.16</p>
         <footer>
           <p><button id="reset" type="button">Reset data demo</button> &middot; <a href="index.html">Kembali ke landing page</a> &middot; <a href="privasi.html">Kebijakan Privasi</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
@@ -2385,14 +2385,14 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
           <p class="hint" style="margin:0">Tanpa akun, catatanmu tidak keluar dari HP. Foto struk hanya dipakai untuk membaca nominal.</p>
         </div>
         <div class="card" style="margin-top:14px">
-          <div class="bar-pilihan"><div><b>Sembunyikan nominal di beranda</b><span class="sub">Tampil sebagai Rp &bull;&bull;&bull;</span></div><label class="switch"><input type="checkbox" id="pv-sembunyi"><i></i></label></div>
-          <div class="bar-pilihan"><div><b>Kunci aplikasi</b><span class="sub">Minta PIN saat dibuka</span></div><label class="switch"><input type="checkbox" id="pv-pin-aktif"><i></i></label></div>
+          <div class="bar-pilihan"><div><b>Sembunyikan nominal di beranda</b><span class="sub">Tampil sebagai Rp &bull;&bull;&bull;</span></div><label class="switch"><input type="checkbox" id="pv-sembunyi" aria-label="Sembunyikan nominal di beranda"><i></i></label></div>
+          <div class="bar-pilihan"><div><b>Kunci aplikasi</b><span class="sub">Minta PIN saat dibuka</span></div><label class="switch"><input type="checkbox" id="pv-pin-aktif" aria-label="Kunci aplikasi"><i></i></label></div>
           <div id="pv-pin-box" hidden style="padding-top:12px">
             <label for="pv-pin-input">PIN 4 digit</label>
             <input id="pv-pin-input" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="&bull;&bull;&bull;&bull;">
             <button class="btn" id="pv-pin-simpan" type="button" style="margin-top:10px">Simpan PIN</button>
           </div>
-          <div class="bar-pilihan"><div><b>Bagikan data analitik anonim</b><span class="sub">Membantu perbaikan Sisa</span></div><label class="switch"><input type="checkbox" id="pv-analitik"><i></i></label></div>
+          <div class="bar-pilihan"><div><b>Bagikan data analitik anonim</b><span class="sub">Membantu perbaikan Sisa</span></div><label class="switch"><input type="checkbox" id="pv-analitik" aria-label="Bagikan data analitik anonim"><i></i></label></div>
         </div>
         <div style="margin-top:14px"><button class="btn-ghost btn-block" id="pv-ekspor" type="button">Ekspor data (CSV)</button></div>
         <div style="margin-top:10px"><button class="btn-bahaya btn-block" id="pv-hapus-data" type="button">Hapus semua data</button></div>
@@ -2492,7 +2492,7 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
           <p class="hint" id="sk-email-demo" hidden>Masuk dulu untuk mengganti email.</p>
         </div>
         <div class="card" style="margin-top:14px" id="sk-pengingat-card">
-          <div class="bar-pilihan"><div><b>Pengingat harian</b><span class="sub">Ingatkan mencatat setiap hari pukul 20.00</span></div><label class="switch"><input type="checkbox" id="sk-pengingat-toggle"><i></i></label></div>
+          <div class="bar-pilihan"><div><b>Pengingat harian</b><span class="sub">Ingatkan mencatat setiap hari pukul 20.00</span></div><label class="switch"><input type="checkbox" id="sk-pengingat-toggle" aria-label="Pengingat harian"><i></i></label></div>
           <p class="hint" style="margin:12px 0 0">Pengingat muncul di Beranda saat kamu membuka aplikasi. Aplikasi ini tidak mengirim notifikasi saat tertutup.</p>
           <p class="msg" id="sk-pengingat-pesan" role="status" aria-live="polite"></p>
         </div>
@@ -2597,9 +2597,9 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
     <p class="hint" id="m-pratinjau" style="margin-top:12px"></p>
     <div class="ocr-blok">
       <button class="btn-ghost btn-block" id="m-ocr-tombol" type="button">Foto struk / QRIS</button>
-      <input id="m-ocr-file" type="file" accept="image/*" capture="environment" hidden>
+      <input id="m-ocr-file" type="file" accept="image/*" capture="environment" hidden aria-label="Foto struk dengan kamera">
       <button class="btn-ghost btn-block" id="m-ocr-tombol-galeri" type="button">Pilih dari galeri</button>
-      <input id="m-ocr-file-galeri" type="file" accept="image/*" hidden>
+      <input id="m-ocr-file-galeri" type="file" accept="image/*" hidden aria-label="Pilih foto struk dari galeri">
       <div class="ocr-status" id="m-ocr-status" role="status" aria-live="polite"></div>
       <div class="ocr-bar" id="m-ocr-bar" hidden><i id="m-ocr-barisi"></i></div>
       <div class="ocr-hasil" id="m-ocr-hasil" hidden>

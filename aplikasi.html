@@ -1681,6 +1681,32 @@ html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj .sub:first-child:
 .tag-berjalan{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;background:var(--blue);color:#fff}
 html[data-theme="dark"] .pp-row{background:rgb(15 30 61 / .6);border-color:rgb(147 197 253 / .25)}
 html[data-theme="dark"] .pp-row.aktif{background:var(--blue);border-color:var(--blue)}
+
+/* ===== v6.23 — PILL SIKLUS DI BAWAH IKON PROFIL (#14, 4 Des 2026,
+   ARIEF: "dibawah ikon profil sep" + label "pilih periode :" tanpa border).
+   Baris rata kanan tepat di bawah header; pill tetap membuka pemilih
+   periode (v6.22 #1). Label teks polos tanpa border/background; pill
+   biru solid supaya terbaca di latar terang maupun gelap (gaya kaca putih
+   lama hanya cocok di atas banner biru). ===== */
+.pilih-periode-bar{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 12px}
+.pilih-periode-bar .pp-label{color:var(--muted);font-size:.85rem;font-weight:600;white-space:nowrap}
+.pilih-periode-bar #cycle{background:var(--blue);color:#fff;border:1px solid var(--blue);border-radius:99px;padding:6px 12px;font-size:.85rem;font-weight:700;white-space:nowrap;cursor:pointer}
+.pilih-periode-bar #cycle:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+#beranda .pilih-periode-bar #cycle:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:380px){.pilih-periode-bar{gap:6px}.pilih-periode-bar .pp-label{font-size:.8rem}.pilih-periode-bar #cycle{padding:5px 10px;font-size:.8rem}}
+/* #15: entri "Siklus sebelumnya" — judul MAKSIMAL 1 baris (4 Des 2026,
+   ARIEF: "rapihin maksimalin 1 baris aja"). Judul dapat lebar penuh di
+   barisnya sendiri; tag + "Terpakai" pindah ke baris bawah (.sp-meta).
+   Judul TIDAK dipotong ellipsis — ukuran judul .92rem supaya rentang
+   terpanjang ("Periode kustom: 10 Okt – 11 Nov 2026") muat di 360px.
+   Berlaku berjalan + kustom + arsip; dropdown periode TIDAK diubah. */
+#siklus-prev .tx-row{flex-wrap:wrap;gap:2px 10px}
+#siklus-prev .tx-row .sp-judul{flex:1 1 100%;min-width:0;font-size:.92rem}
+#siklus-prev .tx-row .sp-judul b{display:block;white-space:nowrap}
+#siklus-prev .tx-row .sp-meta{display:flex;align-items:center;gap:4px 8px;flex:1 1 100%;min-width:0;flex-wrap:wrap}
+#siklus-prev .tx-row .sp-meta .d{flex:1 1 auto;min-width:0}
+#siklus-prev .tx-row .sp-meta .tag5,#siklus-prev .tx-row .sp-meta .tag-berjalan{margin-left:0;flex:none}
+#siklus-prev .tx-row .sp-meta .pp-hapus{flex:none}
 </style>
 </head>
 <body>
@@ -1896,6 +1922,9 @@ html[data-theme="dark"] .pp-row.aktif{background:var(--blue);border-color:var(--
         <span class="brand"><svg class="brand-logo" viewBox="0 0 66 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#1D4ED8" stroke="#F6F4EE" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#F6F4EE" stroke="#17231C" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#1D4ED8"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g></svg>Sisa</span>
         <button type="button" id="profil-btn" class="ikon-btn" aria-label="Akun &amp; Lainnya"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></button>
       </header>
+      <!-- v6.23 (#14): baris "pilih periode :" + pill siklus — pindah dari banner
+           hero ke baris rata kanan tepat di bawah ikon profil. -->
+      <div class="pilih-periode-bar"><span class="pp-label">pilih periode :</span><span class="pill" id="cycle" role="button" tabindex="0" aria-label="Pilih periode" title="Pilih periode"></span></div>
 
       <!-- 01 Beranda -->
             <!-- 01 Beranda (port prototipe 3 Des 2026) -->
@@ -1909,7 +1938,6 @@ html[data-theme="dark"] .pp-row.aktif{background:var(--blue);border-color:var(--
         </div>
         <div class="top5">
           <div>
-            <span class="pill" id="cycle" role="button" tabindex="0" aria-label="Pilih periode" title="Pilih periode"></span>
             <h1>Berapa yang aman kamu pakai per hari sampai gajian?</h1>
             <p class="sub">Sisa membagi uang setelah tabungan dan tagihan menjadi jatah harian, lalu menghitung ulang setiap kamu mencatat.</p>
           </div>
@@ -2305,7 +2333,7 @@ html[data-theme="dark"] .pp-row.aktif{background:var(--blue);border-color:var(--
 
         <div style="margin-top:14px"><button class="btn-ghost btn-block" id="akun-keluar" type="button">Keluar</button></div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-dashboard-v6.22</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-dashboard-v6.23</p>
         <footer>
           <p><button id="reset" type="button">Reset data demo</button> &middot; <a href="index.html">Kembali ke landing page</a> &middot; <a href="privasi.html">Kebijakan Privasi</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
@@ -6068,10 +6096,10 @@ function renderArsip(c){
      entri lain + badge "Berjalan"; tanpa tombol hapus). Judul kartu tetap
      "Siklus sebelumnya" — kartu tidak pernah kosong lagi. */
   var sJalan=c.sisaUang;
-  var html='<div class="tx-row tx-klik" role="button" tabindex="0" data-periode="berjalan"><div><b>Siklus berjalan: '+fmtTglISO(state.siklusMulai)+' \u2013 '+fmtTgl(addDays(c.next,-1))+'</b><span class="d">Terpakai '+rp(c.keluar)+' dari '+rp(c.bebas)+'</span></div><span class="tag5 '+(sJalan>=0?"g":"r")+'">'+(sJalan>=0?"Hemat ":"Lebih ")+rp(Math.abs(sJalan))+'</span><span class="tag-berjalan">\u2713 Berjalan</span></div>';
+  var html='<div class="tx-row tx-klik" role="button" tabindex="0" data-periode="berjalan"><div class="sp-judul"><b>Siklus berjalan: '+fmtTglISO(state.siklusMulai).replace(/ \d{4}$/,"")+' \u2013 '+fmtTgl(addDays(c.next,-1))+'</b></div><div class="sp-meta"><span class="d">Terpakai '+rp(c.keluar)+' dari '+rp(c.bebas)+'</span><span class="tag5 '+(sJalan>=0?"g":"r")+'">'+(sJalan>=0?"Hemat ":"Lebih ")+rp(Math.abs(sJalan))+'</span><span class="tag-berjalan">\u2713 Berjalan</span></div></div>';
   html+=state.arsip.map(function(a,i){
     var s=a.uangBebas-a.pengeluaran;
-    return '<div class="tx-row tx-klik" role="button" tabindex="0" data-periode="'+i+'"><div><b>'+fmtTglISO(a.mulai)+' \u2013 '+fmtTglISO(a.selesai)+'</b><span class="d">Terpakai '+rp(a.pengeluaran)+' dari '+rp(a.uangBebas)+'</span></div><span class="tag5 '+(s>=0?"g":"r")+'">'+(s>=0?"Hemat ":"Lebih ")+rp(Math.abs(s))+'</span><button type="button" class="pp-hapus" data-hapus-arsip="'+i+'" aria-label="Hapus siklus '+fmtTglISO(a.mulai)+'">\u00d7</button></div>';
+    return '<div class="tx-row tx-klik" role="button" tabindex="0" data-periode="'+i+'"><div class="sp-judul"><b>'+fmtTglISO(a.mulai).replace(/ \d{4}$/,"")+' \u2013 '+fmtTglISO(a.selesai)+'</b></div><div class="sp-meta"><span class="d">Terpakai '+rp(a.pengeluaran)+' dari '+rp(a.uangBebas)+'</span><span class="tag5 '+(s>=0?"g":"r")+'">'+(s>=0?"Hemat ":"Lebih ")+rp(Math.abs(s))+'</span><button type="button" class="pp-hapus" data-hapus-arsip="'+i+'" aria-label="Hapus siklus '+fmtTglISO(a.mulai)+'">\u00d7</button></div></div>';
   }).join("");
   html+=customs.map(function(k){
     var akhirK=iso(addDays(parseISO(k.selesai),1));
@@ -6081,7 +6109,7 @@ function renderArsip(c){
     var tarK=(typeof k.target==="number"?k.target:targetAmount(state));
     var bebasK=gajiK+agK.pemasukan-tagK-tarK;
     var sK=bebasK-agK.keluar;
-    return '<div class="tx-row tx-klik" role="button" tabindex="0" data-periode="k:'+k.id+'"><div><b>Periode kustom: '+fmtTglISO(k.mulai)+' \u2013 '+fmtTglISO(k.selesai)+'</b><span class="d">Terpakai '+rp(agK.keluar)+' dari '+rp(bebasK)+'</span></div><span class="tag5 '+(sK>=0?"g":"r")+'">'+(sK>=0?"Hemat ":"Lebih ")+rp(Math.abs(sK))+'</span></div>';
+    return '<div class="tx-row tx-klik" role="button" tabindex="0" data-periode="k:'+k.id+'"><div class="sp-judul"><b>Periode kustom: '+fmtTglISO(k.mulai).replace(/ \d{4}$/,"")+' \u2013 '+fmtTglISO(k.selesai)+'</b></div><div class="sp-meta"><span class="d">Terpakai '+rp(agK.keluar)+' dari '+rp(bebasK)+'</span><span class="tag5 '+(sK>=0?"g":"r")+'">'+(sK>=0?"Hemat ":"Lebih ")+rp(Math.abs(sK))+'</span></div></div>';
   }).join("");
   prev.innerHTML=html+'<p class="hint" style="margin:10px 0 0">Ketuk entri untuk melihat riwayat siklus itu.</p>';
 }

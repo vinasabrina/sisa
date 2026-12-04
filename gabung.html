@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<!-- gabung.html 2026-12-04 — halaman waitlist Sisa (biru v5).
+     Koreksi ARIEF 13:33: tombol "Gabung Waitlist" di landing pindah ke halaman
+     ini. Form waitlist + pop-up + wiring disalin VERBATIM dari landing lama
+     (endpoint Apps Script, nama field, payload, pop-up "Kamu sudah masuk
+     waitlist"). Yang diubah HANYA UI/UX-nya (biru v5). -->
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gabung Waitlist — Sisa</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2Fsvg%27%20viewBox%3D%270%200%2066%2064%27%3E%3Cg%20transform%3D%27translate%282%2C9%29%27%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2762%27%20height%3D%2746%27%20rx%3D%2710%27%20fill%3D%27%231D4ED8%27%20stroke%3D%27%230E1E33%27%20stroke-width%3D%273%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%276%27%20width%3D%2724%27%20height%3D%2718%27%20rx%3D%276%27%20fill%3D%27%23EAF1FE%27%20stroke%3D%27%230E1E33%27%20stroke-width%3D%272.5%27%2F%3E%3Ccircle%20cx%3D%2752%27%20cy%3D%2715%27%20r%3D%272.5%27%20fill%3D%27%231D4ED8%27%2F%3E%3Ctext%20x%3D%2723%27%20y%3D%2734%27%20font-family%3D%27sans-serif%27%20font-size%3D%2728%27%20font-weight%3D%27800%27%20fill%3D%27%23FFFFFF%27%20text-anchor%3D%27middle%27%3ES%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<meta name="description" content="Gabung waitlist Sisa — perencana gajian untuk anak kos. Kamu yang pertama tahu saat Sisa dibuka.">
+<noscript><style>.muncul{opacity:1!important;transform:none!important}</style></noscript>
+<style>
+/* Palet biru v5 (sama seperti aplikasi v5/v6.7): royal #1D4ED8, vivid #2563EB,
+   deep #1E3A8A/#172554, bg biru muda #EAF1FE, ink navy #0E1E33.
+   Kartu putih radius 16-20px, shadow lembut, tombol pil radius 99px. */
+:root{
+  --bg:#eaf1fe;--card:#ffffff;--ink:#0e1e33;--mute:#5b6b82;
+  --line:#d8e3f5;--brand:#2563eb;--brand-dark:#1d4ed8;--brand-deep:#1e3a8a;
+  --brand-soft:#dbeafe;--warn:#b45309;--bad:#dc2626;--mint:#bfdbfe;
+  --putih:#ffffff;--bayang:rgb(14 30 51 / .07);--bayang-kuat:rgb(14 30 51 / .28);
+  --bayang-tipis:rgb(14 30 51 / .14);--brand-glow:rgb(37 99 235 / .35);
+  --brand-fokus:rgb(37 99 235 / .25);--r:20px;
+  box-sizing:border-box;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.12;letter-spacing:-.02em;overflow-wrap:break-word;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+::selection{background:var(--brand);color:var(--putih)}
+.wrap{padding:0 clamp(16px,4vw,48px);max-width:1200px;margin:0 auto}
+section{padding:clamp(48px,6vw,84px) 0}
+.sec-judul{font-size:clamp(1.6rem,3.6vw,2.2rem);font-weight:800;margin-bottom:10px}
+.sec-sub{color:var(--mute);max-width:56ch;margin-bottom:28px}
+/* Reveal saat scroll */
+.js .muncul{opacity:0;transform:translateY(18px);
+  transition:opacity .6s ease,transform .6s ease}
+.muncul.tampak{opacity:1;transform:none}
+/* Header */
+header{position:sticky;top:0;z-index:20;background:var(--bg)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;
+  padding-top:16px;padding-bottom:16px}
+.logo{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;color:var(--brand);
+  text-decoration:none}
+.logo svg{display:block;height:32px;width:auto}
+.btn{display:inline-block;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:var(--putih);
+  font:700 1rem inherit;border:0;border-radius:99px;padding:13px 26px;cursor:pointer;
+  text-decoration:none;white-space:nowrap;
+  box-shadow:0 10px 26px rgb(29 78 216 / .35)}
+.btn:hover{background:linear-gradient(135deg,#2563eb,#1e40af);transform:translateY(-2px);
+  box-shadow:0 16px 32px rgb(29 78 216 / .4)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn:active{transform:translateY(1px)}
+.btn-ghost{background:transparent;color:var(--brand-dark);border:2px solid var(--brand-dark);
+  box-shadow:none}
+.btn-ghost:hover{background:var(--brand-soft);box-shadow:none}
+/* Hero */
+.hero{padding:clamp(48px,7vw,88px) 0 clamp(40px,5vw,64px);text-align:center}
+.hero .wrap{max-width:760px}
+.hero h1{font-size:clamp(2.5rem,6vw,4rem);font-weight:800;letter-spacing:-.03em;
+  line-height:1.06;margin-bottom:18px}
+.hero h1 .aksen{color:var(--brand-dark)}
+.lede{font-size:1.15rem;color:var(--mute);max-width:56ch;margin:0 auto 28px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:18px}
+.bukti{font-size:.95rem;color:var(--mute)}
+.bukti b{color:var(--brand-dark)}
+/* Kartu demo / kalkulator jatah */
+.demo-band{background:var(--brand-soft)}
+.demo-band .sec-judul,.demo-band .sec-sub{max-width:640px;margin-left:auto;margin-right:auto;text-align:center}
+.demo-band .sec-sub{margin-bottom:28px}
+.kartu-jatah{background:var(--card);border-radius:var(--r);max-width:620px;width:100%;
+  margin:0 auto;padding:28px;box-shadow:0 14px 36px rgb(29 78 216 / .10)}
+.kartu-jatah .cap{font-size:.95rem;color:var(--mute)}
+.toggle{display:flex;gap:8px;margin:12px 0 16px}
+.toggle button{flex:1;border:1.5px solid var(--line);background:var(--bg);
+  color:var(--ink);font:600 .95rem inherit;border-radius:99px;padding:10px 4px;
+  cursor:pointer}
+.toggle button[aria-pressed="true"]{background:var(--brand-dark);border-color:var(--brand-dark);color:var(--putih)}
+.angka-jatah{font-size:clamp(2.4rem,6vw,3rem);font-weight:800;letter-spacing:-.03em;
+  color:var(--brand-dark);line-height:1.1}
+.angka-jatah small{font-size:.45em;font-weight:700;color:var(--mute);letter-spacing:0}
+.rumus{font-size:.95rem;color:var(--mute);margin:10px 0 18px}
+.rumus b{color:var(--ink)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#3b82f6,#1d4ed8);
+  border-radius:99px;transform:scaleX(.967);transform-origin:left;transition:transform .7s ease}
+.bar-label{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mute);
+  margin-top:8px}
+.dompet-row{display:flex;align-items:center;gap:16px;margin-top:18px;
+  padding-top:18px;border-top:1px solid var(--line)}
+.dompet{position:relative;flex:none;width:118px;height:80px;border:3px solid var(--ink);
+  border-radius:14px;overflow:hidden;background:var(--bg)}
+.dompet .isi{position:absolute;left:0;right:0;bottom:0;height:100%;
+  background:linear-gradient(135deg,#3b82f6,#1d4ed8);transform:scaleY(.967);transform-origin:bottom;transition:transform .7s ease}
+.dompet .tutup{position:absolute;top:8px;right:-6px;width:34px;height:26px;
+  background:var(--card);border:3px solid var(--ink);border-radius:8px}
+.dompet-cap{font-size:.95rem;color:var(--mute);text-align:left}
+.dompet-cap b{display:block;color:var(--ink);font-size:1.05rem}
+/* Masalah */
+.masalah-band{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.masalah-band .sec-judul{font-size:clamp(1.9rem,4.4vw,2.9rem)}
+.masalah-grid{display:grid;gap:16px}
+@media(min-width:900px){.masalah-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+.kartu{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.kartu h3{font-size:1.08rem;font-weight:700;margin-bottom:8px}
+.kartu p{font-size:.97rem;color:var(--mute)}
+.menipis{margin-top:16px;background:var(--bg)}
+.menipis .bar>i{background:var(--warn);width:100%}
+.menipis .angka-hari{font-size:1.25rem;font-weight:800;margin:14px 0 4px}
+.menipis .angka-hari span{color:var(--brand-dark)}
+.menipis .sisa-uang{font-size:1.05rem;color:var(--mute)}
+.menipis .sisa-uang b{color:var(--ink)}
+.menipis .habis{display:none;color:var(--bad);font-weight:700;margin-top:8px}
+.menipis.habis .habis{display:block}
+/* Form waitlist */
+.gabung{padding:clamp(40px,6vw,80px) 0 72px}
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:28px;max-width:680px;margin:0 auto;box-shadow:0 14px 36px rgb(29 78 216 / .10)}
+.gabung-wrap{display:grid;gap:32px}
+@media(min-width:1200px){.gabung-wrap{grid-template-columns:minmax(0,1fr) minmax(0,620px);gap:clamp(48px,5vw,96px);align-items:start}
+  .gabung-wrap .form-card{max-width:none;margin:0}}
+.gabung-teks .sec-judul{font-size:clamp(1.9rem,4.4vw,2.9rem)}
+.cek{list-style:none;margin-top:24px;display:grid;gap:12px;padding:0}
+.cek li{display:flex;gap:10px;font-weight:600}
+.cek li::before{content:"\2713";color:var(--brand-dark);font-weight:800}
+.form-card h2{font-size:1.6rem;font-weight:800;margin-bottom:20px}
+.field{margin-bottom:16px}
+.field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
+.field input,.field select{width:100%;height:52px;font:inherit;color:var(--ink);
+  background:var(--card);border:1.5px solid var(--line);border-radius:12px;
+  padding:10px 14px}
+.field input:focus,.field select:focus{border-color:var(--brand);outline:3px solid var(--brand-fokus);outline-offset:0}
+.field input.err{border-color:var(--bad)}
+.field-err{display:none;color:var(--bad);font-size:.9rem;margin-top:6px}
+.field-err.on{display:block}
+.check{display:flex;align-items:flex-start;gap:10px;font-size:.97rem;
+  margin:4px 0 18px;cursor:pointer}
+.check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--brand-dark)}
+#kirim{width:100%;padding:15px;font-size:1.05rem;border-radius:99px}
+.msg{margin-top:14px;font-weight:600}
+.msg.err{color:var(--bad)}
+.msg:empty{display:none}
+/* Pop-up sudah masuk waitlist */
+.wl-modal{position:fixed;inset:0;z-index:60;background:rgba(14,30,51,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.wl-modal[hidden]{display:none}
+.wl-modal-kartu{position:relative;background:var(--putih);border-radius:20px;max-width:420px;width:100%;padding:32px 28px 28px;text-align:center;box-shadow:0 24px 60px rgba(14,30,51,.3)}
+.wl-modal-x{position:absolute;top:10px;right:14px;background:none;border:0;font-size:1.5rem;line-height:1;color:var(--mute);cursor:pointer;padding:6px}
+.wl-modal-ikon{width:56px;height:56px;border-radius:50%;background:var(--brand-dark);color:#fff;font-size:1.6rem;font-weight:800;display:grid;place-items:center;margin:0 auto 16px}
+.wl-modal-kartu h3{font-size:1.35rem;margin-bottom:8px}
+.wl-modal-kartu p{color:var(--mute);margin-bottom:6px}
+.wl-modal-tawar{color:var(--ink);font-weight:700;margin-top:14px}
+.wl-modal-kartu .btn{display:block;width:100%;margin-top:16px}
+.wl-modal-kartu .btn-ghost{display:block;width:100%;margin-top:10px;padding:13px 26px;border-radius:99px;font:700 1rem inherit;cursor:pointer}
+footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
+@media (max-width:480px){
+  .kartu-jatah{padding:20px}
+  .dompet{width:96px;height:66px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .muncul{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+
+/* Tambahan khusus halaman gabung (di luar CSS v2): */
+.gabung-page{padding:clamp(24px,4vw,48px) 0 72px}
+.gabung-page .wrap{max-width:680px}
+.kembali{display:inline-block;font-weight:700;color:var(--brand-dark);text-decoration:none;
+  margin-bottom:20px}
+.kembali:hover{text-decoration:underline}
+.gabung-judul{font-size:clamp(1.9rem,4.4vw,2.6rem);font-weight:800;margin-bottom:10px}
+.gabung-sub{color:var(--mute);max-width:52ch;margin-bottom:28px}
+.gabung-page .form-card{max-width:none;margin:0}
+.punya-akun{text-align:center;color:var(--mute);margin-top:20px}
+.punya-akun a{color:var(--brand-dark);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="Sisa — beranda"><svg viewBox="0 0 172 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#1D4ED8" stroke="#0E1E33" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#EAF1FE" stroke="#0E1E33" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#1D4ED8"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g><text x="78" y="42" font-family="Inter, system-ui, sans-serif" font-size="36" font-weight="800" fill="#0E1E33">Sisa</text></svg></a>
+    <a class="btn" href="aplikasi.html">Masuk / Daftar</a>
+  </div>
+</header>
+<main>
+  <section class="gabung-page">
+    <div class="wrap">
+      <a class="kembali" href="index.html">&larr; Kembali</a>
+      <h1 class="gabung-judul muncul">Gabung Waitlist</h1>
+      <p class="gabung-sub muncul">Masuk daftar tunggu Sisa &mdash; kami kabari saat giliranmu tiba.</p>
+      <div class="form-card muncul">
+        <h2>Gabung waitlist Sisa</h2>
+        <form id="form" novalidate>
+          <input type="hidden" id="varian" name="varian" value="jatah">
+          <div class="field">
+            <label for="nama">Nama</label>
+            <input id="nama" name="nama" required autocomplete="name" placeholder="Nama kamu">
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required autocomplete="email" placeholder="nama@email.com">
+            <p class="field-err" id="email-pesan" role="alert"></p>
+          </div>
+          <div class="field">
+            <label for="alatCatat">Bagaimana kamu mengatur uang saat ini?</label>
+            <select id="alatCatat" name="alatCatat">
+              <option value="">Pilih jawaban</option>
+              <option>Spreadsheet</option>
+              <option>Catatan di HP</option>
+              <option>Aplikasi budgeting</option>
+              <option>Riwayat m-banking</option>
+              <option>Tidak mencatat</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="habisTanggal">Seberapa sering uang habis sebelum gajian?</label>
+            <select id="habisTanggal" name="habisTanggal">
+              <option value="">Pilih jawaban</option>
+              <option>Hampir setiap bulan</option>
+              <option>Sering</option>
+              <option>Kadang-kadang</option>
+              <option>Tidak pernah</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="fiturTunggu">Fitur mana yang paling kamu tunggu?</label>
+            <select id="fiturTunggu" name="fiturTunggu">
+              <option value="">Pilih jawaban</option>
+              <option>Foto struk otomatis tercatat</option>
+              <option>Jatah harian otomatis</option>
+              <option>Pengingat harian</option>
+              <option>Insight pengeluaran</option>
+            </select>
+          </div>
+          <label class="check" for="setuju">
+            <input type="checkbox" id="setuju" name="setuju">
+            <span>Saya setuju dihubungi tentang Sisa</span>
+          </label>
+          <button class="btn" type="submit" id="kirim">Gabung dan langsung coba aplikasi</button>
+          <div class="msg" id="pesan" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <p class="punya-akun muncul">Sudah punya akun? <a href="aplikasi.html">Masuk</a></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">Sisa &middot; Tanpa akses rekening. Data tidak dibagikan.</div>
+</footer>
+<div class="wl-modal" id="wl-modal" hidden role="dialog" aria-modal="true" aria-labelledby="wl-judul">
+  <div class="wl-modal-kartu">
+    <button class="wl-modal-x" id="wl-tutup" type="button" aria-label="Tutup">&times;</button>
+    <div class="wl-modal-ikon" aria-hidden="true">&#10003;</div>
+    <h3 id="wl-judul">Kamu sudah masuk waitlist</h3>
+    <p id="wl-teks">Terima kasih sudah gabung waitlist Sisa.</p>
+    <p class="wl-modal-tawar">Mau coba aplikasinya sekarang?</p>
+    <a class="btn" id="wl-coba" href="aplikasi.html">Coba aplikasi</a>
+    <button class="btn-ghost" id="wl-nanti" type="button">Nanti dulu</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add("js");
+  var UANG_BEBAS = 3000000;
+
+  function fmt(n){ return "Rp" + Math.round(n).toLocaleString("id-ID"); }
+
+  /* Reveal saat scroll */
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (e.isIntersecting){ e.target.classList.add("tampak"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".muncul").forEach(function(el){ io.observe(el); });
+
+  /* Form waitlist — endpoint + payload dipertahankan dari versi sebelumnya
+     (Sheets > Apps Script). Yang berubah hanya tampilan + pertanyaan form
+     mengikuti desain Client 1 Des 2026; tanggalGajian/hambatan/butuh tidak
+     lagi ditanya di form ini, jadi dikirim kosong. Selama URL kosong, data
+     disimpan sementara di browser (localStorage) supaya alur demo tetap bisa
+     dicoba. */
+  var APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzpHs-lsMJO47BXplhEPFdkzcVmn4ys7118xUl3DSqpmlwapLRf2RH6a7I3uhZIogdJWQ/exec";
+  var form = document.getElementById("form"),
+      pesan = document.getElementById("pesan"),
+      btn = document.getElementById("kirim"),
+      emailEl = document.getElementById("email"),
+      emailPesan = document.getElementById("email-pesan");
+  var terdaftar = false, namaTerdaftar = "";
+
+  function say(t, c){ pesan.textContent = t; pesan.className = "msg " + (c || ""); }
+
+  function kodeReferral(){
+    var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", out = "";
+    for (var i = 0; i < 6; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
+    return "SISA-" + out;
+  }
+
+  function utm(){
+    var q = new URLSearchParams(window.location.search);
+    return {
+      utm_source: q.get("utm_source") || "",
+      utm_medium: q.get("utm_medium") || "",
+      utm_campaign: q.get("utm_campaign") || ""
+    };
+  }
+
+  function emailSalah(){
+    emailEl.classList.add("err");
+    emailPesan.textContent = "Format email belum benar, contoh: nama@gmail.com";
+    emailPesan.classList.add("on");
+    emailEl.focus();
+  }
+  emailEl.addEventListener("input", function(){
+    emailEl.classList.remove("err");
+    emailPesan.textContent = "";
+    emailPesan.classList.remove("on");
+  });
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (terdaftar){ tampilModalWl(); return; }
+    var nama = form.nama.value.trim();
+    var email = emailEl.value.trim();
+    if (!nama){ say("Isi namamu dulu.", "err"); form.nama.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ emailSalah(); return; }
+    if (!form.setuju.checked){
+      say("Centang dulu persetujuan untuk dihubungi sebelum bergabung.", "err");
+      form.setuju.focus(); return;
+    }
+    namaTerdaftar = nama;
+    var data = {
+      nama: nama,
+      email: email,
+      habisTanggal: form.habisTanggal.value,
+      alatCatat: form.alatCatat.value,
+      fiturTunggu: form.fiturTunggu.value,
+      tanggalGajian: "",
+      hambatan: "",
+      butuh: "",
+      timestamp: new Date().toISOString(),
+      varianHeadline: document.getElementById("varian").value,
+      kodeReferral: kodeReferral(),
+      status: "baru",
+      utm: utm()
+    };
+    btn.disabled = true;
+    say("Mengirim…", "");
+    var done = function(){
+      terdaftar = true;
+      btn.disabled = false;
+      say("Kamu sudah masuk waitlist.", "");
+      tampilModalWl();
+    };
+    var fail = function(){
+      btn.disabled = false;
+      say("Pendaftaran belum bisa dikirim. Coba lagi nanti.", "err");
+    };
+    if (APPS_SCRIPT_URL){
+      fetch(APPS_SCRIPT_URL, {
+        method: "POST", mode: "no-cors", keepalive: true,
+        headers: { "Content-Type": "text/plain" },
+        body: JSON.stringify(data)
+      }).then(done).catch(fail);
+    } else {
+      try {
+        var list = JSON.parse(localStorage.getItem("sisa-waitlist") || "[]");
+        var duplikat = list.some(function(r){
+          var lama = String(r.email || r.kontak || "").trim().toLowerCase();
+          return lama && lama === email.toLowerCase();
+        });
+        if (duplikat){
+          btn.disabled = false;
+          say("Email ini sudah ada di waitlist", "err");
+          return;
+        }
+        list.push(data);
+        localStorage.setItem("sisa-waitlist", JSON.stringify(list));
+        done();
+      } catch (err){ fail(); }
+    }
+  });
+
+  /* Pop-up sudah masuk waitlist */
+  var wlModal = document.getElementById("wl-modal"),
+      wlTeks = document.getElementById("wl-teks");
+  function tampilModalWl(){
+    if (namaTerdaftar) wlTeks.textContent = "Terima kasih, " + namaTerdaftar + "! Kamu sudah masuk waitlist Sisa.";
+    wlModal.hidden = false;
+    document.getElementById("wl-coba").focus();
+  }
+  function sembunyiModalWl(){ wlModal.hidden = true; }
+  document.getElementById("wl-tutup").addEventListener("click", sembunyiModalWl);
+  document.getElementById("wl-nanti").addEventListener("click", sembunyiModalWl);
+  wlModal.addEventListener("click", function(e){ if (e.target === wlModal) sembunyiModalWl(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !wlModal.hidden) sembunyiModalWl(); });
+
+})();
+</script>
+</body>
+</html>

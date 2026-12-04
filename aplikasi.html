@@ -6,6 +6,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <title>Sisa — Aplikasi</title>
 <meta name="description" content="Sisa: perencana gajian. Isi gaji dan tanggal gajian, lihat jatah hari ini supaya cukup sampai gajian berikutnya.">
+<meta property="og:title" content="Sisa — Aplikasi">
+<meta property="og:description" content="Sisa: perencana gajian. Isi gaji dan tanggal gajian, lihat jatah hari ini supaya cukup sampai gajian berikutnya.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vinasabrina.github.io/sisa/aplikasi.html">
+<meta property="og:image" content="https://vinasabrina.github.io/sisa/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sisa — Aplikasi">
+<meta name="twitter:description" content="Sisa: perencana gajian. Isi gaji dan tanggal gajian, lihat jatah hari ini supaya cukup sampai gajian berikutnya.">
+<meta name="twitter:image" content="https://vinasabrina.github.io/sisa/og-image.png">
 <style>
 /* ===== Sisa — Dashboard Perencana Gajian (1 Des 2026) =====
    REDESIGN UI v1 (4 Des 2026, new-we/sisa): teal #0F766E, cream #F6F4EE,
@@ -1640,7 +1651,7 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
     <div class="side-bawah">
       <div><button id="tema-btn" type="button">Mode gelap</button></div>
       <div><button id="keluar" type="button" hidden>Keluar</button></div>
-      <div style="margin-top:8px">Versi 2026-12-04-dashboard-v6.14</div>
+      <div style="margin-top:8px">Versi 2026-12-04-dashboard-v6.15</div>
     </div>
   </aside>
 
@@ -2246,9 +2257,9 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
           <button class="menu-row" type="button" data-goto="tema"><span class="ic">&#127769;</span><span>Mode gelap<span class="sub">Ikuti sistem, terang, atau gelap</span></span><span class="panah">&#8250;</span></button>
         </div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-dashboard-v6.14</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-dashboard-v6.15</p>
         <footer>
-          <p><button id="reset" type="button">Reset data demo</button> &middot; <a href="index.html">Kembali ke landing page</a></p>
+          <p><button id="reset" type="button">Reset data demo</button> &middot; <a href="index.html">Kembali ke landing page</a> &middot; <a href="privasi.html">Kebijakan Privasi</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
             <div class="row">
               <button class="btn-ghost" id="reset-kosong" type="button">Mulai kosong</button>
@@ -2658,7 +2669,7 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
 
 <div id="toast" hidden><span id="toast-teks"></span><button type="button" id="toast-urungkan">Urungkan</button></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
 <script>
 /* Pustaka Supabase dimuat dari jsDelivr; bila CDN itu gagal di jaringan pengguna
    (terjadi di HP client 26 Nov 2026: tombol Google menampilkan "Layanan login
@@ -2668,7 +2679,7 @@ window.__sisaSupabaseSiap=new Promise(function(res){
   function siap(){res(!!(window.supabase&&window.supabase.createClient));}
   if(window.supabase&&window.supabase.createClient){res(true);return;}
   var s=document.createElement("script");
-  s.src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.min.js";
+  s.src="https://unpkg.com/@supabase/supabase-js@2.119.2/dist/umd/supabase.js";
   s.onload=siap;
   s.onerror=function(){res(false);};
   document.head.appendChild(s);

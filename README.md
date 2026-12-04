@@ -2,7 +2,7 @@
 
 Aplikasi pencatat pengeluaran harian untuk anak kos. Catat dalam 30 detik sehari, tahu sisa uang sampai gajian.
 
-**Live:** https://new-we.github.io/sisa/
+**Live:** https://vinasabrina.github.io/sisa/
 
 ## Masalah
 
@@ -11,26 +11,29 @@ Anak kos sering kehabisan uang sebelum gajian karena tidak tahu uangnya habis un
 ## Solusi
 
 - **Uang bulanan & tanggal gajian** — atur sekali, Sisa menghitung sisanya.
-- **Sisa hari ini** — pengingat berapa yang boleh dipakai per hari sampai gajian berikutnya.
-- **Kantong per kategori** — Makan, Transportasi, Belanja, Tagihan, Lainnya, masing-masing dengan anggaran.
-- **Chart bulat** — pangsa pengeluaran sekilas.
+- **Jatah hari ini** — pengingat berapa yang boleh dipakai per hari sampai gajian berikutnya.
+- **Peta Uang** — ke mana setiap rupiah pemasukan dibagi (donat + alur uang + terpakai per kategori).
+- **Insight** — ringkasan kebiasaan pengeluaran: hari paling boros, kategori paling besar, tren, dan prediksi tanggal habis.
+- **OCR struk** — foto struk atau QRIS, jumlah terisi sendiri. Diproses di HP, tidak diunggah.
+- **Pengingat harian** — muncul saat aplikasi dibuka, bukan push.
+- **Sinkronisasi antar perangkat** — data tersimpan di akunmu (Supabase) dan bisa dipakai di banyak perangkat. Login email atau Google.
 - **Riwayat transaksi** — catat, lihat, hapus per item.
 
 ## Isi repo
 
 | File | Isi |
 |---|---|
-| `index.html` | Landing page MVP + kalkulator "Uangmu habis tanggal berapa?" + form waitlist |
-| `aplikasi.html` | Demo aplikasi (coba setelah isi waitlist) |
-| `pitch-tahap-0.md` | Pitch Tahap 0: ide, target user, problem, solusi, hipotesis validasi |
-| `PRD-Sisa.pdf` | Product Requirements Document v1.0 (16 halaman) |
+| `index.html` | Landing page — kartu sambutan + tombol Gabung Waitlist / Masuk |
+| `gabung.html` | Halaman waitlist — kalkulator jatah, fitur, FAQ, form waitlist |
+| `aplikasi.html` | Aplikasi (login email/Google, mode demo tanpa akun) |
+| `privasi.html` | Kebijakan privasi |
 
 ## Cara coba
 
-1. Buka https://new-we.github.io/sisa/
-2. Isi form waitlist di bawah, tekan **Gabung Waitlist & Coba Aplikasi**.
-3. Kamu langsung masuk ke demo aplikasinya dan bisa mencatat pengeluaran.
+1. Buka https://vinasabrina.github.io/sisa/
+2. Isi form waitlist di halaman Gabung, tekan **Gabung dan langsung coba aplikasi**.
+3. Kamu langsung masuk ke aplikasinya dan bisa mencatat pengeluaran (mode demo, tanpa akun), atau daftar dengan email/Google supaya datamu tersinkron.
 
 ## Status
 
-MVP tahap validasi (tugas kelas). Form waitlist untuk sekarang tersimpan di browser pengunjung (localStorage) — penyambungan ke Google Sheets menyusul. Target validasi: minimal 30% pengunjung landing page daftar waitlist, 50 pendaftar, 20% bersedia interview lanjut.
+MVP tahap validasi (tugas kelas). Form waitlist dikirim ke Google Sheets lewat Apps Script. Target validasi: minimal 30% pengunjung landing page daftar waitlist, 50 pendaftar, 20% bersedia interview lanjut.

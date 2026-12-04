@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kebijakan Privasi – Sisa</title>
 <meta name="description" content="Kebijakan privasi aplikasi Sisa: data apa yang dikumpulkan, bagaimana dipakai, dan bagaimana menghapusnya.">
+<meta property="og:title" content="Kebijakan Privasi – Sisa">
+<meta property="og:description" content="Kebijakan privasi aplikasi Sisa: data apa yang dikumpulkan, bagaimana dipakai, dan bagaimana menghapusnya.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://vinasabrina.github.io/sisa/privasi.html">
+<meta property="og:image" content="https://vinasabrina.github.io/sisa/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kebijakan Privasi – Sisa">
+<meta name="twitter:description" content="Kebijakan privasi aplikasi Sisa: data apa yang dikumpulkan, bagaimana dipakai, dan bagaimana menghapusnya.">
+<meta name="twitter:image" content="https://vinasabrina.github.io/sisa/og-image.png">
 <style>
 :root{
   --bg:#EEF2F7;--ink:#14213D;--muted:#4B5A75;--card:#FFFFFF;--accent:#F2A900;
@@ -36,28 +47,29 @@ li{margin-bottom:.4em}
 <div class="wrap">
   <p><a href="./">← Kembali ke Sisa</a></p>
   <h1>Kebijakan Privasi Sisa</h1>
-  <p class="muted">Terakhir diperbarui: 25 November 2026</p>
+  <p class="muted">Terakhir diperbarui: 4 Desember 2026</p>
 
   <p>Sisa adalah aplikasi pencatat pengeluaran untuk anak kos. Aplikasi ini menghitung jatah harian dari gaji dan tanggal gajian, supaya uangmu cukup sampai gajian berikutnya. Halaman ini menjelaskan data apa yang kami kumpulkan, bagaimana data itu dipakai, dan bagaimana kamu menghapusnya.</p>
 
   <h2>Data yang kami kumpulkan</h2>
   <ul>
     <li><b>Akun.</b> Saat daftar atau masuk, kami menyimpan alamat email dan kata sandi (terenkripsi) melalui layanan autentikasi Supabase. Bila masuk dengan Google, kami menerima nama, alamat email, dan foto profil dari akun Google-mu.</li>
-    <li><b>Data keuangan di aplikasi.</b> Gaji, tagihan tetap, target tabungan, dan catatan pengeluaran yang kamu isi tersimpan <b>di perangkatmu sendiri</b> (penyimpanan lokal peramban). Data ini tidak dikirim ke server kami.</li>
+    <li><b>Data keuangan di aplikasi.</b> Gaji, tagihan tetap, target tabungan, dan catatan pengeluaran yang kamu isi tersimpan di perangkatmu (penyimpanan lokal peramban) <b>dan disinkronkan ke server Supabase di akunmu</b> (tabel user_data), supaya datamu bisa dipakai di banyak perangkat. Hanya kamu yang bisa mengakses data itu, lewat loginmu.</li>
+    <li><b>Foto struk.</b> Foto struk atau QRIS yang kamu pindai diproses sepenuhnya di HP-mu (Tesseract.js berjalan lokal di peramban) dan <b>tidak diunggah</b> ke server mana pun.</li>
     <li><b>Waitlist.</b> Bila kamu mengisi formulir waitlist di halaman utama, nama, email, dan jawabanmu disimpan di Google Sheets milik pengembang untuk keperluan menghubungi pendaftar.</li>
   </ul>
 
   <h2>Bagaimana data dipakai</h2>
-  <p>Data akun dipakai hanya untuk masuk ke aplikasi. Data keuangan dipakai hanya untuk menghitung jatah harian dan menampilkan ringkasan pengeluaranmu. Data waitlist dipakai hanya untuk memberi kabar saat Sisa diluncurkan. Kami <b>tidak menjual</b> datamu dan tidak membagikannya ke pihak lain untuk iklan.</p>
+  <p>Data akun dipakai hanya untuk masuk ke aplikasi. Data keuangan dipakai hanya untuk menghitung jatah harian dan menampilkan ringkasan pengeluaranmu, serta disinkronkan antar perangkatmu. Data waitlist dipakai hanya untuk memberi kabar saat Sisa diluncurkan. Kami <b>tidak menjual</b> datamu dan tidak membagikannya ke pihak lain untuk iklan.</p>
 
   <h2>Pihak ketiga</h2>
   <ul>
-    <li><b>Supabase</b> — menyimpan akun dan proses masuk (termasuk login Google).</li>
+    <li><b>Supabase</b> — menyimpan akun dan proses masuk (termasuk login Google), serta menyinkronkan data keuanganmu (tabel user_data) supaya bisa dipakai di banyak perangkat.</li>
     <li><b>Google</b> — login Google dan penyimpanan data waitlist (Google Sheets).</li>
   </ul>
 
   <h2>Menghapus datamu</h2>
-  <p>Kamu bisa menghapus data keuangan di aplikasi kapan saja dengan menghapus data aplikasi di pengaturan perambanmu (local storage). Untuk menghapus akunmu, hubungi kami di alamat di bawah dan kami akan menghapus akun beserta datanya.</p>
+  <p>Kamu bisa menghapus data keuanganmu di aplikasi kapan saja lewat menu Akun &amp; Sinkronisasi &rarr; Hapus akun: data di server (tabel user_data) dan di perangkatmu ikut terhapus. Menghapus data aplikasi di pengaturan perambanmu (local storage) hanya menghapus salinan di perangkat itu, bukan salinan di server. Untuk menghapus akun loginmu sepenuhnya, hubungi kami di alamat di bawah.</p>
 
   <div class="card">
     <h2 style="margin-top:0">Kontak</h2>

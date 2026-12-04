@@ -76,6 +76,9 @@ input,select,textarea{font:inherit;color:inherit}
 .app-head{display:flex;justify-content:space-between;align-items:center;
   padding:6px 0 14px}
 .app-head .brand{font-size:1.3rem;font-weight:800;color:var(--navy)}
+/* v6.12: logo di samping "Sisa" di header Beranda HP (ARIEF 4 Des: "beri logo juga sep di samping kiri tulisan sisa") */
+.app-head .brand{display:inline-flex;align-items:center;gap:8px}
+.app-head .brand-logo{width:26px;height:25px;vertical-align:0;margin-right:0;flex:none}
 html[data-theme="dark"] .app-head .brand{color:#fff}
 .app-head .dateline{font-size:.85rem;color:var(--muted)}
 .ikon-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);
@@ -373,6 +376,10 @@ ul.riwayat .tx-nom.in{color:var(--green)}
   transition:left .45s cubic-bezier(.3,1.4,.4,1),opacity .2s ease;z-index:2;opacity:0;
   box-shadow:0 2px 6px rgba(15,23,42,.25)}
 #nav-notch.tanpa-anim{transition:none}
+/* v6.12: biarkan browser menangani scroll vertikal secara native (pan-y)
+   supaya geser diagonal tidak "macet" menunggu JS; geser horizontal tetap
+   ditangani JS untuk pindah tab. */
+#app{touch-action:pan-y}
 @media(min-width:1024px){.bottomnav,.fab{display:none}}
 
 /* Modal bottom-sheet */
@@ -441,6 +448,9 @@ ul.riwayat .tx-nom.in{color:var(--green)}
   display:grid;place-items:center;font-size:1.5rem;font-weight:800;margin-bottom:14px}
 .auth-logo svg{width:36px;height:36px;display:block}
 .auth-judul{font-size:1.5rem;font-weight:800}
+/* v6.12: logo + "Sisa" sebaris di layar login (ARIEF 4 Des: "taruh tulisannya di samping logo") */
+.auth-brand{display:flex;align-items:center;gap:12px}
+.auth-brand .auth-logo{margin-bottom:0;flex:none}
 .auth-sub{color:var(--muted);margin:6px 0 4px}
 .auth-btn-hitam{display:block;width:100%;background:var(--navy);color:#fff;font-weight:700;
   border:0;border-radius:14px;padding:14px;cursor:pointer;margin-top:16px}
@@ -537,9 +547,9 @@ ul.riwayat .tx-nom.in{color:var(--green)}
 @keyframes masuk-kanan{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 @keyframes masuk-kiri{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
 @keyframes masuk-awal{from{opacity:0}to{opacity:1}}
-.anim-maju{animation:masuk-kanan .3s ease}
-.anim-mundur{animation:masuk-kiri .3s ease}
-.anim-awal{animation:masuk-awal .3s ease}
+.anim-maju{animation:masuk-kanan .18s ease} /* v6.12: dulu .3s */
+.anim-mundur{animation:masuk-kiri .18s ease} /* v6.12: dulu .3s */
+.anim-awal{animation:masuk-awal .18s ease} /* v6.12: dulu .3s */
 .fade-masuk{animation:masuk-awal .35s ease}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 
@@ -979,14 +989,14 @@ html[data-theme="dark"] .modal .panel,html[data-theme="dark"] .sheet .panel{
 
 /* --- V2-9. Donut Peta Uang: reveal radial + fade bertahap + glow --- */
 .donut5 svg{filter:drop-shadow(0 8px 18px rgb(15 118 110 / .22))}
-#peta-donut-seg circle{animation:donut-seg .8s cubic-bezier(.22,1,.36,1) both;
+#peta-donut-seg circle{animation:donut-seg .35s cubic-bezier(.22,1,.36,1) both; /* v6.12: dulu .8s */
   clip-path:circle(75% at 50% 50%)}
-#peta-donut-seg circle:nth-child(2){animation-delay:.1s}
-#peta-donut-seg circle:nth-child(3){animation-delay:.2s}
-#peta-donut-seg circle:nth-child(4){animation-delay:.3s}
+#peta-donut-seg circle:nth-child(2){animation-delay:.05s} /* v6.12: dulu .1s */
+#peta-donut-seg circle:nth-child(3){animation-delay:.1s} /* v6.12: dulu .2s */
+#peta-donut-seg circle:nth-child(4){animation-delay:.15s} /* v6.12: dulu .3s */
 @keyframes donut-seg{from{opacity:0;clip-path:circle(0% at 50% 50%)}
   to{opacity:1;clip-path:circle(75% at 50% 50%)}}
-#peta-donut-tengah tspan{animation:donut-teks .5s cubic-bezier(.22,1,.36,1) .25s both}
+#peta-donut-tengah tspan{animation:donut-teks .3s cubic-bezier(.22,1,.36,1) both} /* v6.12: dulu .5s + delay .25s */
 @keyframes donut-teks{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 
 /* --- V2-10. Baris kategori: chip ikon + bar beranimasi berpendar --- */
@@ -997,7 +1007,7 @@ html[data-theme="dark"] .modal .panel,html[data-theme="dark"] .sheet .panel{
   box-shadow:inset 0 1px 0 rgb(255 255 255 / .4),0 2px 6px rgb(23 35 28 / .18)}
 .kat-bar .kb-row span>i::after{content:"";position:absolute;inset:0;border-radius:8px;
   background:linear-gradient(135deg,rgb(255 255 255 / .35),transparent 55%)}
-.bar i{transition:width .9s cubic-bezier(.22,1,.36,1)}
+.bar i{transition:width .35s cubic-bezier(.22,1,.36,1)} /* v6.12: dulu .9s — bar Budget tidak lagi tumbuh pelan di setiap kunjungan Peta */
 .kat-bar .bar i{box-shadow:0 0 10px rgb(20 184 166 / .55)}
 #terpakai-bar{box-shadow:0 0 12px rgb(20 184 166 / .6)}
 
@@ -1626,7 +1636,7 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
     <div class="side-bawah">
       <div><button id="tema-btn" type="button">Mode gelap</button></div>
       <div><button id="keluar" type="button" hidden>Keluar</button></div>
-      <div style="margin-top:8px">Versi 2026-12-04-dashboard-v6.11</div>
+      <div style="margin-top:8px">Versi 2026-12-04-dashboard-v6.12</div>
     </div>
   </aside>
 
@@ -1676,8 +1686,10 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
       </div>
       <div id="login" class="auth-deck-card flip-muka" data-kartu="masuk" hidden>
         <div class="auth-card">
-          <div class="auth-logo" aria-hidden="true"><svg viewBox="0 0 66 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#1D4ED8" stroke="#F6F4EE" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#F6F4EE" stroke="#17231C" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#1D4ED8"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g></svg></div>
-          <h1 class="auth-judul">Sisa</h1>
+          <div class="auth-brand">
+            <div class="auth-logo" aria-hidden="true"><svg viewBox="0 0 66 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#1D4ED8" stroke="#F6F4EE" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#F6F4EE" stroke="#17231C" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#1D4ED8"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g></svg></div>
+            <h1 class="auth-judul">Sisa</h1>
+          </div>
           <p class="auth-sub">Simpan datamu aman dan pakai di banyak perangkat.</p>
           <div class="auth-seg" role="group" aria-label="Masuk atau daftar">
             <button type="button" id="auth-ke-masuk-2" class="on">Masuk</button>
@@ -1814,7 +1826,7 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
       <!-- Header HP (v5.6): brand + tombol profil ke Akun. Sembunyi di desktop
            (CSS .app-head) dan saat belum masuk (di dalam #app yang hidden). -->
       <header class="app-head">
-        <span class="brand">Sisa</span>
+        <span class="brand"><svg class="brand-logo" viewBox="0 0 66 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#1D4ED8" stroke="#F6F4EE" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#F6F4EE" stroke="#17231C" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#1D4ED8"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g></svg>Sisa</span>
         <button type="button" id="profil-btn" class="ikon-btn" aria-label="Akun &amp; Lainnya"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></button>
       </header>
 
@@ -2229,7 +2241,7 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
           <button class="menu-row" type="button" data-goto="tema"><span class="ic">&#127769;</span><span>Mode gelap<span class="sub">Ikuti sistem, terang, atau gelap</span></span><span class="panah">&#8250;</span></button>
         </div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-dashboard-v6.11</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-dashboard-v6.12</p>
         <footer>
           <p><button id="reset" type="button">Reset data demo</button> &middot; <a href="index.html">Kembali ke landing page</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
@@ -2454,7 +2466,7 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
         </div>
         <div class="card" style="margin-top:14px" id="sk-email-card">
           <h3>Ganti email</h3>
-          <p class="hint" style="margin:0 0 12px">Email baru baru berlaku setelah kamu mengonfirmasi lewat tautan yang dikirim ke email barumu. Email lamamu tetap dipakai sampai konfirmasi selesai.</p>
+          <p class="hint" id="sk-email-info" style="margin:0 0 12px">Email baru hanya berlaku setelah kamu mengonfirmasi lewat tautan yang dikirim ke email barumu. Email lamamu tetap dipakai sampai konfirmasi selesai.</p>
           <div id="sk-email-form">
             <label for="sk-email-baru">Email baru</label>
             <input id="sk-email-baru" type="email" autocomplete="email" placeholder="nama@email.com">
@@ -2943,7 +2955,11 @@ var toastTimer=null;
 var lastDeleted=null;
 var hapusArmedId=null;
 var hapusArmedTimer=null;
-var terakhirDonutSig=null;
+var terakhirDonutSig=null; /* signature donut Peta (cache v6.12) */
+var terakhirBudgetSig=null; /* signature Budget (cache v6.12) */
+var versiData=0; /* naik tiap render() — untuk cache Analytics di tampilkanTab (v6.12) */
+var versiAnalitikTampil=null; /* kunci terakhir renderAnalytics */
+var pillRafPending=false; /* posisiPill sudah dijadwalkan ke rAF (v6.12) */
 var txBaruId=null; /* id transaksi yang baru disimpan — barisnya disorot sesaat */
 var kilauTimer=null;
 var nilaiTampil=null; /* nilai terakhir Beranda (untuk count-up ulang tiap kunjungan) */
@@ -2954,7 +2970,7 @@ var terakhirVView=null, terakhirHariAgg=null; /* untuk gambar ulang donut saat t
 function kurangiGerak(){
   try{return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){return false;}
 }
-/* Count-up angka (700ms, ease-out cubic — cukup lama supaya kelihatan).
+/* Count-up angka (v6.12: 250ms, ease-out cubic — dulu 700ms, terlalu lama saat pindah tab).
    Selalu berakhir TEPAT di nilai hitung; bila animasi terpotong /
    reduced-motion, nilai akhir tetap tampil. Panggilan baru pada elemen yang
    sama membatalkan animasi lama (id per elemen) supaya tidak berebut tulis. */
@@ -2963,7 +2979,7 @@ function animasiAngka(el,nilai,format){
   var dari=parseFloat(el.getAttribute("data-nilai")||"0")||0;
   el.setAttribute("data-nilai",String(nilai));
   if(kurangiGerak()||dari===nilai){el.textContent=format(nilai);return;}
-  var mulai=null, DUR=700;
+  var mulai=null, DUR=250;
   var id=(el._animId=(el._animId||0)+1);
   /* Pengaman: apa pun yang terjadi pada rAF, nilai akhir dipaksa tampil
      (hanya bila tidak ada animasi baru yang menggantikannya). */
@@ -2998,17 +3014,9 @@ function animasiSemuaCu(root){
     animasiAngka(el,v,el.getAttribute("data-f")==="singkat"?rpSingkat:rp);
   });
 }
-/* Count-up diulang dari 0 untuk angka .cu di dalam sebuah wadah — dipakai
-   saat tab Riwayat/Atur ditampilkan, karena angkanya dibangun ulang hanya
-   saat render (tanpa ini animasinya sudah selesai sebelum tab dilihat). */
-function ulangCuWadah(idWadah){
-  var w=$(idWadah);if(!w)return;
-  w.querySelectorAll(".cu").forEach(function(el){
-    el.setAttribute("data-nilai","0");
-    var v=parseFloat(el.getAttribute("data-v")||"0")||0;
-    animasiAngka(el,v,el.getAttribute("data-f")==="singkat"?rpSingkat:rp);
-  });
-}
+/* v6.12: ulangCuWadah DIHAPUS — .cu tidak ada di #riwayat/#akun (satu-satunya
+   .cu ada di #tagihan-list/#budget-list yang sudah di-count-up oleh
+   animasiSemuaCu saat render); pemanggilannya di tampilkanTab adalah no-op. */
 /* Toast: tampil dengan animasi masuk, sembunyi dengan fade/slide keluar. */
 function tampilToast(pesan,opts){
   opts=opts||{};
@@ -3712,6 +3720,7 @@ $("banner-ubah").addEventListener("click",function(){
 
 /* ---------- Render utama ---------- */
 function render(){
+  versiData++; /* v6.12: penanda data berubah (untuk cache Analytics di tampilkanTab). */
   var ref=hariIni();
   var siklusBaru=rollover(state,ref);
   if(siklusBaru){periodeLihat="berjalan";}
@@ -3766,6 +3775,7 @@ function render(){
   renderPeta(vView,hariAgg);
   renderInsight(c,p,vView,arsipAktif);
   renderAnalytics();
+  versiAnalitikTampil=versiData+"|"+iso(ref); /* v6.12: Analytics sudah segar untuk data ini. */
   renderRiwayat(vView,hariAgg,arsipAktif);
   renderJatah(vView);
   renderKilat(vView);
@@ -4320,9 +4330,7 @@ function gantiPeriode(val){
   if(val==="tambah"){bukaModalPeriode();render();return;}
   periodeLihat=val==="berjalan"?"berjalan":(val.indexOf("k:")===0?val:parseInt(val,10));
   render();
-  animasiMasukBeranda();
   ulangCountUpBeranda();
-  animasiGantiPeriode();
 }
 $("peta-periode").addEventListener("change",function(){gantiPeriode(this.value);});
 $("riwayat-periode").addEventListener("change",function(){gantiPeriode(this.value);});
@@ -4330,36 +4338,17 @@ $("insight-periode").addEventListener("change",function(){gantiPeriode(this.valu
 $("ke-siklus-berjalan").addEventListener("click",function(){
   periodeLihat="berjalan";
   render();
-  animasiMasukBeranda();
   ulangCountUpBeranda();
-  animasiGantiPeriode();
   window.scrollTo(0,0);
 });
-/* Ganti periode/minggu: daftar cross-fade + angka count-up ulang (dipanggil
-   di handler pemilih periode/minggu, di samping animasiMasukBeranda). */
-function animasiGantiPeriode(){
-  if(kurangiGerak())return;
-  ["kemana-list","kilat-terbaru","prediksi-card"].forEach(function(id,i){
-    var el=$(id);if(!el)return;
-    el.style.animation="fadeUp .3s ease-out "+(i*40)+"ms both";
-    setTimeout(function(){el.style.animation="";},700);
-  });
-}
-/* Entrance Beranda: kartu fade-up bertahap (stagger 50ms, total <700ms) */
-/* Entrance Beranda: kartu fade-up bertahap (stagger 50ms, total <700ms) */
-function animasiMasukBeranda(){
-  if(kurangiGerak())return;
-  var els=[];
-  var cards=$("beranda").querySelectorAll(".hero, .card, .insight-kuning");
-  cards.forEach(function(c){els.push(c);});
-  els.forEach(function(el,i){
-    el.style.animation="fadeUp .35s ease-out "+(i*50)+"ms both";
-    setTimeout(function(){el.style.animation="";},1000);
-  });
-}
-/* Count-up diulang dari 0 setiap Beranda ditampilkan (pindah tab / ganti
-   periode / ganti minggu) supaya animasi selalu kelihatan, bukan cuma saat
-   muat baru. Nilai akhir tetap persis hasil hitung. */
+/* v6.12: animasiMasukBeranda + animasiGantiPeriode DIHAPUS — keduanya
+   menyetel "fadeUp" yang keyframes-nya TIDAK ADA (no-op), hanya menyisakan
+   setTimeout yang menunda settled. Entrance Beranda tetap ada lewat
+   .anim-maju/.anim-mundur + v5-masuk pada kartu. */
+/* Count-up Beranda di setiap kunjungan (pindah tab / ganti periode / ganti
+   minggu). v6.12: JANGAN reset data-nilai ke 0 — animasiAngka langsung
+   tampil bila nilainya sama (dari===nilai), dan bila berubah ia menghitung
+   dari nilai lama (bukan dari 0). Nilai akhir tetap persis hasil hitung. */
 function ulangCountUpBeranda(){
   if(!nilaiTampil)return;
   /* Hormati "Sembunyikan nominal": bila aktif, hero tetap Rp titik-titik
@@ -4369,8 +4358,7 @@ function ulangCountUpBeranda(){
   [["jatah",nilaiTampil.jatah],["sisa-uang",nilaiTampil.sisa],["r-gaji",nilaiTampil.gaji],["r-tagihan",nilaiTampil.tagihan],["r-target",nilaiTampil.target],["r-bebas",nilaiTampil.bebas]].forEach(function(p){
     var el=$(p[0]);if(!el||p[1]==null)return;
     if(sembunyi){el.textContent="Rp \u2022\u2022\u2022";return;}
-    el.setAttribute("data-nilai","0");
-    animasiAngka(el,p[1]);
+    animasiAngka(el,p[1]); /* v6.12: tanpa reset ke 0 (lihat komentar fungsi). */
   });
 }
 /* Bar Beranda beranimasi ulang dari 0 tiap kunjungan tab (seperti count-up). */
@@ -4391,11 +4379,18 @@ function renderPeta(v,hariAgg){
   var keluar=hariAgg?hariAgg.keluar:v.keluar;
   var totalMasuk=v.gaji+(v.pemasukan||0);
   var kosong=totalMasuk<=0&&keluar<=0;
+  /* v6.12: cache donut/alur/kemana — bila signature data sama dengan render
+     sebelumnya, jangan bangun ulang (segmen donut + bar alur akan
+     menganimasikan ulang tanpa alasan di setiap kunjungan Peta). Saat
+     kosong, tanda tangan di-reset supaya kembali berisi tetap menggambar. */
+  var tagihan=v.tagihan==null?0:v.tagihan, target=v.target==null?0:v.target;
+  var sigPeta=[totalMasuk,tagihan,target,keluar,Math.max(0,v.sisaUang),v.bebas,v.laju,v.sisaHari,v.hariBerjalan,JSON.stringify(v.perKat||{}),hariAgg?(hariAgg.tanggal+":"+(hariAgg.keluar||0)+":"+JSON.stringify(hariAgg.perKat||{})):""].join("|");
+  if(sigPeta===terakhirDonutSig&&!kosong)return;
+  terakhirDonutSig=kosong?null:sigPeta;
   $("peta-kosong").hidden=!kosong;
   $("peta-konten").hidden=kosong;
   if(kosong)return;
   /* Donut: Tagihan / Tabungan / Terpakai / Sisa jatah. */
-  var tagihan=v.tagihan==null?0:v.tagihan, target=v.target==null?0:v.target;
   var bag=[
     ["Tagihan",tagihan,"#1E40AF"],
     ["Tabungan",target,"#0f7a4d"],
@@ -4627,6 +4622,11 @@ function renderBudget(v,hariAgg){
   var perKat=hariAgg?hariAgg.perKat:v.perKat;
   var box=$("budget-list");
   var pen=$("budget-penjelasan");
+  /* v6.12: cache Budget — jangan bangun ulang bila data sama (bar akan
+     tumbuh dari 0 lagi tanpa alasan di setiap kunjungan Peta). */
+  var sigBudget=[v.bebas,totalHari,hariFair,keluar,JSON.stringify(perKat||{}),hariAgg?hariAgg.tanggal:""].join("|");
+  if(sigBudget===terakhirBudgetSig)return;
+  terakhirBudgetSig=sigBudget;
   if(fair>0){
     var pctFair=keluar>0?Math.round(keluar/fair*100):0;
     pen.textContent=hariAgg
@@ -5128,14 +5128,14 @@ $("pk-simpan").addEventListener("click",function(){
   if(!gajiPk||gajiPk<=0){pesan.textContent="Isi gaji periode ini dengan angka lebih dari Rp0.";$("pk-gaji").focus();return;}
   var tagihanPk=num($("pk-tagihan").value), targetPk=num($("pk-target").value);
   var ada=(state.periodeKustom||[]).find(function(k){return k.mulai===mulai&&k.selesai===selesai;});
-  if(ada){ada.gaji=gajiPk;ada.tagihan=tagihanPk;ada.target=targetPk;save();tampilToast("Periode diperbarui: gaji "+rp(gajiPk)+", tagihan "+rp(tagihanPk)+", target "+rp(targetPk)+".",{sukses:true});periodeLihat="k:"+ada.id;tutupModalPeriode();render();animasiMasukBeranda();ulangCountUpBeranda();animasiGantiPeriode();return;}
+  if(ada){ada.gaji=gajiPk;ada.tagihan=tagihanPk;ada.target=targetPk;save();tampilToast("Periode diperbarui: gaji "+rp(gajiPk)+", tagihan "+rp(tagihanPk)+", target "+rp(targetPk)+".",{sukses:true});periodeLihat="k:"+ada.id;tutupModalPeriode();render();ulangCountUpBeranda();return;}
   var id="k"+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36); /* acak: Date.now saja bisa kembar bila dua periode disimpan dalam milidetik yang sama */
   if(!Array.isArray(state.periodeKustom))state.periodeKustom=[];
   state.periodeKustom.push({id:id,mulai:mulai,selesai:selesai,gaji:gajiPk,tagihan:tagihanPk,target:targetPk});
   save();
   periodeLihat="k:"+id;
   tutupModalPeriode();
-  render();animasiMasukBeranda();ulangCountUpBeranda();animasiGantiPeriode();
+  render();ulangCountUpBeranda();
 });
 /* Peringatan bila rentang yang dimasukkan sama persis dengan siklus
    otomatis yang sudah ada (revisi fleksibel 30 Nov 2026): tidak
@@ -5168,7 +5168,7 @@ $("pk-daftar").addEventListener("click",function(e){
   save();
   if(periodeLihat==="k:"+id){periodeLihat="berjalan";}
   renderDaftarPeriodeKustom();
-  render();animasiMasukBeranda();ulangCountUpBeranda();animasiGantiPeriode();
+  render();ulangCountUpBeranda();
 });
 /* ---------- Kunci gaji siklus baru (30 Nov 2026) ----------
    Gaji tiap bulan bisa berubah; saat rollover membuat siklus baru,
@@ -5507,8 +5507,18 @@ $("app").addEventListener("touchmove",function(e){
   if(swipeId===null||!e.touches||!e.touches[0])return;
   var t=e.touches[0];
   var dx=t.clientX-swipeX, dy=t.clientY-swipeY;
-  if(!swipeCegahScroll&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)*1.2)swipeCegahScroll=true;
+  /* v6.12: ambang dilonggarkan 6->12px + syarat horizontal diperketat
+     (dx > dy*1.5) supaya geser diagonal (niat scroll) tidak "macet". */
+  if(!swipeCegahScroll&&Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.5)swipeCegahScroll=true;
   if(swipeCegahScroll)e.preventDefault();
+  /* v6.12: picu pindah tab lebih awal — begitu dx melewati 60px (ambang
+     yang sama dengan pointerup), tanpa menunggu jari diangkat. */
+  if(swipeCegahScroll&&Math.abs(dx)>=60){
+    var i=SWIPE_ORDER.indexOf(tabAktif);if(i<0)i=0;
+    var j=dx<0?i+1:i-1;
+    swipeId=null;swipeCegahScroll=false;
+    if(j>=0&&j<SWIPE_ORDER.length)tampilkanTab(SWIPE_ORDER[j]);
+  }
 },{passive:false});
 $("app").addEventListener("touchend",function(){swipeCegahScroll=false;});
 $("app").addEventListener("touchcancel",function(){swipeCegahScroll=false;swipeId=null;});
@@ -6007,9 +6017,7 @@ function posisiNotch(anim){
   if(!anim||kurangGerak){
     void dot.offsetWidth;
     dot.classList.remove("tanpa-anim");
-  }else{
-    dot.animate([{transform:"translateY(0)"},{transform:"translateY(-4px)",offset:.5},{transform:"translateY(0)"}],{duration:450,easing:"ease-in-out"});
-  }
+  } /* v6.12: bounce notch 450ms dihapus — dot cukup bergeser lewat transisi left .45s; bounce menunda settled. */
 }
 function posisiPill(anim){
   posisiNotch(anim);
@@ -6050,33 +6058,33 @@ function tampilkanTab(nama){
   setTimeout(function(){
     if(token!==arahToken)return;
     HALAMAN[nama].forEach(function(id){var el=$(id);if(el)el.classList.remove("anim-maju","anim-mundur","anim-awal");});
-  },400);
+  },250); /* v6.12: dulu 400ms */
   var navNama=SUB_AKUN.indexOf(nama)>=0?"akun":(SUB_BERANDA.indexOf(nama)>=0?"beranda":(nama==="setup-panel"?"siklus-gajian":nama));
   navLinks.forEach(function(a){a.classList.toggle("on",a.getAttribute("data-tab")===navNama);});
-  posisiPill(true);
-  /* v6.3: koreksi notch setelah layout settle. offsetLeft/offsetWidth tab
-     sempat terbaca dari layout transien saat pindah ke layar tinggi
-     (Siklus Gajian + setup) sehingga notch meleset ~11px; koreksi instan
-     500ms kemudian, hanya bila masih di tab yang sama. */
-  (function(namaKoreksi){setTimeout(function(){if(tabAktif===namaKoreksi)posisiPill(false);},500);})(nama);
+  /* v6.12: posisi pill/notch dibaca di rAF (setelah paint) supaya tidak
+     memaksa layout sinkron tepat setelah mutasi 15 seksi. Koreksi 500ms
+     dihapus — pembacaan di rAF sudah dari layout yang settle. */
+  if(!pillRafPending){pillRafPending=true;requestAnimationFrame(function(){pillRafPending=false;posisiPill(true);});}
   /* 4 Des 2026 - JANGAN scroll ke atas saat pindah tab: scrollTo(0,0)
      mengubah posisi scroll sehingga URL bar HP muncul/sembunyi dan
      tinggi viewport berubah, membuat tab bar bawah ikut lompat.
      Posisi scroll dipertahankan antar tab; geser ke atas manual
      untuk melihat bagian atas layar. */
   try{history.replaceState(null,"","#"+nama);}catch(e){}
-  if(nama==="beranda"){animasiMasukBeranda();ulangCountUpBeranda();animasiBarBeranda();}
-  if(nama==="riwayat")ulangCuWadah("riwayat");
-  if(nama==="akun")ulangCuWadah("akun");
+  if(nama==="beranda"){ulangCountUpBeranda();animasiBarBeranda();}
   if(nama==="ocr")ocrResetLayar();
   if(nama==="sinkron")renderSinkron();
-  if(nama==="peta"||nama==="insight")renderAnalytics();
+  if(nama==="peta"||nama==="insight"){
+    /* v6.12: cache Analytics — hitung ulang hanya bila data berubah (atau
+       ganti hari); render() sudah menghitungnya tiap data berubah. */
+    var kunciAnalitik=versiData+"|"+iso(hariIni());
+    if(kunciAnalitik!==versiAnalitikTampil){versiAnalitikTampil=kunciAnalitik;renderAnalytics();}
+  }
   if(nama==="privasi")renderPrivasi();
   if(nama==="peta"){
-    /* Budget + donut digambar ulang di SETIAP kunjungan tab Peta (bukan hanya
-       saat data berubah): reset tanda tangan supaya segmen selalu menggambar
-       masuk dan bar Budget selalu tumbuh dari 0. */
-    terakhirDonutSig=null;
+    /* v6.12: Budget + donut TIDAK digambar ulang di setiap kunjungan —
+       renderBudget/renderPeta sudah punya cache signature sendiri (hanya
+       rebuild bila data berubah); di sini cukup panggil keduanya. */
     if(terakhirVView){renderBudget(terakhirVView,terakhirHariAgg);renderPeta(terakhirVView,terakhirHariAgg);}
   }
 }
@@ -6507,6 +6515,7 @@ function renderSkAkun(){
   var d=$("sk-sandi-demo");if(d)d.hidden=!demo;
   var ef=$("sk-email-form");if(ef)ef.hidden=demo;
   var ed=$("sk-email-demo");if(ed)ed.hidden=!demo;
+  var ei=$("sk-email-info");if(ei)ei.hidden=demo; /* v6.12: penjelasan konfirmasi hanya relevan bila sudah masuk. */
   var hc=$("sk-hapus-card");if(hc)hc.hidden=demo;
   var t=$("sk-pengingat-toggle");if(t)t.checked=pengingatHarianAktif();
 }

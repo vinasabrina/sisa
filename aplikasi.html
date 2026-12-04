@@ -451,6 +451,7 @@ ul.riwayat .tx-nom.in{color:var(--green)}
 /* v6.12: logo + "Sisa" sebaris di layar login (ARIEF 4 Des: "taruh tulisannya di samping logo") */
 .auth-brand{display:flex;align-items:center;gap:12px}
 .auth-brand .auth-logo{margin-bottom:0;flex:none}
+/* v6.13: pola yang sama diterapkan ke kartu Daftar (ARIEF 4 Des: "daftar juga sep") */
 .auth-sub{color:var(--muted);margin:6px 0 4px}
 .auth-btn-hitam{display:block;width:100%;background:var(--navy);color:#fff;font-weight:700;
   border:0;border-radius:14px;padding:14px;cursor:pointer;margin-top:16px}
@@ -733,6 +734,9 @@ body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,s
 @media(max-width:760px){.insg{grid-template-columns:1fr}}
 .insg .card b{display:block;margin:8px 0 4px}
 .insg .card p{margin:0;font-size:13px;color:var(--muted)}
+/* v6.14: kartu .insg tidak boleh kena .card + .card{margin-top:14px} —
+   #ins-kategori jadi 14px lebih pendek + mulai 14px lebih rendah. */
+.insg .card{margin-top:0}
 .out2{background:var(--blue-soft);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:13.5px}
 .warn{color:var(--red)}
 .chart-svg{width:100%;height:auto;display:block;margin-top:6px}
@@ -1636,7 +1640,7 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
     <div class="side-bawah">
       <div><button id="tema-btn" type="button">Mode gelap</button></div>
       <div><button id="keluar" type="button" hidden>Keluar</button></div>
-      <div style="margin-top:8px">Versi 2026-12-04-dashboard-v6.12</div>
+      <div style="margin-top:8px">Versi 2026-12-04-dashboard-v6.14</div>
     </div>
   </aside>
 
@@ -1659,8 +1663,10 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
       <div class="flip-dalam">
       <div id="buat-akun" class="auth-deck-card flip-belakang" data-kartu="daftar" hidden>
         <div class="auth-card">
-          <div class="auth-logo" aria-hidden="true"><svg viewBox="0 0 66 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#1D4ED8" stroke="#F6F4EE" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#F6F4EE" stroke="#17231C" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#1D4ED8"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g></svg></div>
-          <h1 class="auth-judul">Sisa</h1>
+          <div class="auth-brand">
+            <div class="auth-logo" aria-hidden="true"><svg viewBox="0 0 66 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#1D4ED8" stroke="#F6F4EE" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#F6F4EE" stroke="#17231C" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#1D4ED8"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g></svg></div>
+            <h1 class="auth-judul">Sisa</h1>
+          </div>
           <p class="auth-sub">Simpan datamu aman dan pakai di banyak perangkat.</p>
           <div class="auth-seg" role="group" aria-label="Masuk atau daftar">
             <button type="button" id="auth-ke-masuk">Masuk</button>
@@ -2166,8 +2172,7 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
             <h1>Insight</h1>
             <p class="sub" id="insight-sub">Ringkasan kebiasaan pengeluaranmu di siklus ini, dihitung dari transaksi yang kamu catat.</p>
           </div>
-          <button class="ikon-btn tema-ikon-btn" type="button" data-tema-toggle aria-label="Ganti tema">&#9790;</button>
-        </div>
+                  </div>
         <div class="periode-row" style="margin-top:0">
           <label for="insight-periode">Pilih Periode</label>
           <select id="insight-periode" aria-label="Pilih periode siklus"></select>
@@ -2241,7 +2246,7 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
           <button class="menu-row" type="button" data-goto="tema"><span class="ic">&#127769;</span><span>Mode gelap<span class="sub">Ikuti sistem, terang, atau gelap</span></span><span class="panah">&#8250;</span></button>
         </div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-dashboard-v6.12</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-dashboard-v6.14</p>
         <footer>
           <p><button id="reset" type="button">Reset data demo</button> &middot; <a href="index.html">Kembali ke landing page</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
@@ -2266,9 +2271,9 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
           <button class="ikon-btn tema-ikon-btn" type="button" data-tema-toggle aria-label="Ganti tema">&#9790;</button>
         </div>
         <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="akun">&larr; Kembali ke Akun &amp; Lainnya</button>
-        <div class="stack">
+        <div class="stack" style="max-width:none">
           <section class="card"><h2>Tanggal gajian</h2>
-            <div class="fld" style="margin-top:0"><label for="sg">Gajian tiap tanggal</label><p class="h">Pilih tanggal gaji masuk (1&ndash;31). Periode berikutnya dihitung dari tanggal ini.</p><input id="sg" type="number" min="1" max="31" step="1" inputmode="numeric"></div>
+            <div class="fld" style="margin-top:0"><p class="h">Pilih tanggal gaji masuk (1&ndash;31). Periode berikutnya dihitung dari tanggal ini.</p><input id="sg" type="number" min="1" max="31" step="1" inputmode="numeric" aria-label="Tanggal gajian"></div>
             <div class="out2" id="so2" aria-live="polite"></div>
             <div class="acts" style="margin-top:12px"><button class="btn" id="sgb">Simpan</button></div>
           </section>

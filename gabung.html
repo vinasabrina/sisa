@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<!-- gabung.html v2 2026-12-04 — salinan new-we/sisa, UI biru v5 -->
+<!-- gabung.html v3 2026-12-04 — salinan new-we/sisa, UI biru v5 -->
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Gabung Waitlist — Sisa</title>
+<title>Daftar Akses Awal — Sisa</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2Fsvg%27%20viewBox%3D%270%200%2066%2064%27%3E%3Cg%20transform%3D%27translate%282%2C9%29%27%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2762%27%20height%3D%2746%27%20rx%3D%2710%27%20fill%3D%27%231D4ED8%27%20stroke%3D%27%230E1E33%27%20stroke-width%3D%273%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%276%27%20width%3D%2724%27%20height%3D%2718%27%20rx%3D%276%27%20fill%3D%27%23EAF1FE%27%20stroke%3D%27%230E1E33%27%20stroke-width%3D%272.5%27%2F%3E%3Ccircle%20cx%3D%2752%27%20cy%3D%2715%27%20r%3D%272.5%27%20fill%3D%27%231D4ED8%27%2F%3E%3Ctext%20x%3D%2723%27%20y%3D%2734%27%20font-family%3D%27sans-serif%27%20font-size%3D%2728%27%20font-weight%3D%27800%27%20fill%3D%27%23FFFFFF%27%20text-anchor%3D%27middle%27%3ES%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E">
 <meta name="description" content="Sisa mengubah gaji dan tanggal gajian jadi satu angka harian, supaya uangmu cukup sampai gajian berikutnya. Foto struk, jumlah terisi otomatis lewat pemindai OCR. Tanpa akses rekening.">
-<meta property="og:title" content="Gabung Waitlist — Sisa">
+<meta property="og:title" content="Daftar Akses Awal — Sisa">
 <meta property="og:description" content="Sisa mengubah gaji dan tanggal gajian jadi satu angka harian, supaya uangmu cukup sampai gajian berikutnya. Foto struk, jumlah terisi otomatis lewat pemindai OCR. Tanpa akses rekening.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://vinasabrina.github.io/sisa/gabung.html">
@@ -15,18 +15,18 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Gabung Waitlist — Sisa">
+<meta name="twitter:title" content="Daftar Akses Awal — Sisa">
 <meta name="twitter:description" content="Sisa mengubah gaji dan tanggal gajian jadi satu angka harian, supaya uangmu cukup sampai gajian berikutnya. Foto struk, jumlah terisi otomatis lewat pemindai OCR. Tanpa akses rekening.">
 <meta name="twitter:image" content="https://vinasabrina.github.io/sisa/og-image.png">
 <noscript><style>.muncul{opacity:1!important;transform:none!important}</style></noscript>
 <style>
-/* gabung.html v2 — SALINAN PENUH landing new-we/sisa (index.html) dengan UI
+/* gabung.html v3 — SALINAN PENUH landing new-we/sisa (index.html) dengan UI
    biru v5 (perintah ARIEF 4 Des 13:44 "copy masukin ke gabung.html").
    Isi disalin verbatim: hero + kalkulator jatah, masalah + scene WOW "HP
-   hidup" 12 detik, fitur, cara kerja, struk, privasi, FAQ, form waitlist,
+   hidup" 12 detik, fitur, cara kerja, struk, privasi, FAQ, form akses awal,
    footer. Yang diubah HANYA warna (teal -> biru v5) + navigasi halaman
-   waitlist (header "Masuk / Daftar" -> aplikasi.html, "Kembali" -> index.html).
-   Form waitlist (endpoint, payload, field, opsi) TIDAK diubah. */
+   akses awal (header "Masuk / Daftar" -> aplikasi.html, "Kembali" -> index.html).
+   Form akses awal (endpoint, payload, field, opsi) TIDAK diubah. */
 
 :root{
   --bg:#EAF1FE;--card:#ffffff;--ink:#0E1E33;--mute:#5B6B82;
@@ -247,7 +247,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;
 .faq-item button .tanda{flex:none;font-size:1.3rem;color:var(--brand);font-weight:400}
 .faq-jawab{max-height:0;overflow:hidden;transition:max-height .35s ease}
 .faq-jawab p{padding:0 20px 18px;color:var(--mute)}
-/* Form waitlist */
+/* Form akses awal */
 .gabung{padding:clamp(40px,6vw,80px) 0 72px}
 .form-card{background:var(--card);border:1px solid var(--line);border-radius:18px;
   padding:28px;max-width:680px;margin:0 auto;box-shadow:0 10px 30px var(--bayang)}
@@ -279,7 +279,7 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;
 .msg{margin-top:14px;font-weight:600}
 .msg.err{color:var(--bad)}
 .msg:empty{display:none}
-/* Pop-up sudah masuk waitlist */
+/* Pop-up sudah terdaftar akses awal */
 .wl-modal{position:fixed;inset:0;z-index:60;background:rgba(14,30,51,.55);display:flex;align-items:center;justify-content:center;padding:20px}
 .wl-modal[hidden]{display:none}
 .wl-modal-kartu{position:relative;background:var(--putih);border-radius:20px;max-width:420px;width:100%;padding:32px 28px 28px;text-align:center;box-shadow:0 24px 60px rgba(14,30,51,.3)}
@@ -298,7 +298,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
 }
 /* ===== REDESIGN UI v1 (4 Des 2026, new-we/sisa) — landing =====
    Blok override di akhir <style>; menimpa aturan asli tanpa mengubah
-   HTML/JS (form waitlist + scene WOW "HP hidup" tidak disentuh).
+   HTML/JS (form akses awal + scene WOW "HP hidup" tidak disentuh).
    Sumber komponen (MIT): Uiverse (uiverse.io) — tombol gradasi;
    Watermelon UI (ui.watermelon.sh) — pola kartu/blok minimal;
    Buttermax — moodboard animasi saja. */
@@ -322,7 +322,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
    Dibangun DI ATAS v1: blok ini disisipkan SETELAH blok v1 (tepat
    sebelum penutup style). Hero lebih dramatis (teks gradasi, kartu mengambang,
    mockup berpendar), CTA lebih berani, angka jatah lebih besar.
-   Form waitlist + scene WOW "HP hidup" + payload TIDAK disentuh.
+   Form akses awal + scene WOW "HP hidup" + payload TIDAK disentuh.
    Sumber komponen (MIT): Uiverse — tombol/kartu; Watermelon UI —
    pola blok/hero; Buttermax — moodboard animasi saja. */
 
@@ -380,7 +380,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
    Arah v3 (ARIEF: "lebih berani lagi, pakai warna BIRU saja"): teal DIGANTI
    TOTAL jadi BIRU BERANI — royal #1D4ED8, vivid #2563EB, dalam #1E3A8A,
    latar biru muda #EAF1FE; tipografi lebih besar + tebal (900), glow
-   lebih dalam. Form waitlist + scene WOW "HP hidup" + payload TIDAK disentuh.
+   lebih dalam. Form akses awal + scene WOW "HP hidup" + payload TIDAK disentuh.
    Sumber komponen (MIT): Uiverse — tombol/kartu; Watermelon UI —
    pola blok/hero; Buttermax — moodboard animasi saja. */
 
@@ -428,9 +428,9 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
 /* --- V3-L6. Mockup HP: glow biru --- */
 .hp{box-shadow:0 28px 68px rgb(29 78 216 / .35), 0 0 0 1px rgb(59 130 246 / .2)}
 
-/* ===== gabung.html v2 — navigasi halaman waitlist =====
+/* ===== gabung.html v3 — navigasi halaman akses awal =====
    "Kembali" ke landing kartu (index.html). Header "Masuk / Daftar"
-   -> aplikasi.html. Hero + FAQ "Gabung waitlist" tetap smooth-scroll
+   -> aplikasi.html. Hero + FAQ "Daftar akses awal" tetap smooth-scroll
    ke form (#gabung). Pop-up "Mau coba aplikasi?" -> aplikasi.html. */
 .kembali{display:inline-block;margin-top:18px;color:var(--brand);
   font-weight:700;text-decoration:none}
@@ -453,7 +453,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
         <h1>Berapa yang boleh kamu pakai <span class="coret">hari ini?<svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 Q 16 2 30 7 T 60 7 T 90 6 T 118 7" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
         <p class="lede">Gaji dan tanggal gajianmu jadi satu angka harian. Struk tinggal difoto, jumlahnya terisi sendiri lewat OCR.</p>
         <div class="hero-cta">
-          <a class="btn" href="#gabung">Gabung waitlist</a>
+          <a class="btn" href="#gabung">Daftar akses awal</a>
           <a class="btn btn-ghost" href="#cara-kerja">Lihat cara kerja</a>
         </div>
         <p class="bukti"><b>Tanpa akses rekening.</b> Struk yang difoto langsung tercatat. Datamu tetap milikmu.</p>
@@ -663,14 +663,14 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
         <p class="sec-sub">Yang paling sering ditanyakan sebelum daftar.</p>
         <div class="faq-tanya muncul">
           <h3>Masih ragu?</h3>
-          <p>Gabung waitlist dulu — gratis, dan kamu bisa coba aplikasinya langsung setelah daftar.</p>
-          <a class="btn" href="#gabung">Gabung waitlist</a>
+          <p>Versi awal Sisa sudah bisa dicoba. Daftar untuk akses dan kabar fitur baru.</p>
+          <a class="btn" href="#gabung">Daftar akses awal</a>
         </div>
       </div>
       <div class="faq muncul">
         <div class="faq-item">
           <button type="button" aria-expanded="false">Apakah Sisa gratis?<span class="tanda" aria-hidden="true">+</span></button>
-          <div class="faq-jawab"><p>Gabung waitlist gratis. Harga setelah peluncuran akan diumumkan &mdash; anggota waitlist mendapat kabar pertama dan akses awal.</p></div>
+          <div class="faq-jawab"><p>Daftar akses awal gratis. Harga setelah peluncuran akan diumumkan &mdash; yang sudah daftar mendapat kabar pertama dan akses fitur baru.</p></div>
         </div>
         <div class="faq-item">
           <button type="button" aria-expanded="false">Apakah Sisa butuh akses rekening bank?<span class="tanda" aria-hidden="true">+</span></button>
@@ -681,8 +681,8 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
           <div class="faq-jawab"><p>Kamu foto struk atau bukti QRIS, pemindai membaca jumlahnya dan menampilkannya untuk diperiksa dulu. Tidak ada yang langsung tersimpan tanpa kamu ketuk Simpan.</p></div>
         </div>
         <div class="faq-item">
-          <button type="button" aria-expanded="false">Kapan bisa pakai Sisa?<span class="tanda" aria-hidden="true">+</span></button>
-          <div class="faq-jawab"><p>Sisa sedang disiapkan. Gabung waitlist dan kamu jadi yang pertama tahu saat dibuka &mdash; setelah daftar, kamu langsung bisa mencoba aplikasinya.</p></div>
+          <button type="button" aria-expanded="false">Apakah Sisa sudah bisa dipakai?<span class="tanda" aria-hidden="true">+</span></button>
+          <div class="faq-jawab"><p>Versi awal Sisa sudah bisa dicoba &mdash; setelah daftar, kamu langsung bisa memakai aplikasinya. Daftar juga memberi kabar saat ada fitur baru.</p></div>
         </div>
         <div class="faq-item">
           <button type="button" aria-expanded="false">Apakah dataku aman?<span class="tanda" aria-hidden="true">+</span></button>
@@ -696,7 +696,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
     <div class="wrap gabung-wrap">
       <div class="gabung-teks muncul">
         <h2 class="sec-judul">Siap tahu berapa boleh dipakai hari ini?</h2>
-        <p class="sec-sub">Gabung waitlist. Kamu yang pertama tahu saat Sisa dibuka.</p>
+        <p class="sec-sub">Daftar akses awal. Kamu yang pertama tahu soal fitur baru Sisa.</p>
         <ul class="cek">
           <li>Gratis — tanpa biaya</li>
           <li>Tanpa akses rekening</li>
@@ -704,7 +704,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
         </ul>
       </div>
       <div class="form-card muncul">
-        <h2>Gabung waitlist Sisa</h2>
+        <h2>Daftar akses awal Sisa</h2>
         <form id="form" novalidate>
           <input type="hidden" id="varian" name="varian" value="jatah">
           <div class="field">
@@ -752,7 +752,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
             <span>Saya setuju dihubungi tentang Sisa</span>
           </label>
           <p class="privasi-catatan">Dengan gabung, kamu menyetujui <a href="privasi.html">Kebijakan Privasi</a> Sisa.</p>
-          <button class="btn" type="submit" id="kirim">Gabung dan langsung coba aplikasi</button>
+          <button class="btn" type="submit" id="kirim">Daftar dan langsung coba aplikasi</button>
           <div class="msg" id="pesan" role="status" aria-live="polite"></div>
         </form>
       </div>
@@ -766,8 +766,8 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
   <div class="wl-modal-kartu">
     <button class="wl-modal-x" id="wl-tutup" type="button" aria-label="Tutup">&times;</button>
     <div class="wl-modal-ikon" aria-hidden="true">&#10003;</div>
-    <h3 id="wl-judul">Kamu sudah masuk waitlist</h3>
-    <p id="wl-teks">Terima kasih sudah gabung waitlist Sisa.</p>
+    <h3 id="wl-judul">Kamu sudah terdaftar</h3>
+    <p id="wl-teks">Terima kasih sudah daftar akses awal Sisa.</p>
     <p class="wl-modal-tawar">Mau coba aplikasinya sekarang?</p>
     <a class="btn" id="wl-coba" href="aplikasi.html">Coba aplikasi</a>
     <button class="btn-ghost" id="wl-nanti" type="button">Nanti dulu</button>
@@ -1030,7 +1030,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
     });
   });
 
-  /* Form waitlist — endpoint + payload dipertahankan dari versi sebelumnya
+  /* Form akses awal — endpoint + payload dipertahankan dari versi sebelumnya
      (Sheets > Apps Script). Yang berubah hanya tampilan + pertanyaan form
      mengikuti desain Client 1 Des 2026; tanggalGajian/hambatan/butuh tidak
      lagi ditanya di form ini, jadi dikirim kosong. Selama URL kosong, data
@@ -1105,7 +1105,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
     var done = function(){
       terdaftar = true;
       btn.disabled = false;
-      say("Kamu sudah masuk waitlist.", "");
+      say("Kamu sudah terdaftar di akses awal.", "");
       tampilModalWl();
     };
     var fail = function(){
@@ -1127,7 +1127,7 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
         });
         if (duplikat){
           btn.disabled = false;
-          say("Email ini sudah ada di waitlist", "err");
+          say("Email ini sudah terdaftar di akses awal", "err");
           return;
         }
         list.push(data);
@@ -1137,11 +1137,11 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
     }
   });
 
-  /* Pop-up sudah masuk waitlist */
+  /* Pop-up sudah terdaftar akses awal */
   var wlModal = document.getElementById("wl-modal"),
       wlTeks = document.getElementById("wl-teks");
   function tampilModalWl(){
-    if (namaTerdaftar) wlTeks.textContent = "Terima kasih, " + namaTerdaftar + "! Kamu sudah masuk waitlist Sisa.";
+    if (namaTerdaftar) wlTeks.textContent = "Terima kasih, " + namaTerdaftar + "! Kamu sudah terdaftar di akses awal Sisa.";
     wlModal.hidden = false;
     document.getElementById("wl-coba").focus();
   }

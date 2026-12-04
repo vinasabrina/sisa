@@ -1631,6 +1631,31 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
 /* v6.11 — kartu Profil mode demo: baris email + chip "Demo" disembunyikan
    (mengulang nama "Mode demo" + kartu status di atasnya); tombol
    "Masuk / Daftar" full-width di baris sendiri (btn btn-block). */
+
+/* v6.18 (4 Des 2026, dari 4 screenshot anotasi ARIEF):
+   1) Warna font angka kartu stat Beranda: Jatah hijau, Terpakai merah,
+      Sisa hari merah; Sisa dana tetap biru. Ikon chip mengikuti warna angka.
+      Hijau jatah dipilih terang (#4ADE80) agar kontras di atas hero biru.
+      Selector #jatah HARUS bentuk penuh #beranda .grid5>... (2 ID) karena
+      aturan V5-5 di ~1472 memakai selector itu juga dengan color:#fff.
+   2) Pill siklus #cycle bisa diklik (cursor + hover + focus). */
+#beranda .grid5>.col5:first-child>#kpis>.card.kpi:first-child .v.big{color:#4ADE80;
+  text-shadow:0 0 26px rgb(74 222 128 / .7), 0 2px 22px rgb(0 0 0 / .35)}
+#beranda .grid5>.col5:first-child>#kpis>.card.kpi:nth-child(2) .v{color:#DC2626;text-shadow:none}
+#beranda .grid5>.col5:first-child>#gaj #gaj-hari{color:#DC2626;text-shadow:none}
+#beranda .grid5>.col5:first-child>#kpis>.card.kpi:nth-child(1) .l::before{background:#DCFCE7;color:#15803D}
+#beranda .grid5>.col5:first-child>#kpis>.card.kpi:nth-child(2) .l::before{background:#FEE2E2;color:#DC2626}
+#beranda .grid5>.col5:first-child>#gaj .sub:first-child::before{background:#FEE2E2;color:#DC2626}
+#beranda #cycle{cursor:pointer}
+#beranda .top5 #cycle:hover{background:rgb(255 255 255 / .35)}
+#beranda #cycle:focus-visible{outline:2px solid #fff;outline-offset:2px}
+html[data-theme="dark"] #beranda .grid5>.col5:first-child>#kpis>.card.kpi:first-child .v.big{color:#4ADE80;
+  text-shadow:0 0 26px rgb(74 222 128 / .55), 0 2px 22px rgb(0 0 0 / .4)}
+html[data-theme="dark"] #beranda .grid5>.col5:first-child>#kpis>.card.kpi:nth-child(2) .v{color:#FCA5A5;text-shadow:none}
+html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj #gaj-hari{color:#FCA5A5;text-shadow:none}
+html[data-theme="dark"] #beranda .grid5>.col5:first-child>#kpis>.card.kpi:nth-child(1) .l::before{background:rgb(34 197 94 / .28);color:#86EFAC}
+html[data-theme="dark"] #beranda .grid5>.col5:first-child>#kpis>.card.kpi:nth-child(2) .l::before{background:rgb(239 68 68 / .28);color:#FCA5A5}
+html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj .sub:first-child::before{background:rgb(239 68 68 / .28);color:#FCA5A5}
 </style>
 </head>
 <body>
@@ -1859,7 +1884,7 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
         </div>
         <div class="top5">
           <div>
-            <span class="pill" id="cycle"></span>
+            <span class="pill" id="cycle" role="button" tabindex="0" aria-label="Ubah atau tambah periode" title="Ubah atau tambah periode"></span>
             <h1>Berapa yang aman kamu pakai per hari sampai gajian?</h1>
             <p class="sub">Sisa membagi uang setelah tabungan dan tagihan menjadi jatah harian, lalu menghitung ulang setiap kamu mencatat.</p>
           </div>
@@ -2257,7 +2282,7 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
           <button class="menu-row" type="button" data-goto="tema"><span class="ic">&#127769;</span><span>Mode gelap<span class="sub">Ikuti sistem, terang, atau gelap</span></span><span class="panah">&#8250;</span></button>
         </div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-dashboard-v6.17</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-dashboard-v6.18</p>
         <footer>
           <p><button id="reset" type="button">Reset data demo</button> &middot; <a href="index.html">Kembali ke landing page</a> &middot; <a href="privasi.html">Kebijakan Privasi</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
@@ -2281,7 +2306,7 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
           </div>
           <button class="ikon-btn tema-ikon-btn" type="button" data-tema-toggle aria-label="Ganti tema">&#9790;</button>
         </div>
-        <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="akun">&larr; Kembali ke Akun &amp; Lainnya</button>
+        <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="akun" id="kembali-siklus">&larr; Kembali ke Akun &amp; Lainnya</button>
         <div class="stack" style="max-width:none">
           <section class="card"><h2>Tanggal gajian</h2>
             <div class="fld" style="margin-top:0"><p class="h">Pilih tanggal gaji masuk (1&ndash;31). Periode berikutnya dihitung dari tanggal ini.</p><input id="sg" type="number" min="1" max="31" step="1" inputmode="numeric" aria-label="Tanggal gajian"></div>
@@ -2957,6 +2982,11 @@ var BULAN_PANJANG=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agu
 var fmtTglPanjang=function(d){return d.getDate()+" "+BULAN_PANJANG[d.getMonth()]+" "+d.getFullYear();};
 var fmtTglPanjangISO=function(s){return fmtTglPanjang(parseISO(s));};
 var fmtTglISO=function(s){return fmtTgl(parseISO(s));};
+/* v6.18: format tanggal dengan nama hari ("Minggu, 22 Nov 2026").
+   Dipakai HANYA di header grup tanggal Daftar transaksi (Riwayat);
+   fmtTgl/fmtTglISO di tempat lain TIDAK berubah. */
+var fmtTglHari=function(d){return HARI[d.getDay()]+", "+fmtTgl(d);};
+var fmtTglISOHari=function(s){return fmtTglHari(parseISO(s));};
 var esc=function(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");};
 
 var state=null;
@@ -4727,7 +4757,7 @@ function daftarTxHTML(list,arsipAktif){
     if(t.tanggal!==tglTerakhir){
       tglTerakhir=t.tanggal;
       var g=tot[t.tanggal];
-      html+='<li class="riwayat-tgl"><span>'+fmtTglISO(t.tanggal)+'</span><span class="riwayat-tgl-total">+'+rp(g.msk)+' \u00b7 \u2212'+rp(g.klr)+'</span></li>';
+      html+='<li class="riwayat-tgl"><span>'+fmtTglISOHari(t.tanggal)+'</span><span class="riwayat-tgl-total">+'+rp(g.msk)+' \u00b7 \u2212'+rp(g.klr)+'</span></li>';
     }
     html+=barisTxHTML(t,arsipAktif);
   });
@@ -5127,6 +5157,11 @@ function bukaModalPeriode(){
   $("modal-periode").classList.add("on");
 }
 function tutupModalPeriode(){$("modal-periode").classList.remove("on");}
+/* v6.18: pill siklus di banner Beranda bisa diklik -> buka modal Tambah periode. */
+(function(){var p=$("cycle");if(!p)return;
+  p.addEventListener("click",function(){bukaModalPeriode();});
+  p.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();bukaModalPeriode();}});
+})();
 function renderDaftarPeriodeKustom(){
   var list=(state.periodeKustom||[]);
   var box=$("pk-daftar");
@@ -6001,7 +6036,17 @@ var SUB_BERANDA=["jatah","catat","catat-lengkap","ocr"];
 /* Tombol "Ubah ..." (Beranda + kartu Pemasukan/Pengeluaran) -> Set Up Inputan
    di bawah Siklus Gajian (v6.3). Delegasi dokumen karena tombol di kartu
    dirender ulang tiap render(). */
+/* v6.18: tombol kembali layar Siklus konteks-sadar — masuk dari Beranda
+   ("Ubah modal gajian"/"Ubah tanggal") kembali ke Beranda; masuk dari menu
+   Akun kembali ke Akun & Lainnya. Handler .btn-kembali-v66 membaca
+   data-kembali saat diklik, jadi cukup ubah atribut + teksnya. */
+function aturKembaliSiklus(asal){
+  var b=$("kembali-siklus");if(!b)return;
+  b.setAttribute("data-kembali",asal);
+  b.innerHTML=asal==="beranda"?"&larr; Kembali ke Beranda":"&larr; Kembali ke Akun &amp; Lainnya";
+}
 function bukaSetup(){
+  aturKembaliSiklus("beranda");
   tampilkanTab("siklus-gajian");
   var p=$("setup-panel");
   if(p)setTimeout(function(){p.scrollIntoView({block:"start"});},80);
@@ -6293,7 +6338,7 @@ document.querySelectorAll(".btn-kembali-v66").forEach(function(b){
 
 /* Menu Akun + tombol-tombol pindah layar. */
 document.querySelectorAll("[data-goto]").forEach(function(b){
-  b.addEventListener("click",function(){tampilkanTab(b.getAttribute("data-goto"));});
+  b.addEventListener("click",function(){if(b.getAttribute("data-goto")==="siklus-gajian")aturKembaliSiklus("akun");tampilkanTab(b.getAttribute("data-goto"));});
 });
 $("ke-siklus-berjalan").addEventListener("click",function(){gantiPeriode("berjalan");});
 $("peta-catat-pertama").addEventListener("click",function(){tampilkanTab("catat");});

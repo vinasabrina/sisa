@@ -1526,9 +1526,6 @@ html[data-theme="dark"] #beranda #chartCard .leg span{background:rgb(30 58 138 /
 #siklus-gajian .stack{margin-left:auto;margin-right:auto}
 .brand-logo{width:30px;height:30px;vertical-align:-7px;margin-right:8px}
 /* v6.6 revisi 12/13 */
-#gabung{max-width:480px;margin:0 auto}
-#gabung .auth-card{margin-top:36px}
-#gabung .auth-btn-hitam{text-decoration:none;text-align:center}
 .ob-langkah{color:#b9c6de;font-size:.9rem;font-weight:700;margin:14px 0 0}
 #ob-langkah2{margin-top:18px}
 #ob-langkah2 h2{color:#fff;font-size:1.15rem}
@@ -1567,7 +1564,7 @@ html,body{overflow-x:clip}
     <div class="side-bawah">
       <div><button id="tema-btn" type="button">Mode gelap</button></div>
       <div><button id="keluar" type="button" hidden>Keluar</button></div>
-      <div style="margin-top:8px">Versi 2026-12-04-dashboard-v6.7</div>
+      <div style="margin-top:8px">Versi 2026-12-04-dashboard-v6.8</div>
     </div>
   </aside>
 
@@ -1586,15 +1583,6 @@ html,body{overflow-x:clip}
 
     <!-- 11 Masuk / Daftar -->
     <section id="auth" hidden>
-      <div id="gabung" hidden>
-        <div class="auth-card">
-          <div class="auth-logo" aria-hidden="true"><svg viewBox="0 0 66 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#1D4ED8" stroke="#F6F4EE" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#F6F4EE" stroke="#17231C" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#1D4ED8"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g></svg></div>
-          <h1 class="auth-judul">Selamat datang di Sisa</h1>
-          <p class="auth-sub">Perencana gajian untuk anak kos &mdash; jatah harian otomatis sampai gajian, supaya uangmu cukup sampai akhir bulan.</p>
-          <a class="auth-btn-hitam" id="gabung-waitlist" href="index.html">Gabung Waitlist</a>
-          <button class="auth-btn-ghost" id="gabung-masuk" type="button">Masuk / Daftar</button>
-        </div>
-      </div>
       <div id="auth-deck" class="auth-deck" data-depan="masuk" hidden>
       <div class="flip-dalam">
       <div id="buat-akun" class="auth-deck-card flip-belakang" data-kartu="daftar" hidden>
@@ -2160,7 +2148,7 @@ html,body{overflow-x:clip}
           <button class="menu-row" type="button" data-goto="tema"><span class="ic">&#127769;</span><span>Mode gelap<span class="sub">Ikuti sistem, terang, atau gelap</span></span><span class="panah">&#8250;</span></button>
         </div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-dashboard-v6.7</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-dashboard-v6.8</p>
         <footer>
           <p><button id="reset" type="button">Reset data demo</button> &middot; <a href="index.html">Kembali ke landing page</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
@@ -3050,7 +3038,6 @@ var capLokalTerakhir=null;
 var capTerkirim=null;
 var SYNC_DIRTY_KEY=null;
 var SYNC_HAPUS_KEY=null;
-var GABUNG_KEY="sisa-gabung-dilihat";
 var SYNC_DEBOUNCE_MS=1000;
 var SYNC_TIMEOUT_MS=5000;
 function capState(st){try{return JSON.stringify(st,function(k,v){return k==="updated_at"?undefined:v;});}catch(e){return null;}}
@@ -3208,7 +3195,6 @@ function sembunyikanAkun(){
   $("buat-akun").hidden=true;
   $("login").hidden=true;
   $("reset-sandi").hidden=true;
-  var gb=$("gabung");if(gb)gb.hidden=true;
   var dk=$("auth-deck");if(dk)dk.hidden=true;
 }
 function tampilkanBuatAkun(){
@@ -3236,12 +3222,7 @@ function tampilkanLogin(){
   $("pin").hidden=true;
   $("login").hidden=false;
   $("buat-akun").hidden=false;
-  /* Revisi 12: pengguna baru melihat layar Gabung dulu; setelah pernah
-     melihatnya (flag localStorage), langsung ke deck Masuk/Daftar. */
-  var sdhGabung=false;
-  try{sdhGabung=!!localStorage.getItem(GABUNG_KEY);}catch(e){}
-  var gb=$("gabung");if(gb)gb.hidden=sdhGabung;
-  var dk=$("auth-deck");if(dk)dk.hidden=!sdhGabung;
+  var dk=$("auth-deck");if(dk)dk.hidden=false;
   $("onboarding").hidden=true;
   $("app").hidden=true;
   $("banner-gaji").hidden=true;
@@ -3257,12 +3238,6 @@ function tampilkanLogin(){
   var mb=document.querySelector("#lg-mata .mata-buka"), mt=document.querySelector("#lg-mata .mata-tutup");
   if(mb)mb.hidden=false;if(mt)mt.hidden=true;
 }
-/* Revisi 12: dari layar Gabung ke deck Masuk/Daftar (sekali saja). */
-$("gabung-masuk").addEventListener("click",function(){
-  try{localStorage.setItem(GABUNG_KEY,"1");}catch(e){}
-  $("gabung").hidden=true;
-  var dk=$("auth-deck");if(dk)dk.hidden=false;
-});
 function tampilkanResetSandi(){
   sembunyikanAkun();
   $("auth").hidden=false;

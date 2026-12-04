@@ -1,28 +1,29 @@
 <!DOCTYPE html>
+<!-- landing v2 2026-12-04 — "Selamat datang di Sisa" (biru v5).
+     Rebuild dari landing teal lama: hero + alur masuk baru (Gabung Waitlist
+     -> form di bawah; Masuk/Daftar -> aplikasi.html). Wiring form waitlist
+     disalin VERBATIM dari landing lama (endpoint Apps Script, nama field,
+     payload, pop-up "Kamu sudah masuk waitlist"). Kalkulator jatah harian
+     + simulasi dompet menipis dipertahankan, restyle biru. -->
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sisa: Berapa yang boleh kamu pakai hari ini?</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2066%2064%27%3E%3Cg%20transform%3D%27translate%282%2C9%29%27%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2762%27%20height%3D%2746%27%20rx%3D%2710%27%20fill%3D%27%230F766E%27%20stroke%3D%27%2317231C%27%20stroke-width%3D%273%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%276%27%20width%3D%2724%27%20height%3D%2718%27%20rx%3D%276%27%20fill%3D%27%23F6F4EE%27%20stroke%3D%27%2317231C%27%20stroke-width%3D%272.5%27%2F%3E%3Ccircle%20cx%3D%2752%27%20cy%3D%2715%27%20r%3D%272.5%27%20fill%3D%27%230F766E%27%2F%3E%3Ctext%20x%3D%2723%27%20y%3D%2734%27%20font-family%3D%27sans-serif%27%20font-size%3D%2728%27%20font-weight%3D%27800%27%20fill%3D%27%23FFFFFF%27%20text-anchor%3D%27middle%27%3ES%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E">
-<meta name="description" content="Sisa mengubah gaji dan tanggal gajian jadi satu angka harian, supaya uangmu cukup sampai gajian berikutnya. Foto struk, jumlah terisi otomatis lewat pemindai OCR. Tanpa akses rekening.">
+<title>Selamat datang di Sisa</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2Fsvg%27%20viewBox%3D%270%200%2066%2064%27%3E%3Cg%20transform%3D%27translate%282%2C9%29%27%3E%3Crect%20x%3D%270%27%20y%3D%270%27%20width%3D%2762%27%20height%3D%2746%27%20rx%3D%2710%27%20fill%3D%27%231D4ED8%27%20stroke%3D%27%230E1E33%27%20stroke-width%3D%273%27%2F%3E%3Crect%20x%3D%2740%27%20y%3D%276%27%20width%3D%2724%27%20height%3D%2718%27%20rx%3D%276%27%20fill%3D%27%23EAF1FE%27%20stroke%3D%27%230E1E33%27%20stroke-width%3D%272.5%27%2F%3E%3Ccircle%20cx%3D%2752%27%20cy%3D%2715%27%20r%3D%272.5%27%20fill%3D%27%231D4ED8%27%2F%3E%3Ctext%20x%3D%2723%27%20y%3D%2734%27%20font-family%3D%27sans-serif%27%20font-size%3D%2728%27%20font-weight%3D%27800%27%20fill%3D%27%23FFFFFF%27%20text-anchor%3D%27middle%27%3ES%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<meta name="description" content="Sisa — perencana gajian untuk anak kos. Jatah harian otomatis sampai gajian, supaya uangmu cukup sampai akhir bulan. Foto struk, jumlah terisi sendiri lewat OCR. Tanpa akses rekening.">
 <noscript><style>.muncul{opacity:1!important;transform:none!important}</style></noscript>
 <style>
-/* Hallmark · theme: custom (Sisa green) · genre: editorial · shape: ledger · signature: living phone · copy: verbatim · job: waitlist */
-/* Landing waitlist Sisa — rombak 2 Des 2026: tatanan ala Mercora (hero dua
-   kolom + kartu interaktif, masalah, fitur, cara kerja, FAQ, CTA), isi dan
-   scene WOW "HP Sisa yang hidup" di seksi masalah (permintaan ARIEF 2 Des).
-   Warna brand dipertahankan dari desain
-   Client 1 Des: teal #0F766E, latar #F6F4EE, ink #17231C.
-   Semua CSS/JS inline, tanpa request eksternal (font sistem saja).
-   Rombak 2 Des siang: full-width (gutter kecil, tanpa container 1080px),
-   FAQ dua kolom agar tepinya rata, pita masalah garis buku kas, pita
-   privasi gelap, kartu fitur asimetris, copy dirapikan supaya terdengar
-   seperti ditulis manusia. */
+/* Palet biru v5 (sama seperti aplikasi v5/v6.7): royal #1D4ED8, vivid #2563EB,
+   deep #1E3A8A/#172554, bg biru muda #EAF1FE, ink navy #0E1E33.
+   Kartu putih radius 16-20px, shadow lembut, tombol pil radius 99px. */
 :root{
-  --bg:#f6f4ee;--card:#ffffff;--ink:#17231c;--mute:#667a6e;
-  --line:#e2e8e3;--brand:#0f766e;--brand-dark:#0b5e57;--brand-soft:#e3efec;
-  --warn:#b3541e;--bad:#c93c3c;--mint:#bfe8e0;--putih:#f2faf7;--bayang:rgb(23 35 28 / .07);--bayang-kuat:rgb(23 35 28 / .28);--bayang-tipis:rgb(23 35 28 / .14);--brand-glow:rgb(15 118 110 / .35);--brand-glow-40:rgb(15 118 110 / .4);--brand-glow-45:rgb(15 118 110 / .45);--brand-fokus:rgb(15 118 110 / .25);--krim-72:rgb(246 244 238 / .72);--krim-22:rgb(246 244 238 / .22);--garis-halus:rgb(15 118 110 / .06);--r:16px;
+  --bg:#eaf1fe;--card:#ffffff;--ink:#0e1e33;--mute:#5b6b82;
+  --line:#d8e3f5;--brand:#2563eb;--brand-dark:#1d4ed8;--brand-deep:#1e3a8a;
+  --brand-soft:#dbeafe;--warn:#b45309;--bad:#dc2626;--mint:#bfdbfe;
+  --putih:#ffffff;--bayang:rgb(14 30 51 / .07);--bayang-kuat:rgb(14 30 51 / .28);
+  --bayang-tipis:rgb(14 30 51 / .14);--brand-glow:rgb(37 99 235 / .35);
+  --brand-fokus:rgb(37 99 235 / .25);--r:20px;
   box-sizing:border-box;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -35,8 +36,8 @@ p{margin:0}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--brand);outline-offset:3px}
 ::selection{background:var(--brand);color:var(--putih)}
-.wrap{padding:0 clamp(16px,4vw,48px)}
-section{padding:clamp(56px,7vw,96px) 0}
+.wrap{padding:0 clamp(16px,4vw,48px);max-width:1200px;margin:0 auto}
+section{padding:clamp(48px,6vw,84px) 0}
 .sec-judul{font-size:clamp(1.6rem,3.6vw,2.2rem);font-weight:800;margin-bottom:10px}
 .sec-sub{color:var(--mute);max-width:56ch;margin-bottom:28px}
 /* Reveal saat scroll */
@@ -50,44 +51,46 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;
 .logo{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;color:var(--brand);
   text-decoration:none}
 .logo svg{display:block;height:32px;width:auto}
-.btn{display:inline-block;background:var(--brand);color:var(--putih);font:600 1rem inherit;
-  border:0;border-radius:12px;padding:12px 22px;cursor:pointer;text-decoration:none;
-  white-space:nowrap}
-.btn:hover{background:var(--brand-dark)}
+.btn{display:inline-block;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:var(--putih);
+  font:700 1rem inherit;border:0;border-radius:99px;padding:13px 26px;cursor:pointer;
+  text-decoration:none;white-space:nowrap;
+  box-shadow:0 10px 26px rgb(29 78 216 / .35)}
+.btn:hover{background:linear-gradient(135deg,#2563eb,#1e40af);transform:translateY(-2px);
+  box-shadow:0 16px 32px rgb(29 78 216 / .4)}
 .btn:disabled{opacity:.55;cursor:not-allowed}
 .btn:active{transform:translateY(1px)}
-.btn-ghost{background:transparent;color:var(--brand);border:1.5px solid var(--brand)}
-.btn-ghost:hover{background:var(--brand-soft)}
+.btn-ghost{background:transparent;color:var(--brand-dark);border:2px solid var(--brand-dark);
+  box-shadow:none}
+.btn-ghost:hover{background:var(--brand-soft);box-shadow:none}
 /* Hero */
-.hero{padding:clamp(32px,5vw,64px) 0 clamp(48px,7vw,96px)}
-.hero-grid{display:grid;gap:28px;align-items:start}
-.hero-grid>div:first-child{max-width:640px}
-.kartu-jatah{max-width:620px;width:100%;justify-self:end}
-@media(min-width:900px){.hero-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:center}}
-.hero h1{font-size:clamp(2.4rem,5.6vw,3.9rem);font-weight:800;letter-spacing:-.03em;
-  line-height:1.08;margin-bottom:16px}
-.coret{position:relative;white-space:nowrap}
-.coret svg{position:absolute;left:0;bottom:-.12em;width:100%;height:.3em;overflow:visible}
-.lede{font-size:1.1rem;color:var(--mute);max-width:52ch;margin-bottom:24px}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:18px}
+.hero{padding:clamp(48px,7vw,88px) 0 clamp(40px,5vw,64px);text-align:center}
+.hero .wrap{max-width:760px}
+.hero h1{font-size:clamp(2.5rem,6vw,4rem);font-weight:800;letter-spacing:-.03em;
+  line-height:1.06;margin-bottom:18px}
+.hero h1 .aksen{color:var(--brand-dark)}
+.lede{font-size:1.15rem;color:var(--mute);max-width:56ch;margin:0 auto 28px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:18px}
 .bukti{font-size:.95rem;color:var(--mute)}
-.bukti b{color:var(--brand)}
-/* Kartu jatah interaktif */
-.kartu-jatah{background:var(--card);border-radius:18px;
-  padding:24px;box-shadow:0 10px 30px var(--bayang)}
+.bukti b{color:var(--brand-dark)}
+/* Kartu demo / kalkulator jatah */
+.demo-band{background:var(--brand-soft)}
+.demo-band .sec-judul,.demo-band .sec-sub{max-width:640px;margin-left:auto;margin-right:auto;text-align:center}
+.demo-band .sec-sub{margin-bottom:28px}
+.kartu-jatah{background:var(--card);border-radius:var(--r);max-width:620px;width:100%;
+  margin:0 auto;padding:28px;box-shadow:0 14px 36px rgb(29 78 216 / .10)}
 .kartu-jatah .cap{font-size:.95rem;color:var(--mute)}
 .toggle{display:flex;gap:8px;margin:12px 0 16px}
 .toggle button{flex:1;border:1.5px solid var(--line);background:var(--bg);
-  color:var(--ink);font:600 .95rem inherit;border-radius:10px;padding:9px 4px;
+  color:var(--ink);font:600 .95rem inherit;border-radius:99px;padding:10px 4px;
   cursor:pointer}
-.toggle button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--putih)}
+.toggle button[aria-pressed="true"]{background:var(--brand-dark);border-color:var(--brand-dark);color:var(--putih)}
 .angka-jatah{font-size:clamp(2.4rem,6vw,3rem);font-weight:800;letter-spacing:-.03em;
-  color:var(--brand);line-height:1.1}
+  color:var(--brand-dark);line-height:1.1}
 .angka-jatah small{font-size:.45em;font-weight:700;color:var(--mute);letter-spacing:0}
 .rumus{font-size:.95rem;color:var(--mute);margin:10px 0 18px}
 .rumus b{color:var(--ink)}
 .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
-.bar>i{display:block;height:100%;width:100%;background:var(--brand);
+.bar>i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#3b82f6,#1d4ed8);
   border-radius:99px;transform:scaleX(.967);transform-origin:left;transition:transform .7s ease}
 .bar-label{display:flex;justify-content:space-between;font-size:.9rem;color:var(--mute);
   margin-top:8px}
@@ -96,163 +99,38 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;
 .dompet{position:relative;flex:none;width:118px;height:80px;border:3px solid var(--ink);
   border-radius:14px;overflow:hidden;background:var(--bg)}
 .dompet .isi{position:absolute;left:0;right:0;bottom:0;height:100%;
-  background:var(--brand);transform:scaleY(.967);transform-origin:bottom;transition:transform .7s ease}
+  background:linear-gradient(135deg,#3b82f6,#1d4ed8);transform:scaleY(.967);transform-origin:bottom;transition:transform .7s ease}
 .dompet .tutup{position:absolute;top:8px;right:-6px;width:34px;height:26px;
   background:var(--card);border:3px solid var(--ink);border-radius:8px}
-.dompet-cap{font-size:.95rem;color:var(--mute)}
+.dompet-cap{font-size:.95rem;color:var(--mute);text-align:left}
 .dompet-cap b{display:block;color:var(--ink);font-size:1.05rem}
 /* Masalah */
-.masalah-band{background-color:var(--brand-soft);
-  background-image:repeating-linear-gradient(0deg,transparent 0 33px,var(--garis-halus) 33px 34px);
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.masalah-band{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .masalah-band .sec-judul{font-size:clamp(1.9rem,4.4vw,2.9rem)}
 .masalah-grid{display:grid;gap:16px}
-@media(min-width:900px){.masalah-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:28px;align-items:stretch}}
-.masalah-kartu{display:grid;gap:16px;align-content:start;max-width:680px}
-/* Panel visual WOW — "HP Sisa yang hidup sendiri" (permintaan ARIEF 2 Des):
-   struk terbang masuk, chip mendarat, jatah menghitung, toast. Loop 12 detik. */
-.panel-hp{background:var(--card);border-radius:var(--r);
-  padding:20px;box-shadow:0 10px 30px var(--bayang);overflow:hidden;
-  max-width:620px;width:100%;justify-self:center}
-@media(min-width:900px){.panel-hp{justify-self:end}}
-.panel-hp .cap{font-size:.95rem;color:var(--mute);text-align:center;margin-top:10px}
-.hp-scene{position:relative;height:560px}
-@media(max-width:899px){.hp-scene{height:540px}}
-.hp-goyang{position:absolute;left:50%;top:74px;width:236px;margin-left:-118px;will-change:transform}
-.hp{background:var(--ink);border-radius:30px;padding:10px;
-  box-shadow:0 18px 40px var(--bayang-kuat);animation:napas 3.6s ease-in-out infinite}
-.hp-layar{position:relative;background:var(--bg);border-radius:20px;
-  padding:16px 14px 14px;height:428px;overflow:hidden}
-.hp-judul{font-weight:800;color:var(--brand);font-size:1.15rem}
-.hp-cap{font-size:.82rem;color:var(--mute);margin-top:2px}
-.hp-jatah{font-size:1.55rem;font-weight:800;letter-spacing:-.02em;color:var(--brand);margin-top:2px}
-.hp-jatah.gulung{animation:gulung .45s ease-out}
-.hp-bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:10px}
-.hp-bar>i{display:block;height:100%;width:100%;background:var(--brand);border-radius:99px;transform:scaleX(.684);transform-origin:left}
-.hp-barlabel{font-size:.8rem;color:var(--mute);margin-top:6px}
-.hp-barlabel b{color:var(--ink)}
-.hp-terbaru{font-size:.82rem;font-weight:700;margin-top:14px;color:var(--ink)}
-.hp-list{list-style:none;margin:6px 0 0;padding:0}
-.hp-list li{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;
-  border-bottom:1px solid var(--line);font-size:.9rem}
-.hp-list li span:last-child{font-weight:700;white-space:nowrap}
-.hp-list li.baru{background:var(--brand-soft);border-radius:8px;padding:9px 8px;opacity:0}
-.hp-toast{position:absolute;left:14px;right:14px;bottom:14px;background:var(--ink);color:var(--putih);
-  text-align:center;font-weight:700;font-size:.92rem;padding:10px 12px;border-radius:10px;
-  opacity:0;transform:scale(.8);pointer-events:none}
-.struk-mini{position:absolute;top:8px;right:4px;width:172px;background:var(--putih);
-  border:1px dashed var(--line);border-radius:10px;padding:10px 12px;font-size:.8rem;
-  box-shadow:0 8px 20px var(--bayang-tipis);z-index:3;opacity:0}
-.struk-mini .row{display:flex;justify-content:space-between;padding:2px 0}
-.struk-mini .total{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px;font-weight:800}
-.struk-mini .total.nyala{color:var(--brand);text-shadow:0 0 12px var(--brand-glow-45)}
-.struk-mini .scan-line{position:absolute;left:0;right:0;top:0;height:12px;
-  background:linear-gradient(180deg,transparent,var(--brand-glow-40),transparent);opacity:0}
-.chip-terbang{position:absolute;left:0;top:0;z-index:4;background:var(--brand);color:var(--putih);
-  font-weight:800;font-size:.9rem;border-radius:99px;padding:8px 14px;opacity:0;
-  box-shadow:0 8px 18px var(--brand-glow);white-space:nowrap}
-.koin{position:absolute;z-index:1;will-change:transform}
-.koin-in{display:flex;align-items:center;justify-content:center;border-radius:50%;
-  background:var(--brand-soft);border:2px solid var(--brand);color:var(--brand);
-  font-size:.66rem;font-weight:800;animation:koin 3.4s ease-in-out infinite}
-.hp-bayang{position:absolute;left:50%;bottom:4px;width:200px;height:12px;
-  background:var(--ink);border-radius:50%;opacity:.08;animation:bayang 3.6s ease-in-out infinite}
-@keyframes koin{0%,100%{transform:translateY(0)}50%{transform:translateY(-11px)}}
-@keyframes napas{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@keyframes bayang{0%,100%{transform:translateX(-50%) scaleX(1);opacity:.08}50%{transform:translateX(-50%) scaleX(1.06);opacity:.13}}
-@keyframes gulung{0%{transform:translateY(-5px) scale(1.03)}100%{transform:none}}
-.kartu{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+@media(min-width:900px){.masalah-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
+.kartu{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:20px}
 .kartu h3{font-size:1.08rem;font-weight:700;margin-bottom:8px}
 .kartu p{font-size:.97rem;color:var(--mute)}
-.menipis{margin-top:16px}
+.menipis{margin-top:16px;background:var(--bg)}
 .menipis .bar>i{background:var(--warn);width:100%}
 .menipis .angka-hari{font-size:1.25rem;font-weight:800;margin:14px 0 4px}
-.menipis .angka-hari span{color:var(--brand)}
+.menipis .angka-hari span{color:var(--brand-dark)}
 .menipis .sisa-uang{font-size:1.05rem;color:var(--mute)}
 .menipis .sisa-uang b{color:var(--ink)}
 .menipis .habis{display:none;color:var(--bad);font-weight:700;margin-top:8px}
 .menipis.habis .habis{display:block}
-/* Fitur */
-.fitur-grid{display:grid;gap:16px}
-@media(min-width:700px){.fitur-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1000px){.fitur-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .fitur-grid .kartu.lebar{grid-column:span 2}
-  .fitur-grid .kartu.panjang{grid-column:1/-1;display:flex;gap:16px;align-items:flex-start}
-  .fitur-grid .kartu.panjang .ikon{flex:none;margin-bottom:0}}
-.ikon{width:44px;height:44px;border-radius:12px;background:var(--brand-soft);
-  color:var(--brand);display:flex;align-items:center;justify-content:center;
-  margin-bottom:12px}
-.ikon svg{width:24px;height:24px}
-/* Struk mock + garis scan */
-.struk{position:relative;margin-top:14px;background:var(--bg);
-  border:1px dashed var(--line);border-radius:10px;padding:12px 14px;
-  font-size:.88rem;overflow:hidden}
-.struk .row{display:flex;justify-content:space-between;padding:2px 0}
-.struk .total{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px;
-  font-weight:800;animation:total-muncul 2.8s ease infinite}
-.struk .scan{position:absolute;left:0;right:0;top:0;height:14px;
-  background:linear-gradient(180deg,transparent,var(--brand-glow),transparent);
-  animation:sapu 2.8s linear infinite}
-@keyframes sapu{0%{transform:translateY(-14px)}100%{transform:translateY(150px)}}
-@keyframes total-muncul{0%,55%{opacity:0}70%,100%{opacity:1}}
-/* Cara kerja */
-.langkah-wrap{position:relative;display:grid;gap:28px}
-@media(min-width:900px){.langkah-wrap{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
-.garis{position:absolute;background:var(--brand);opacity:.35;
-  left:19px;top:0;bottom:0;width:3px;transform:scaleY(0);transform-origin:top;
-  transition:transform 1.2s ease .2s}
-.garis.gambar{transform:scaleY(1)}
-@media(min-width:900px){.garis{left:0;right:0;top:19px;bottom:auto;width:auto;height:3px;
-  transform:scaleX(0);transform-origin:left}
-  .garis.gambar{transform:scaleX(1)}}
-.langkah{position:relative;padding-left:56px}
-@media(min-width:900px){.langkah{padding-left:0;padding-top:56px}}
-.nomor{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;
-  background:var(--brand);color:var(--putih);font-weight:800;font-size:1.1rem;
-  display:flex;align-items:center;justify-content:center}
-@media(min-width:900px){.nomor{top:0;left:0}}
-.langkah h3{font-size:1.08rem;margin-bottom:8px}
-.langkah p{color:var(--mute);font-size:.97rem}
-/* Strip kompatibilitas */
-.pills{display:flex;flex-wrap:wrap;gap:10px}
-.pill{background:var(--card);border:1px solid var(--line);border-radius:99px;
-  padding:9px 16px;font-weight:600;font-size:.95rem}
-/* Privasi */
-.privasi-grid{display:grid;gap:16px}
-@media(min-width:900px){.privasi-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.privasi-grid .kartu h3{color:var(--brand)}
-.privasi-band{background:var(--ink);color:var(--bg)}
-.privasi-band .sec-judul{color:var(--putih);font-size:clamp(1.9rem,4.4vw,2.9rem)}
-.privasi-band .sec-sub{color:var(--krim-72)}
-.privasi-band .kartu{background:transparent;border-color:var(--krim-22)}
-.privasi-band .kartu h3{color:var(--mint)}
-.privasi-band .kartu p{color:var(--krim-72)}
-/* FAQ */
-.faq-wrap{display:grid;gap:24px}
-@media(min-width:900px){.faq-wrap{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(32px,5vw,72px);align-items:start}}
-.faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;
-  margin-bottom:12px;overflow:hidden}
-.faq-item button{width:100%;display:flex;justify-content:space-between;align-items:center;
-  gap:16px;background:none;border:0;padding:18px 20px;font:600 1rem inherit;
-  color:var(--ink);text-align:left;cursor:pointer}
-.faq-item button .tanda{flex:none;font-size:1.3rem;color:var(--brand);font-weight:400}
-.faq-jawab{max-height:0;overflow:hidden;transition:max-height .35s ease}
-.faq-jawab p{padding:0 20px 18px;color:var(--mute)}
 /* Form waitlist */
 .gabung{padding:clamp(40px,6vw,80px) 0 72px}
-.form-card{background:var(--card);border:1px solid var(--line);border-radius:18px;
-  padding:28px;max-width:680px;margin:0 auto;box-shadow:0 10px 30px var(--bayang)}
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:28px;max-width:680px;margin:0 auto;box-shadow:0 14px 36px rgb(29 78 216 / .10)}
 .gabung-wrap{display:grid;gap:32px}
 @media(min-width:1200px){.gabung-wrap{grid-template-columns:minmax(0,1fr) minmax(0,620px);gap:clamp(48px,5vw,96px);align-items:start}
   .gabung-wrap .form-card{max-width:none;margin:0}}
 .gabung-teks .sec-judul{font-size:clamp(1.9rem,4.4vw,2.9rem)}
-.cek{list-style:none;margin-top:24px;display:grid;gap:12px}
+.cek{list-style:none;margin-top:24px;display:grid;gap:12px;padding:0}
 .cek li{display:flex;gap:10px;font-weight:600}
-.cek li::before{content:"\2713";color:var(--brand);font-weight:800}
-.faq-tanya{margin-top:24px;background:var(--card);border:1px solid var(--line);
-  border-radius:14px;padding:20px}
-.faq-tanya h3{font-size:1.05rem;margin-bottom:6px}
-.faq-tanya p{color:var(--mute);font-size:.97rem;margin-bottom:14px}
+.cek li::before{content:"\2713";color:var(--brand-dark);font-weight:800}
 .form-card h2{font-size:1.6rem;font-weight:800;margin-bottom:20px}
 .field{margin-bottom:16px}
 .field label{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
@@ -265,23 +143,27 @@ header .wrap{display:flex;justify-content:space-between;align-items:center;
 .field-err.on{display:block}
 .check{display:flex;align-items:flex-start;gap:10px;font-size:.97rem;
   margin:4px 0 18px;cursor:pointer}
-.check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--brand)}
-#kirim{width:100%;padding:15px;font-size:1.05rem;border-radius:14px}
+.check input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--brand-dark)}
+#kirim{width:100%;padding:15px;font-size:1.05rem;border-radius:99px}
 .msg{margin-top:14px;font-weight:600}
 .msg.err{color:var(--bad)}
 .msg:empty{display:none}
 /* Pop-up sudah masuk waitlist */
-.wl-modal{position:fixed;inset:0;z-index:60;background:rgba(23,35,28,.55);display:flex;align-items:center;justify-content:center;padding:20px}
+.wl-modal{position:fixed;inset:0;z-index:60;background:rgba(14,30,51,.55);display:flex;align-items:center;justify-content:center;padding:20px}
 .wl-modal[hidden]{display:none}
-.wl-modal-kartu{position:relative;background:var(--putih);border-radius:20px;max-width:420px;width:100%;padding:32px 28px 28px;text-align:center;box-shadow:0 24px 60px rgba(23,35,28,.3)}
+.wl-modal-kartu{position:relative;background:var(--putih);border-radius:20px;max-width:420px;width:100%;padding:32px 28px 28px;text-align:center;box-shadow:0 24px 60px rgba(14,30,51,.3)}
 .wl-modal-x{position:absolute;top:10px;right:14px;background:none;border:0;font-size:1.5rem;line-height:1;color:var(--mute);cursor:pointer;padding:6px}
-.wl-modal-ikon{width:56px;height:56px;border-radius:50%;background:var(--brand);color:#fff;font-size:1.6rem;font-weight:800;display:grid;place-items:center;margin:0 auto 16px}
+.wl-modal-ikon{width:56px;height:56px;border-radius:50%;background:var(--brand-dark);color:#fff;font-size:1.6rem;font-weight:800;display:grid;place-items:center;margin:0 auto 16px}
 .wl-modal-kartu h3{font-size:1.35rem;margin-bottom:8px}
 .wl-modal-kartu p{color:var(--mute);margin-bottom:6px}
 .wl-modal-tawar{color:var(--ink);font-weight:700;margin-top:14px}
 .wl-modal-kartu .btn{display:block;width:100%;margin-top:16px}
-.wl-modal-kartu .btn-ghost{display:block;width:100%;margin-top:10px;padding:12px 22px;border-radius:12px;font:600 1rem inherit;cursor:pointer}
+.wl-modal-kartu .btn-ghost{display:block;width:100%;margin-top:10px;padding:13px 26px;border-radius:99px;font:700 1rem inherit;cursor:pointer}
 footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
+@media (max-width:480px){
+  .kartu-jatah{padding:20px}
+  .dompet{width:96px;height:66px}
+}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .muncul{opacity:1;transform:none}
@@ -292,22 +174,29 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
 <body>
 <header>
   <div class="wrap">
-    <a class="logo" href="#" aria-label="Sisa — beranda"><svg viewBox="0 0 172 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#0F766E" stroke="#17231C" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#F6F4EE" stroke="#17231C" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#0F766E"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g><text x="78" y="42" font-family="Inter, system-ui, sans-serif" font-size="36" font-weight="800" fill="#17231C">Sisa</text></svg></a>
-    <a class="btn" href="#gabung">Gabung waitlist</a>
+    <a class="logo" href="#" aria-label="Sisa — beranda"><svg viewBox="0 0 172 64" role="img" aria-label="Logo Sisa"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#1D4ED8" stroke="#0E1E33" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#EAF1FE" stroke="#0E1E33" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#1D4ED8"/><text x="23" y="34" font-family="Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g><text x="78" y="42" font-family="Inter, system-ui, sans-serif" font-size="36" font-weight="800" fill="#0E1E33">Sisa</text></svg></a>
+    <a class="btn" href="aplikasi.html">Masuk / Daftar</a>
   </div>
 </header>
 <main>
   <section class="hero">
-    <div class="wrap hero-grid">
+    <div class="wrap">
       <div class="muncul">
-        <h1>Berapa yang boleh kamu pakai <span class="coret">hari ini?<svg viewBox="0 0 120 12" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 Q 16 2 30 7 T 60 7 T 90 6 T 118 7" fill="none" stroke="#0f766e" stroke-width="3" stroke-linecap="round"/></svg></span></h1>
-        <p class="lede">Gaji dan tanggal gajianmu jadi satu angka harian. Struk tinggal difoto, jumlahnya terisi sendiri lewat OCR.</p>
+        <h1>Selamat datang di <span class="aksen">Sisa</span></h1>
+        <p class="lede">Perencana gajian untuk anak kos &mdash; jatah harian otomatis sampai gajian, supaya uangmu cukup sampai akhir bulan.</p>
         <div class="hero-cta">
-          <a class="btn" href="#gabung">Gabung waitlist</a>
-          <a class="btn btn-ghost" href="#cara-kerja">Lihat cara kerja</a>
+          <a class="btn" href="#gabung">Gabung Waitlist</a>
+          <a class="btn btn-ghost" href="aplikasi.html">Masuk / Daftar</a>
         </div>
         <p class="bukti"><b>Tanpa akses rekening.</b> Struk yang difoto langsung tercatat. Datamu tetap milikmu.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="demo-band" aria-labelledby="judul-demo">
+    <div class="wrap">
+      <h2 class="sec-judul muncul" id="judul-demo">Coba dulu: berapa jatah harianmu?</h2>
+      <p class="sec-sub muncul">Contoh jatah harian. Coba geser harinya — angkanya dihitung langsung dari gajimu.</p>
       <div class="kartu-jatah muncul" aria-label="Contoh jatah harian interaktif">
         <p class="cap">Contoh jatah harian. Coba geser harinya.</p>
         <div class="toggle" role="group" aria-label="Hari menuju gajian">
@@ -332,58 +221,17 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
       <h2 class="sec-judul muncul" id="judul-masalah">Uang habis sebelum gajian? Bukan salahmu.</h2>
       <p class="sec-sub muncul">Tidak ada yang pernah memberi tahu berapa yang aman dipakai hari ini. Uangmu jalan sendiri, sampai tiba-tiba habis.</p>
       <div class="masalah-grid">
-        <div class="masalah-kartu">
-          <div class="kartu muncul">
-            <h3>Nggak tahu sisa uang</h3>
-            <p>Gajian masih jauh, tapi saldo sudah menipis. Tidak ada yang bilang berapa yang aman dipakai hari ini.</p>
-          </div>
-          <div class="kartu muncul">
-            <h3>Catat manual itu ribet</h3>
-            <p>Buka spreadsheet, ketik satu-satu, ujung-ujungnya berhenti di minggu kedua.</p>
-          </div>
-          <div class="kartu muncul">
-            <h3>Tagihan kelewat</h3>
-            <p>Kos, langganan, cicilan. Jatuh temponya beda-beda, dan dendanya nyata.</p>
-          </div>
+        <div class="kartu muncul">
+          <h3>Nggak tahu sisa uang</h3>
+          <p>Gajian masih jauh, tapi saldo sudah menipis. Tidak ada yang bilang berapa yang aman dipakai hari ini.</p>
         </div>
-        <div class="panel-hp muncul" id="panel-hp">
-          <div class="hp-scene" id="hp-scene">
-            <span class="koin" style="left:6%;top:16%" data-dalam="1"><span class="koin-in" style="width:30px;height:30px;animation-delay:-.4s">Rp</span></span>
-            <span class="koin" style="left:86%;top:30%" data-dalam="1.6"><span class="koin-in" style="width:26px;height:26px;animation-duration:4s;animation-delay:-1.2s">Rp</span></span>
-            <span class="koin" style="left:2%;top:52%" data-dalam="0.7"><span class="koin-in" style="width:26px;height:26px;animation-duration:3s;animation-delay:-2s">Rp</span></span>
-            <span class="koin" style="left:88%;top:60%" data-dalam="1.3"><span class="koin-in" style="width:30px;height:30px;animation-duration:3.8s;animation-delay:-.8s">Rp</span></span>
-            <span class="koin" style="left:12%;top:82%" data-dalam="1.9"><span class="koin-in" style="width:24px;height:24px;animation-duration:3.2s;animation-delay:-1.6s">Rp</span></span>
-            <span class="koin" style="left:82%;top:84%" data-dalam="1"><span class="koin-in" style="width:28px;height:28px;animation-duration:4.2s;animation-delay:-2.6s">Rp</span></span>
-            <div class="struk-mini" id="wow-struk" aria-hidden="true">
-              <div class="scan-line" id="wow-scan"></div>
-              <div class="row"><span>WARUNG BU SRI</span><span>12 Des</span></div>
-              <div class="row"><span>Nasi goreng</span><span>15.000</span></div>
-              <div class="row"><span>Es teh</span><span>5.000</span></div>
-              <div class="row"><span>Air mineral</span><span>5.000</span></div>
-              <div class="row total" id="wow-total"><span>TOTAL</span><span>Rp25.000</span></div>
-            </div>
-            <div class="chip-terbang" id="wow-chip" aria-hidden="true">&minus;Rp25.000</div>
-            <div class="hp-goyang" id="wow-goyang">
-              <div class="hp">
-                <div class="hp-layar">
-                  <p class="hp-judul">Sisa</p>
-                  <p class="hp-cap">Jatah aman kamu hari ini</p>
-                  <p class="hp-jatah"><span id="wow-jatah">Rp141.666</span></p>
-                  <div class="hp-bar" aria-hidden="true"><i id="wow-bar"></i></div>
-                  <p class="hp-barlabel">Terpakai <b id="wow-terpakai">Rp1.300.000</b> &middot; Sisa dana <b id="wow-sisa">Rp1.700.000</b></p>
-                  <p class="hp-terbaru">Terbaru</p>
-                  <ul class="hp-list">
-                    <li><span>Es teh</span><span>&minus;Rp5.000</span></li>
-                    <li><span>Nasi goreng</span><span>&minus;Rp30.000</span></li>
-                    <li class="baru" id="wow-baris"><span>Nasi goreng</span><span>&minus;Rp25.000</span></li>
-                  </ul>
-                  <div class="hp-toast" id="wow-toast" role="status">&#10003; Tercatat</div>
-                </div>
-              </div>
-            </div>
-            <div class="hp-bayang" aria-hidden="true"></div>
-          </div>
-          <p class="cap">Foto struk, langsung tercatat. Jatah hari ini ikut berubah.</p>
+        <div class="kartu muncul">
+          <h3>Catat manual itu ribet</h3>
+          <p>Buka spreadsheet, ketik satu-satu, ujung-ujungnya berhenti di minggu kedua.</p>
+        </div>
+        <div class="kartu muncul">
+          <h3>Tagihan kelewat</h3>
+          <p>Kos, langganan, cicilan. Jatuh temponya beda-beda, dan dendanya nyata.</p>
         </div>
       </div>
       <div class="kartu menipis muncul" id="menipis">
@@ -393,151 +241,6 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
         <div class="bar" aria-hidden="true"><i id="menipis-bar"></i></div>
         <p class="sisa-uang">Sisa uang: <b id="sisa-uang">Rp3.000.000</b></p>
         <p class="habis">Uang habis. Padahal gajian masih 6 hari lagi.</p>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="judul-fitur">
-    <div class="wrap">
-      <h2 class="sec-judul muncul" id="judul-fitur">Yang beres sendiri setiap hari</h2>
-      <p class="sec-sub muncul">Tanpa kamu suruh, tanpa kamu kejar.</p>
-      <div class="fitur-grid">
-        <div class="kartu muncul">
-          <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></div>
-          <h3>Jatah harian otomatis</h3>
-          <p>Gaji dan tanggal gajian jadi satu angka: berapa boleh dipakai hari ini. Dihitung ulang setiap ada pemasukan atau pengeluaran.</p>
-        </div>
-        <div class="kartu lebar muncul">
-          <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8h16v11H4z"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><circle cx="12" cy="13" r="3"/></svg></div>
-          <h3>Foto struk / QRIS otomatis tercatat</h3>
-          <p>Foto struknya, biarkan pemindai OCR membaca jumlahnya. Kamu periksa dulu angkanya sebelum disimpan.</p>
-          <div class="struk" aria-hidden="true">
-            <div class="scan"></div>
-            <div class="row"><span>WARUNG BU SRI</span><span>12 Des</span></div>
-            <div class="row"><span>Nasi goreng</span><span>15.000</span></div>
-            <div class="row"><span>Es teh</span><span>5.000</span></div>
-            <div class="row"><span>Air mineral</span><span>5.000</span></div>
-            <div class="row total"><span>TOTAL</span><span>Rp25.000</span></div>
-          </div>
-        </div>
-        <div class="kartu muncul">
-          <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-          <h3>Pengingat harian</h3>
-          <p>Diingatkan sebelum tagihan jatuh tempo dan kalau hari ini belum mencatat. Muncul saat kamu buka aplikasi, bukan notifikasi yang mengganggu.</p>
-        </div>
-        <div class="kartu muncul">
-          <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l5-6 4 4 6-8 3 4"/><path d="M3 21h18"/></svg></div>
-          <h3>Insight yang santai</h3>
-          <p>Maksimal tiga catatan singkat tentang pengeluaranmu. Tanpa menghakimi, tanpa skor.</p>
-        </div>
-        <div class="kartu muncul">
-          <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-          <h3>Rekeningmu tidak disentuh</h3>
-          <p>Sisa tidak pernah meminta akses rekening atau m-banking. Semua angka kamu yang isi sendiri.</p>
-        </div>
-        <div class="kartu panjang muncul">
-          <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="13" height="12" rx="2"/><rect x="8" y="12" width="13" height="8" rx="2"/></svg></div>
-          <div>
-            <h3>Sinkronisasi antar perangkat</h3>
-            <p>Catat di HP, lanjut di laptop. Datamu tersimpan di akunmu dan tersinkron.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="cara-kerja" aria-labelledby="judul-cara">
-    <div class="wrap">
-      <h2 class="sec-judul muncul" id="judul-cara">Cara kerja Sisa</h2>
-      <p class="sec-sub muncul">Cuma tiga langkah.</p>
-      <div class="langkah-wrap">
-        <div class="garis" id="garis-langkah" aria-hidden="true"></div>
-        <div class="langkah muncul">
-          <span class="nomor" aria-hidden="true">1</span>
-          <h3>Isi gaji &amp; tanggal gajian</h3>
-          <p>Dua isian wajib. Perkiraan boleh, tanpa data rekening.</p>
-        </div>
-        <div class="langkah muncul">
-          <span class="nomor" aria-hidden="true">2</span>
-          <h3>Foto struk atau catat cepat</h3>
-          <p>Maksimal 4 ketukan, atau biarkan OCR membaca jumlahnya.</p>
-        </div>
-        <div class="langkah muncul">
-          <span class="nomor" aria-hidden="true">3</span>
-          <h3>Ikuti jatah harianmu</h3>
-          <p>Satu angka tiap pagi. Habis? Besok dihitung ulang.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section aria-label="Bisa membaca">
-    <div class="wrap">
-      <h2 class="sec-judul muncul">Bisa membaca struk dan bukti bayar ini</h2>
-      <div class="pills muncul">
-        <span class="pill">Struk Indomaret</span>
-        <span class="pill">Struk Alfamart</span>
-        <span class="pill">QRIS</span>
-        <span class="pill">Nota warung</span>
-        <span class="pill">Catatan m-banking</span>
-        <span class="pill">Foto dari galeri</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="privasi-band" aria-labelledby="judul-privasi">
-    <div class="wrap">
-      <h2 class="sec-judul muncul" id="judul-privasi">Datamu milikmu.</h2>
-      <p class="sec-sub muncul">Sisa dibuat untuk orang yang hati-hati dengan uangnya, dan dengan datanya.</p>
-      <div class="privasi-grid">
-        <div class="kartu muncul">
-          <h3>Tanpa akses rekening</h3>
-          <p>Tidak ada koneksi ke bank, tidak ada baca mutasi. Yang masuk ke Sisa hanya yang kamu isi sendiri.</p>
-        </div>
-        <div class="kartu muncul">
-          <h3>Tidak dibagikan</h3>
-          <p>Datamu tidak dijual dan tidak dibagikan ke pihak lain.</p>
-        </div>
-        <div class="kartu muncul">
-          <h3>Hapus kapan saja</h3>
-          <p>Semua datamu bisa dihapus dari menu Akun, kapan pun kamu mau.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="judul-faq">
-    <div class="wrap faq-wrap">
-      <div class="faq-judul muncul">
-        <h2 class="sec-judul" id="judul-faq">Pertanyaan yang sering ditanya</h2>
-        <p class="sec-sub">Yang paling sering ditanyakan sebelum daftar.</p>
-        <div class="faq-tanya muncul">
-          <h3>Masih ragu?</h3>
-          <p>Gabung waitlist dulu — gratis, dan kamu bisa coba aplikasinya langsung setelah daftar.</p>
-          <a class="btn" href="#gabung">Gabung waitlist</a>
-        </div>
-      </div>
-      <div class="faq muncul">
-        <div class="faq-item">
-          <button type="button" aria-expanded="false">Apakah Sisa gratis?<span class="tanda" aria-hidden="true">+</span></button>
-          <div class="faq-jawab"><p>Gabung waitlist gratis. Harga setelah peluncuran akan diumumkan &mdash; anggota waitlist mendapat kabar pertama dan akses awal.</p></div>
-        </div>
-        <div class="faq-item">
-          <button type="button" aria-expanded="false">Apakah Sisa butuh akses rekening bank?<span class="tanda" aria-hidden="true">+</span></button>
-          <div class="faq-jawab"><p>Tidak. Semua angka diisi manual atau dari foto struk. Sisa tidak pernah terhubung ke bank atau membaca mutasi.</p></div>
-        </div>
-        <div class="faq-item">
-          <button type="button" aria-expanded="false">Bagaimana OCR bekerja?<span class="tanda" aria-hidden="true">+</span></button>
-          <div class="faq-jawab"><p>Kamu foto struk atau bukti QRIS, pemindai membaca jumlahnya dan menampilkannya untuk diperiksa dulu. Tidak ada yang langsung tersimpan tanpa kamu ketuk Simpan.</p></div>
-        </div>
-        <div class="faq-item">
-          <button type="button" aria-expanded="false">Kapan bisa pakai Sisa?<span class="tanda" aria-hidden="true">+</span></button>
-          <div class="faq-jawab"><p>Sisa sedang disiapkan. Gabung waitlist dan kamu jadi yang pertama tahu saat dibuka &mdash; setelah daftar, kamu langsung bisa mencoba aplikasinya.</p></div>
-        </div>
-        <div class="faq-item">
-          <button type="button" aria-expanded="false">Apakah dataku aman?<span class="tanda" aria-hidden="true">+</span></button>
-          <div class="faq-jawab"><p>Data tersimpan di akunmu, tidak dibagikan ke pihak lain, dan bisa kamu hapus kapan saja dari menu Akun di aplikasi.</p></div>
-        </div>
       </div>
     </div>
   </section>
@@ -626,11 +329,6 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
 (function(){
   "use strict";
   document.documentElement.classList.add("js");
-  /* Animasi landing — scene WOW "HP Sisa yang hidup" (atas permintaan ARIEF
-     2 Des 2026): struk terbang masuk, chip mendarat, jatah menghitung,
-     toast; count-up angka, bar/fill beranimasi, garis scan struk, angka
-     hari yang berdetak, reveal saat scroll. Semua inline, tanpa request
-     eksternal. */
   var UANG_BEBAS = 3000000;
 
   function fmt(n){ return "Rp" + Math.round(n).toLocaleString("id-ID"); }
@@ -642,17 +340,6 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
     });
   }, { threshold: 0.12 });
   document.querySelectorAll(".muncul").forEach(function(el){ io.observe(el); });
-
-  /* Garis penghubung cara kerja tergambar saat terlihat */
-  var garis = document.getElementById("garis-langkah");
-  if (garis){
-    var ioGaris = new IntersectionObserver(function(es){
-      es.forEach(function(e){
-        if (e.isIntersecting){ garis.classList.add("gambar"); ioGaris.disconnect(); }
-      });
-    }, { threshold: 0.4 });
-    ioGaris.observe(garis);
-  }
 
   /* Kartu jatah: toggle 7/15/30 hari + count-up + bar + dompet */
   var angkaEl = document.getElementById("jatah-angka"),
@@ -733,151 +420,6 @@ footer{padding:0 0 32px;text-align:center;color:var(--mute);font-size:.9rem}
     });
   }, { threshold: 0.3 });
   ioMenipis.observe(menipis);
-
-  /* Scene WOW — "HP Sisa yang hidup sendiri" (permintaan ARIEF 2 Des 2026,
-     menggantikan animasi sebelumnya): struk terbang masuk (easeOutBack), scan,
-     chip terbang melengkung (easeInOut) dan mendarat, jatah menghitung turun
-     (odometer), toast muncul. Loop 12 detik; jeda antar fase; di sela loop
-     HP "bernapas" + koin melayang + parallax mouse (desktop). Semua gerak
-     pakai easing — tidak ada yang linear. */
-  var panelHp = document.getElementById("panel-hp"),
-      sceneHp = document.getElementById("hp-scene"),
-      strukWow = document.getElementById("wow-struk"),
-      scanWow = document.getElementById("wow-scan"),
-      totalWow = document.getElementById("wow-total"),
-      chipWow = document.getElementById("wow-chip"),
-      goyangWow = document.getElementById("wow-goyang"),
-      jatahWow = document.getElementById("wow-jatah"),
-      barWow = document.getElementById("wow-bar"),
-      terpakaiWow = document.getElementById("wow-terpakai"),
-      sisaWow = document.getElementById("wow-sisa"),
-      barisWow = document.getElementById("wow-baris"),
-      toastWow = document.getElementById("wow-toast"),
-      koinWow = document.querySelectorAll(".koin");
-  if (panelHp && sceneHp && strukWow && chipWow && jatahWow){
-    var LOOP = 12000,
-        BATAS = 1900000,
-        gerakKecilWow = window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-        pointerHalus = window.matchMedia("(pointer: fine)").matches,
-        wowTerlihat = false,
-        wowAkumulasi = 0,
-        wowTerakhir = null,
-        mx = 0, my = 0, mxT = 0, myT = 0;
-
-    function easeOutBack(x){ var c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
-    function easeInOut(x){ return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
-    function easeOutCubic(x){ return 1 - Math.pow(1 - x, 3); }
-    function batasi(x){ return Math.max(0, Math.min(1, x)); }
-    function lerp(a, b, p){ return a + (b - a) * p; }
-
-    function aturAkhir(){
-      jatahWow.textContent = fmt(139583);
-      terpakaiWow.textContent = fmt(1325000);
-      sisaWow.textContent = fmt(1675000);
-      barWow.style.transform = "scaleX(0.697)";
-      barisWow.style.opacity = "1";
-      barisWow.style.transform = "none";
-      toastWow.style.opacity = "0";
-      strukWow.style.opacity = "0";
-      chipWow.style.opacity = "0";
-    }
-
-    function gambarWow(t){
-      /* 1 — struk melayang masuk dari kanan (0–1,2 dtk, easeOutBack) */
-      var pMasuk = batasi(t / 1200),
-          eMasuk = easeOutBack(pMasuk),
-          pHilang = batasi((t - 3200) / 600);
-      strukWow.style.opacity = String(pMasuk * (1 - pHilang));
-      strukWow.style.transform = "translate(" + ((1 - eMasuk) * 140 + mx * 4).toFixed(1) + "px," + (-8 * pHilang).toFixed(1) + "px) rotate(" + ((1 - eMasuk) * 8).toFixed(1) + "deg)";
-      /* scan menyapu struk (1,2–2,0 dtk) */
-      var pScan = batasi((t - 1200) / 800);
-      scanWow.style.opacity = (t >= 1200 && t <= 2000) ? "1" : "0";
-      scanWow.style.top = (pScan * 100).toFixed(1) + "%";
-      totalWow.classList.toggle("nyala", t >= 2000 && t <= 3400);
-      /* 2 — chip terbang melengkung ke HP (2,0–3,2 dtk, easeInOut) */
-      var pChip = batasi((t - 2000) / 1200),
-          eChip = easeInOut(pChip),
-          W = sceneHp.clientWidth, H = sceneHp.clientHeight,
-          cx = lerp(0.66 * W, 0.34 * W, eChip),
-          cy = lerp(0.08 * H, 0.58 * H, eChip) - Math.sin(eChip * Math.PI) * 70;
-      chipWow.style.opacity = String(pChip < 0.05 ? 0 : (pChip > 0.9 ? (1 - pChip) / 0.1 : 1));
-      chipWow.style.transform = "translate(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px) scale(" + (1 - 0.1 * eChip).toFixed(2) + ")";
-      /* 3 — baris baru + jatah menghitung (3,2–4,2 dtk; kembali 10,5–11,5 dtk) */
-      var pBaris = batasi((t - 3200) / 1000),
-          eBaris = easeOutCubic(pBaris),
-          pKembali = batasi((t - 10500) / 1000),
-          eKembali = easeInOut(pKembali),
-          q = eBaris * (1 - eKembali);
-      barisWow.style.opacity = String(eBaris * (1 - batasi((t - 10500) / 800)));
-      barisWow.style.transform = "translateY(" + ((1 - eBaris) * 10).toFixed(1) + "px)";
-      jatahWow.textContent = fmt(141666 - 2083 * q);
-      terpakaiWow.textContent = fmt(1300000 + 25000 * q);
-      sisaWow.textContent = fmt(1700000 - 25000 * q);
-      barWow.style.transform = "scaleX(" + ((1300000 + 25000 * q) / BATAS).toFixed(3) + ")";
-      if (pBaris > 0 && pBaris < 1) jatahWow.classList.add("gulung");
-      else jatahWow.classList.remove("gulung");
-      /* 4 — toast muncul lalu memudar (4,2–6,0 dtk) */
-      var pToast = batasi((t - 4200) / 400),
-          eToast = easeOutBack(pToast),
-          pToastHilang = batasi((t - 5600) / 400);
-      toastWow.style.opacity = String(pToast * (1 - pToastHilang));
-      toastWow.style.transform = "scale(" + (pToastHilang > 0 ? 1 : Math.max(0.01, eToast)).toFixed(2) + ")";
-      /* 5 — parallax halus (lerp menuju target mouse) */
-      mx += (mxT - mx) * 0.06;
-      my += (myT - my) * 0.06;
-      goyangWow.style.transform = "translate(" + (mx * 6).toFixed(1) + "px," + (my * 4).toFixed(1) + "px)";
-      koinWow.forEach(function(k){
-        var d = parseFloat(k.getAttribute("data-dalam") || "1");
-        k.style.transform = "translate(" + (mx * -9 * d).toFixed(1) + "px," + (my * -7 * d).toFixed(1) + "px)";
-      });
-    }
-
-    if (gerakKecilWow){
-      aturAkhir();
-    } else {
-      var ioWow = new IntersectionObserver(function(es){
-        es.forEach(function(e){ wowTerlihat = e.isIntersecting; });
-      }, { threshold: 0.15 });
-      ioWow.observe(panelHp);
-      if (pointerHalus){
-        panelHp.addEventListener("mousemove", function(e){
-          var r = panelHp.getBoundingClientRect();
-          mxT = ((e.clientX - r.left) / r.width - 0.5) * 2;
-          myT = ((e.clientY - r.top) / r.height - 0.5) * 2;
-        });
-        panelHp.addEventListener("mouseleave", function(){ mxT = 0; myT = 0; });
-      }
-      (function putarWow(now){
-        if (wowTerakhir === null) wowTerakhir = now;
-        var dt = now - wowTerakhir;
-        wowTerakhir = now;
-        if (dt > 100) dt = 100;
-        if (wowTerlihat){
-          wowAkumulasi += dt;
-          gambarWow(wowAkumulasi % LOOP);
-        }
-        requestAnimationFrame(putarWow);
-      })(performance.now());
-    }
-  }
-
-  /* FAQ accordion */
-  document.querySelectorAll(".faq-item button").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      var jawab = btn.parentElement.querySelector(".faq-jawab"),
-          buka = btn.getAttribute("aria-expanded") === "true";
-      document.querySelectorAll(".faq-item button").forEach(function(b2){
-        b2.setAttribute("aria-expanded", "false");
-        b2.querySelector(".tanda").textContent = "+";
-        b2.parentElement.querySelector(".faq-jawab").style.maxHeight = "0px";
-      });
-      if (!buka){
-        btn.setAttribute("aria-expanded", "true");
-        btn.querySelector(".tanda").textContent = "\u2212";
-        jawab.style.maxHeight = jawab.scrollHeight + "px";
-      }
-    });
-  });
 
   /* Form waitlist — endpoint + payload dipertahankan dari versi sebelumnya
      (Sheets > Apps Script). Yang berubah hanya tampilan + pertanyaan form

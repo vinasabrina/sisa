@@ -1656,6 +1656,31 @@ html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj #gaj-hari{color:#
 html[data-theme="dark"] #beranda .grid5>.col5:first-child>#kpis>.card.kpi:nth-child(1) .l::before{background:rgb(34 197 94 / .28);color:#86EFAC}
 html[data-theme="dark"] #beranda .grid5>.col5:first-child>#kpis>.card.kpi:nth-child(2) .l::before{background:rgb(239 68 68 / .28);color:#FCA5A5}
 html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj .sub:first-child::before{background:rgb(239 68 68 / .28);color:#FCA5A5}
+
+/* ===== v6.22 — PEMILIH PERIODE + FONT HEADER + HAPUS ARSIP + KELUAR AKUN
+   (4 Des 2026, feedback Client #1/#2/#7/#8, perintah ARIEF "gas semua").
+   #1: pemilih periode (klik pill siklus) — baris seperti tiles kategori
+   v6.9: jelas, bisa diketuk, yang aktif beda + ✓. #2: judul hero Beranda
+   lebih besar + jarak ke teks bawah. #7: tombol hapus arsip siklus.
+   #8: tombol Keluar langsung di layar Akun & Lainnya. ===== */
+#beranda .top5 h1{font-size:1.6rem;line-height:1.25}
+#beranda .top5 .sub{margin-top:10px}
+#pp-daftar{display:flex;flex-direction:column;gap:8px}
+.pp-row{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;cursor:pointer;font-size:.95rem;line-height:1.35}
+.pp-row>div>b{display:block;font-weight:700}
+.pp-row .d{display:block;color:var(--muted);font-size:.85rem;margin-top:2px}
+.pp-row:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.pp-row.aktif{background:var(--blue);border-color:var(--blue);color:#fff}
+.pp-row.aktif .d{color:rgb(255 255 255 / .85)}
+.pp-cek{font-size:1.2rem;font-weight:800;flex:0 0 auto}
+.pp-kanan{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.pp-hapus{background:none;border:0;color:#DC2626;font-size:1.3rem;line-height:1;padding:4px 6px;cursor:pointer;border-radius:8px;flex:0 0 auto}
+.pp-hapus.arm{background:#DC2626;color:#fff;font-size:.85rem;font-weight:700;padding:6px 10px}
+.pp-row.aktif .pp-hapus{color:#fff}
+.pp-tambah{border-style:dashed}
+.tag-berjalan{font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:99px;margin-left:6px;background:var(--blue);color:#fff}
+html[data-theme="dark"] .pp-row{background:rgb(15 30 61 / .6);border-color:rgb(147 197 253 / .25)}
+html[data-theme="dark"] .pp-row.aktif{background:var(--blue);border-color:var(--blue)}
 </style>
 </head>
 <body>
@@ -1884,7 +1909,7 @@ html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj .sub:first-child:
         </div>
         <div class="top5">
           <div>
-            <span class="pill" id="cycle" role="button" tabindex="0" aria-label="Ubah atau tambah periode" title="Ubah atau tambah periode"></span>
+            <span class="pill" id="cycle" role="button" tabindex="0" aria-label="Pilih periode" title="Pilih periode"></span>
             <h1>Berapa yang aman kamu pakai per hari sampai gajian?</h1>
             <p class="sub">Sisa membagi uang setelah tabungan dan tagihan menjadi jatah harian, lalu menghitung ulang setiap kamu mencatat.</p>
           </div>
@@ -2209,10 +2234,6 @@ html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj .sub:first-child:
             <p class="sub" id="insight-sub">Ringkasan kebiasaan pengeluaranmu di siklus ini, dihitung dari transaksi yang kamu catat.</p>
           </div>
                   </div>
-        <div class="periode-row" style="margin-top:0">
-          <label for="insight-periode">Pilih Periode</label>
-          <select id="insight-periode" aria-label="Pilih periode siklus"></select>
-        </div>
         <div class="stack" style="max-width:none">
           <section class="card" style="margin-top:14px"><h2>Kapan kamu paling boros?</h2><p class="sub" id="insight-wf-sub">Pola 4 minggu terakhir, dihitung dari transaksi yang tercatat.</p><div id="insight-wf"></div></section>
           <section class="card"><h2>Kamu lebih boros ke mana?</h2><div class="insg">
@@ -2282,7 +2303,9 @@ html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj .sub:first-child:
           <button class="menu-row" type="button" data-goto="tema"><span class="ic">&#127769;</span><span>Mode gelap<span class="sub">Ikuti sistem, terang, atau gelap</span></span><span class="panah">&#8250;</span></button>
         </div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-dashboard-v6.20</p>
+        <div style="margin-top:14px"><button class="btn-ghost btn-block" id="akun-keluar" type="button">Keluar</button></div>
+
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-dashboard-v6.22</p>
         <footer>
           <p><button id="reset" type="button">Reset data demo</button> &middot; <a href="index.html">Kembali ke landing page</a> &middot; <a href="privasi.html">Kebijakan Privasi</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
@@ -2306,7 +2329,7 @@ html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj .sub:first-child:
           </div>
           <button class="ikon-btn tema-ikon-btn" type="button" data-tema-toggle aria-label="Ganti tema">&#9790;</button>
         </div>
-        <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="beranda">&larr; Kembali ke Beranda</button>
+        <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="akun">&larr; Kembali ke Akun</button>
         <div class="stack" style="max-width:none">
           <section class="card"><h2>Tanggal gajian</h2>
             <div class="fld" style="margin-top:0"><p class="h">Pilih tanggal gaji masuk (1&ndash;31). Periode berikutnya dihitung dari tanggal ini.</p><input id="sg" type="number" min="1" max="31" step="1" inputmode="numeric" aria-label="Tanggal gajian"></div>
@@ -2404,7 +2427,7 @@ html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj .sub:first-child:
           </div>
           <button class="ikon-btn tema-ikon-btn" type="button" data-tema-toggle aria-label="Ganti tema">&#9790;</button>
         </div>
-        <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="beranda">&larr; Kembali ke Beranda</button>
+        <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="akun">&larr; Kembali ke Akun</button>
         <div class="card">
           <p style="margin:0 0 6px"><b>Data tersimpan di perangkat ini</b></p>
           <p class="hint" style="margin:0">Tanpa akun, catatanmu tidak keluar dari HP. Foto struk hanya dipakai untuk membaca nominal.</p>
@@ -2442,7 +2465,7 @@ html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj .sub:first-child:
           </div>
           <button class="ikon-btn tema-ikon-btn" type="button" data-tema-toggle aria-label="Ganti tema">&#9788;</button>
         </div>
-        <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="beranda">&larr; Kembali ke Beranda</button>
+        <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="akun">&larr; Kembali ke Akun</button>
         <div class="card">
           <div class="auth-seg" role="group" aria-label="Pilih tema" id="tema-seg">
             <button type="button" data-tema-pilih="system">Ikuti sistem</button>
@@ -2475,7 +2498,7 @@ html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj .sub:first-child:
           </div>
           <button class="ikon-btn tema-ikon-btn" type="button" data-tema-toggle aria-label="Ganti tema">&#9790;</button>
         </div>
-        <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="beranda">&larr; Kembali ke Beranda</button>
+        <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="akun">&larr; Kembali ke Akun</button>
         <div class="card">
           <div class="bar-pilihan"><div><b id="sk-status">Tersinkron</b><span class="sub" id="sk-email">nama@email.com</span></div><b id="sk-terbaru" style="color:var(--green)"></b></div>
         </div>
@@ -2559,7 +2582,7 @@ html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj .sub:first-child:
           </div>
           <span class="chip on" style="cursor:default">Fase 2</span>
         </div>
-        <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="beranda">&larr; Kembali ke Beranda</button>
+        <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="akun">&larr; Kembali ke Akun</button>
         <div class="card">
           <p class="hint" style="margin:0 0 6px">Pengingat muncul di Beranda saat kamu membuka aplikasi — tagihan yang mau jatuh tempo, atau hari ini belum mencatat. Aplikasi ini tidak mengirim notifikasi saat tertutup.</p>
           <div class="bar-pilihan"><div><b>Pengingat</b><span class="sub">Aktif atau mati</span></div><span class="row" style="gap:6px"><button class="chip on" type="button" id="pg-aktif">Aktif</button><button class="chip" type="button" id="pg-mati">Mati</button></span></div>
@@ -2660,6 +2683,15 @@ html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj .sub:first-child:
     <button class="go" id="pk-simpan" type="button">Simpan periode</button>
     <button class="btn-ghost btn-block" id="pk-batal" type="button" style="margin-top:10px">Batal</button>
     <div id="pk-daftar" style="margin-top:18px"></div>
+  </div>
+</div>
+
+<div class="modal" id="modal-pilih-periode" role="dialog" aria-modal="true" aria-label="Pilih periode">
+  <div class="panel">
+    <div class="panel-grip" aria-hidden="true"></div>
+    <div class="panel-head"><h3>Pilih periode</h3><button class="panel-tutup" id="modal-pilih-periode-tutup" type="button" aria-label="Tutup">&times;</button></div>
+    <p class="hint" style="margin:0 0 14px">Ketuk satu periode untuk melihatnya. Arsip siklus bisa dihapus lewat tombol &times; di sampingnya.</p>
+    <div id="pp-daftar"></div>
   </div>
 </div>
 
@@ -3911,10 +3943,9 @@ function renderBeranda(st,ref,c,v,hariAgg,arsipAktif,hero){
   function R(n){return sembunyi?"Rp \u2022\u2022\u2022":rp(n);}
   function tglSingkat(s){var d=parseISO(s);return d.getDate()+" "+BULAN[d.getMonth()];}
 
-  /* Dropdown periode di Peta + Riwayat + Insight. */
+  /* Dropdown periode di Peta + Riwayat (Insight ikut periodeLihat, tanpa dropdown sendiri — v6.22 #10). */
   isiOpsiPeriode($("peta-periode"),st,c);
   isiOpsiPeriode($("riwayat-periode"),st,c);
-  isiOpsiPeriode($("insight-periode"),st,c);
   /* v6.6 revisi 6: pilihan siklus di form tambah/edit transaksi. */
   isiOpsiSiklus($("r-siklus"),st,c);
   isiOpsiSiklus($("f-siklus"),st,c);
@@ -4286,14 +4317,18 @@ function renderKilat(v){
       ok.textContent="Tercatat "+rp(kilatTerakhir.nominal)+" untuk "+kilatTerakhir.kategori+". Jatah hari ini turun dari "+rp(kilatTerakhir.jatahSebelum)+" ke "+rp(kilatTerakhir.jatahSesudah)+".";
     }else ok.hidden=true;
   }
-  /* Baru dicatat: 5 transaksi terakhir (dengan Ubah/Hapus). */
+  /* Baru dicatat: 5 transaksi terakhir PADA PERIODE YANG DILIHAT
+     (v6.21: dulu memakai seluruh state.transaksi, sehingga periode baru
+     yang kosong tetap menampilkan transaksi periode lama). Di tampilan
+     arsip/kustom, Ubah/Hapus disembunyikan seperti di Riwayat. */
   var box=$("kilat-terbaru");
   if(box){
-    var list=(state?state.transaksi:[]).slice().sort(function(a,b){
+    var basis=(v&&v.tx)?v.tx:((terakhirVView&&terakhirVView.tx)?terakhirVView.tx:[]);
+    var list=basis.slice().sort(function(a,b){
       if(a.tanggal!==b.tanggal)return a.tanggal<b.tanggal?1:-1;
       return b.id-a.id;
     }).slice(0,5);
-    box.innerHTML=list.length?'<ul class="riwayat">'+daftarTxHTML(list,false)+'</ul>':"<p class=\"sub\">Belum ada transaksi.</p>";
+    box.innerHTML=list.length?'<ul class="riwayat">'+daftarTxHTML(list,v&&v.mode==="arsip")+'</ul>':"<p class=\"sub\">Belum ada transaksi.</p>";
   }
 }
 $("ka").addEventListener("input",function(){var n=num(this.value);this.value=n?fmtNum(n):"";perbaruiPratinjauKilat();});
@@ -4380,7 +4415,6 @@ function gantiPeriode(val){
 }
 $("peta-periode").addEventListener("change",function(){gantiPeriode(this.value);});
 $("riwayat-periode").addEventListener("change",function(){gantiPeriode(this.value);});
-$("insight-periode").addEventListener("change",function(){gantiPeriode(this.value);});
 $("ke-siklus-berjalan").addEventListener("click",function(){
   periodeLihat="berjalan";
   render();
@@ -5261,11 +5295,78 @@ function bukaModalPeriode(){
   $("modal-periode").classList.add("on");
 }
 function tutupModalPeriode(){$("modal-periode").classList.remove("on");}
-/* v6.18: pill siklus di banner Beranda bisa diklik -> buka modal Tambah periode. */
+/* v6.22: pill siklus di banner Beranda bisa diklik -> buka pemilih periode (#1). */
 (function(){var p=$("cycle");if(!p)return;
-  p.addEventListener("click",function(){bukaModalPeriode();});
-  p.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();bukaModalPeriode();}});
+  p.addEventListener("click",function(){bukaPilihPeriode();});
+  p.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();bukaPilihPeriode();}});
 })();
+/* ===== v6.22 — PEMILIH PERIODE (#1) + HAPUS ARSIP (#7) (4 Des 2026,
+   feedback Client, perintah ARIEF "gas semua"). ===== */
+/* Hapus satu arsip siklus: hanya entri arsipnya yang hilang, transaksi di
+   rentang itu TETAP ADA di data. Dipakai pemilih periode + kartu "Siklus
+   sebelumnya". Dua ketuk: ketuk pertama mempersenjatai tombol ("Yakin?"). */
+function hapusArsipSiklus(i,btn){
+  if(!state||!Array.isArray(state.arsip)||i<0||i>=state.arsip.length)return;
+  if(btn&&btn.getAttribute("data-arm")!=="1"){
+    btn.setAttribute("data-arm","1");btn.textContent="Yakin?";btn.classList.add("arm");return;
+  }
+  var label=fmtTglISO(state.arsip[i].mulai)+" \u2013 "+fmtTglISO(state.arsip[i].selesai);
+  state.arsip.splice(i,1);
+  if(periodeLihat===i)periodeLihat="berjalan";
+  else if(typeof periodeLihat==="number"&&periodeLihat>i)periodeLihat=periodeLihat-1;
+  save();render();renderPilihPeriode();
+  tampilToast("Siklus "+label+" dihapus. Transaksinya tetap tersimpan.",{sukses:true});
+}
+/* Daftar pemilih periode: siklus berjalan + arsip + kustom (urutan sama
+   seperti dropdown isiOpsiPeriode), lalu "+ Tambah periode baru...".
+   Yang aktif bertanda ✓. Arsip punya tombol hapus ×; siklus berjalan dan
+   periode kustom tidak bisa dihapus dari sini (kustom dihapus dari modal
+   Tambah periode, seperti sebelumnya). */
+function renderPilihPeriode(){
+  var box=$("pp-daftar");if(!box||!state)return;
+  var v=tampilanSiklus(state,hariIni(),null);
+  var html='<div class="pp-row'+(periodeLihat==="berjalan"?" aktif":"")+'" role="button" tabindex="0" data-periode="berjalan"><div><b>Siklus berjalan</b><span class="d">'+fmtTglISO(state.siklusMulai)+' \u2013 '+fmtTgl(addDays(parseISO(v.akhirISO),-1))+' \u00b7 Terpakai '+rp(v.keluar)+' dari '+rp(v.bebas)+'</span></div><span class="pp-kanan">'+(periodeLihat==="berjalan"?'<span class="pp-cek" aria-hidden="true">\u2713</span>':"")+'</span></div>';
+  html+=(state.arsip||[]).map(function(a,i){
+    var s=a.uangBebas-a.pengeluaran;
+    return '<div class="pp-row'+(periodeLihat===i?" aktif":"")+'" role="button" tabindex="0" data-periode="'+i+'"><div><b>'+fmtTglISO(a.mulai)+' \u2013 '+fmtTglISO(a.selesai)+'</b><span class="d">Terpakai '+rp(a.pengeluaran)+' dari '+rp(a.uangBebas)+' \u00b7 '+(s>=0?"Hemat ":"Lebih ")+rp(Math.abs(s))+'</span></div><span class="pp-kanan">'+(periodeLihat===i?'<span class="pp-cek" aria-hidden="true">\u2713</span>':"")+'<button type="button" class="pp-hapus" data-hapus-arsip="'+i+'" aria-label="Hapus siklus '+fmtTglISO(a.mulai)+'">\u00d7</button></span></div>';
+  }).join("");
+  html+=(state.periodeKustom||[]).map(function(k){
+    var akhirK=iso(addDays(parseISO(k.selesai),1));
+    var agK=agregatSiklus(state,k.mulai,akhirK);
+    var gajiK=(typeof k.gaji==="number"?k.gaji:state.gaji);
+    var tagK=(typeof k.tagihan==="number"?k.tagihan:totalTagihan(state));
+    var tarK=(typeof k.target==="number"?k.target:targetAmount(state));
+    var bebasK=gajiK+agK.pemasukan-tagK-tarK;
+    return '<div class="pp-row'+(periodeLihat==="k:"+k.id?" aktif":"")+'" role="button" tabindex="0" data-periode="k:'+k.id+'"><div><b>Periode kustom: '+fmtTglISO(k.mulai)+' \u2013 '+fmtTglISO(k.selesai)+'</b><span class="d">Terpakai '+rp(agK.keluar)+' dari '+rp(bebasK)+'</span></div><span class="pp-kanan">'+(periodeLihat==="k:"+k.id?'<span class="pp-cek" aria-hidden="true">\u2713</span>':"")+'</span></div>';
+  }).join("");
+  html+='<div class="pp-row pp-tambah" role="button" tabindex="0" data-tambah="1"><div><b>+ Tambah periode baru...</b><span class="d">Buat periode dengan rentang tanggal sendiri</span></div></div>';
+  box.innerHTML=html;
+}
+function bukaPilihPeriode(){renderPilihPeriode();$("modal-pilih-periode").classList.add("on");}
+function tutupPilihPeriode(){$("modal-pilih-periode").classList.remove("on");}
+$("modal-pilih-periode-tutup").addEventListener("click",tutupPilihPeriode);
+$("modal-pilih-periode").addEventListener("click",function(e){if(e.target===$("modal-pilih-periode"))tutupPilihPeriode();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("modal-pilih-periode").classList.contains("on"))tutupPilihPeriode();});
+$("pp-daftar").addEventListener("click",function(e){
+  var hp=e.target.closest("[data-hapus-arsip]");
+  if(hp){hapusArsipSiklus(parseInt(hp.getAttribute("data-hapus-arsip"),10),hp);return;}
+  var tb=e.target.closest("[data-tambah]");
+  if(tb){tutupPilihPeriode();bukaModalPeriode();return;}
+  var row=e.target.closest("[data-periode]");
+  if(!row)return;
+  gantiPeriode(row.getAttribute("data-periode"));
+  tutupPilihPeriode();
+});
+$("pp-daftar").addEventListener("keydown",function(e){
+  if(e.key!=="Enter"&&e.key!==" ")return;
+  if(e.target.closest("[data-hapus-arsip]"))return;
+  var row=e.target.closest("[data-periode],[data-tambah]");
+  if(!row)return;
+  e.preventDefault();
+  if(row.getAttribute("data-tambah")){tutupPilihPeriode();bukaModalPeriode();return;}
+  gantiPeriode(row.getAttribute("data-periode"));
+  tutupPilihPeriode();
+});
 function renderDaftarPeriodeKustom(){
   var list=(state.periodeKustom||[]);
   var box=$("pk-daftar");
@@ -5963,13 +6064,14 @@ function renderArsip(c){
   var prev=$("siklus-prev");
   if(!prev)return;
   var customs=(state.periodeKustom||[]);
-  if(!state.arsip.length&&!customs.length){
-    prev.innerHTML='<p class="sub">Belum ada siklus yang selesai.</p>';
-    return;
-  }
-  var html=state.arsip.map(function(a,i){
+  /* v6.22 #9: entri siklus berjalan di paling atas (format sama seperti
+     entri lain + badge "Berjalan"; tanpa tombol hapus). Judul kartu tetap
+     "Siklus sebelumnya" — kartu tidak pernah kosong lagi. */
+  var sJalan=c.sisaUang;
+  var html='<div class="tx-row tx-klik" role="button" tabindex="0" data-periode="berjalan"><div><b>Siklus berjalan: '+fmtTglISO(state.siklusMulai)+' \u2013 '+fmtTgl(addDays(c.next,-1))+'</b><span class="d">Terpakai '+rp(c.keluar)+' dari '+rp(c.bebas)+'</span></div><span class="tag5 '+(sJalan>=0?"g":"r")+'">'+(sJalan>=0?"Hemat ":"Lebih ")+rp(Math.abs(sJalan))+'</span><span class="tag-berjalan">\u2713 Berjalan</span></div>';
+  html+=state.arsip.map(function(a,i){
     var s=a.uangBebas-a.pengeluaran;
-    return '<div class="tx-row tx-klik" role="button" tabindex="0" data-periode="'+i+'"><div><b>'+fmtTglISO(a.mulai)+' \u2013 '+fmtTglISO(a.selesai)+'</b><span class="d">Terpakai '+rp(a.pengeluaran)+' dari '+rp(a.uangBebas)+'</span></div><span class="tag5 '+(s>=0?"g":"r")+'">'+(s>=0?"Hemat ":"Lebih ")+rp(Math.abs(s))+'</span></div>';
+    return '<div class="tx-row tx-klik" role="button" tabindex="0" data-periode="'+i+'"><div><b>'+fmtTglISO(a.mulai)+' \u2013 '+fmtTglISO(a.selesai)+'</b><span class="d">Terpakai '+rp(a.pengeluaran)+' dari '+rp(a.uangBebas)+'</span></div><span class="tag5 '+(s>=0?"g":"r")+'">'+(s>=0?"Hemat ":"Lebih ")+rp(Math.abs(s))+'</span><button type="button" class="pp-hapus" data-hapus-arsip="'+i+'" aria-label="Hapus siklus '+fmtTglISO(a.mulai)+'">\u00d7</button></div>';
   }).join("");
   html+=customs.map(function(k){
     var akhirK=iso(addDays(parseISO(k.selesai),1));
@@ -5986,6 +6088,8 @@ function renderArsip(c){
 /* v6.6 revisi 7: entri "Siklus sebelumnya" bisa diklik untuk melihat
    riwayat transaksi siklus itu (buka Riwayat pada periode arsip). */
 $("siklus-prev").addEventListener("click",function(e){
+  var hp=e.target.closest("[data-hapus-arsip]");
+  if(hp){hapusArsipSiklus(parseInt(hp.getAttribute("data-hapus-arsip"),10),hp);return;}
   var row=e.target.closest("[data-periode]");
   if(!row)return;
   gantiPeriode(row.getAttribute("data-periode"));
@@ -5993,6 +6097,7 @@ $("siklus-prev").addEventListener("click",function(e){
 });
 $("siklus-prev").addEventListener("keydown",function(e){
   if(e.key!=="Enter"&&e.key!==" ")return;
+  if(e.target.closest("[data-hapus-arsip]"))return;
   var row=e.target.closest("[data-periode]");
   if(!row)return;
   e.preventDefault();
@@ -6618,6 +6723,8 @@ function jalankanMigrasi(){
 }
 $("sk-migrasi-ya").addEventListener("click",jalankanMigrasi);
 $("sk-keluar").addEventListener("click",function(){$("keluar").click();});
+/* v6.22 #8: Keluar langsung di layar Akun & Lainnya (dari ikon profil) — sign-out yang sama. */
+$("akun-keluar").addEventListener("click",function(){$("keluar").click();});
 /* ===== v6.10 — PENGATURAN AKUN di Akun & Sinkronisasi (4 Des 2026) ===== */
 /* Kunci localStorage untuk toggle pengingat harian (default ON). */
 var SK_PENGINGAT_KEY="sisa-pengingat-harian";

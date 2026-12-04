@@ -1596,6 +1596,13 @@ html[data-theme="dark"] #beranda #quickCard .qc-rp>span{color:#93C5FD}
 html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile{background:rgb(15 30 61 / .6);
   border-color:rgb(147 197 253 / .25)}
 html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="true"]{background:var(--blue);color:#fff;border-color:var(--blue)}
+/* ===== v6.10 — PENGATURAN AKUN di Akun & Sinkronisasi (4 Des 2026,
+   perintah ARIEF 13:52: ganti password dll — pengaturan akun pada umumnya).
+   Panel Catat kilat v6.9 TIDAK disentuh. */
+#sinkron .sk-profil{display:flex;align-items:center;gap:12px}
+#sinkron .sk-avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--line)}
+#sinkron .sk-profil-nama{font-weight:700;font-size:1.05rem;line-height:1.3}
+#sinkron .sk-profil-email{display:block;color:var(--muted);font-size:.88rem;margin-top:2px}
 </style>
 </head>
 <body>
@@ -1616,7 +1623,7 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
     <div class="side-bawah">
       <div><button id="tema-btn" type="button">Mode gelap</button></div>
       <div><button id="keluar" type="button" hidden>Keluar</button></div>
-      <div style="margin-top:8px">Versi 2026-12-04-dashboard-v6.9</div>
+      <div style="margin-top:8px">Versi 2026-12-04-dashboard-v6.10</div>
     </div>
   </aside>
 
@@ -2219,7 +2226,7 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
           <button class="menu-row" type="button" data-goto="tema"><span class="ic">&#127769;</span><span>Mode gelap<span class="sub">Ikuti sistem, terang, atau gelap</span></span><span class="panah">&#8250;</span></button>
         </div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-dashboard-v6.9</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-dashboard-v6.10</p>
         <footer>
           <p><button id="reset" type="button">Reset data demo</button> &middot; <a href="index.html">Kembali ke landing page</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
@@ -2415,6 +2422,60 @@ html[data-theme="dark"] #beranda #quickCard #qc-tiles .qc-tile[aria-pressed="tru
         <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="akun">&larr; Kembali ke Akun &amp; Lainnya</button>
         <div class="card">
           <div class="bar-pilihan"><div><b id="sk-status">Tersinkron</b><span class="sub" id="sk-email">nama@email.com</span></div><b id="sk-terbaru" style="color:var(--green)"></b></div>
+        </div>
+        <div class="card" style="margin-top:14px" id="sk-profil-card">
+          <h3>Profil</h3>
+          <div class="sk-profil">
+            <img id="sk-avatar" class="sk-avatar" alt="Foto profil" hidden>
+            <div>
+              <div class="sk-profil-nama" id="sk-nama">—</div>
+              <span class="sk-profil-email" id="sk-profil-email">—</span>
+              <div style="margin-top:6px"><span class="chip on" id="sk-provider" style="cursor:default">—</span></div>
+            </div>
+          </div>
+          <p class="hint" id="sk-profil-demo" hidden>Kamu sedang memakai mode demo tanpa akun — datamu hanya di perangkat ini. <button class="btn-ghost" id="sk-masuk" type="button">Masuk / Daftar</button></p>
+        </div>
+        <div class="card" style="margin-top:14px" id="sk-sandi-card">
+          <h3>Ganti kata sandi</h3>
+          <div id="sk-sandi-form">
+            <label for="sk-sandi-baru">Kata sandi baru</label>
+            <input id="sk-sandi-baru" type="password" autocomplete="new-password" placeholder="Minimal 6 karakter">
+            <label for="sk-sandi-ulang">Ulangi kata sandi baru</label>
+            <input id="sk-sandi-ulang" type="password" autocomplete="new-password" placeholder="Ketik lagi kata sandi baru">
+            <button class="btn" id="sk-sandi-simpan" type="button">Simpan kata sandi baru</button>
+            <p class="msg" id="sk-sandi-pesan" role="status" aria-live="polite"></p>
+          </div>
+          <p class="hint" id="sk-sandi-google" hidden>Kamu masuk lewat Google, jadi tidak ada kata sandi untuk diganti. Untuk mengamankan akunmu, atur kata sandi lewat akun Google-mu.</p>
+          <p class="hint" id="sk-sandi-demo" hidden>Masuk dulu untuk mengganti kata sandi.</p>
+        </div>
+        <div class="card" style="margin-top:14px" id="sk-email-card">
+          <h3>Ganti email</h3>
+          <p class="hint" style="margin:0 0 12px">Email baru baru berlaku setelah kamu mengonfirmasi lewat tautan yang dikirim ke email barumu. Email lamamu tetap dipakai sampai konfirmasi selesai.</p>
+          <div id="sk-email-form">
+            <label for="sk-email-baru">Email baru</label>
+            <input id="sk-email-baru" type="email" autocomplete="email" placeholder="nama@email.com">
+            <button class="btn" id="sk-email-simpan" type="button">Simpan email baru</button>
+            <p class="msg" id="sk-email-pesan" role="status" aria-live="polite"></p>
+          </div>
+          <p class="hint" id="sk-email-demo" hidden>Masuk dulu untuk mengganti email.</p>
+        </div>
+        <div class="card" style="margin-top:14px" id="sk-pengingat-card">
+          <div class="bar-pilihan"><div><b>Pengingat harian</b><span class="sub">Ingatkan mencatat setiap hari pukul 20.00</span></div><label class="switch"><input type="checkbox" id="sk-pengingat-toggle"><i></i></label></div>
+          <p class="hint" style="margin:12px 0 0">Pengingat muncul di Beranda saat kamu membuka aplikasi. Aplikasi ini tidak mengirim notifikasi saat tertutup.</p>
+          <p class="msg" id="sk-pengingat-pesan" role="status" aria-live="polite"></p>
+        </div>
+        <div class="card" style="margin-top:14px" id="sk-hapus-card">
+          <h3>Hapus akun</h3>
+          <p class="hint" style="margin:0 0 12px">Semua datamu — gaji, tagihan, target tabungan, dan semua catatan — akan dihapus permanen dan tidak bisa dikembalikan. Kamu akan keluar dari akun ini. Akun login (email) masih terdaftar — hubungi pengelola bila ingin akun login dihapus sepenuhnya.</p>
+          <button class="btn-bahaya" id="sk-hapus" type="button">Hapus akun</button>
+          <div class="reset-pilihan" id="sk-hapus-pilihan" hidden>
+            <p style="margin:0 0 12px">Yakin? Semua datamu akan dihapus permanen dan tidak bisa dikembalikan. Kamu akan keluar dari akun ini.</p>
+            <div class="row">
+              <button class="btn-bahaya" id="sk-hapus-ya" type="button">Ya, hapus akunku</button>
+              <button class="btn-ghost" id="sk-hapus-batal" type="button">Batal</button>
+            </div>
+          </div>
+          <p class="msg" id="sk-hapus-pesan" role="status" aria-live="polite"></p>
         </div>
         <div class="card" style="margin-top:14px">
           <h3>Perangkat</h3>
@@ -3103,6 +3164,7 @@ async function siapkanSb(){
 var userIdAktif=null;
 var emailAktif=null; /* email akun yang masuk (untuk kartu Profil) */
 var namaGoogle=null; /* nama dari profil Google (untuk sapaan Beranda) */
+var userAktif=null; /* objek user Supabase (untuk profil + cek provider) */
 var sinkronSiap=false;
 var sinkronTimer=null;
 var capLokalTerakhir=null;
@@ -3234,6 +3296,7 @@ async function masukDenganSesi(session){
     aturKunciData(uid);
     userIdAktif=uid||null;
     emailAktif=(session.user&&session.user.email)||null;
+    userAktif=session.user||null;
     var md=session.user&&session.user.user_metadata;
     namaGoogle=(md&&(md.full_name||md.name))||null;
     sinkronSiap=false;capTerkirim=null;
@@ -3442,7 +3505,7 @@ $("keluar").addEventListener("click",async function(){
   try{await Promise.race([kirimSinkron(),new Promise(function(res){setTimeout(function(){res(false);},SYNC_TIMEOUT_MS);})]);}catch(e){}
   try{ if(sb) await sb.auth.signOut(); }catch(e){}
   if(sinkronTimer){clearTimeout(sinkronTimer);sinkronTimer=null;}
-  userIdAktif=null;emailAktif=null;namaGoogle=null;sinkronSiap=false;
+  userIdAktif=null;emailAktif=null;namaGoogle=null;userAktif=null;sinkronSiap=false;
   aturKunciData(null);
   tampilkanLogin();
 });
@@ -5873,7 +5936,7 @@ $("hapus-ya").addEventListener("click",async function(){
   try{if(SYNC_DIRTY_KEY)localStorage.removeItem(SYNC_DIRTY_KEY);}catch(e){}
   if(sinkronTimer){clearTimeout(sinkronTimer);sinkronTimer=null;}
   state=null;riwayatTab="semua";editingId=null;
-  userIdAktif=null;emailAktif=null;namaGoogle=null;sinkronSiap=false;
+  userIdAktif=null;emailAktif=null;namaGoogle=null;userAktif=null;sinkronSiap=false;
   aturKunciData(null);
   try{if(sb)await sb.auth.signOut();}catch(e){}
   $("hapus-pilihan").hidden=true;
@@ -6363,6 +6426,8 @@ function renderSinkron(){
     $("sk-migrasi-hitung").textContent="";
     $("sk-migrasi-barisi").style.width="0%";
   }
+  /* v6.10: isi seksi Profil / sandi / email / pengingat / hapus. */
+  renderSkAkun();
 }
 function jalankanMigrasi(){
   var demo=null;
@@ -6399,6 +6464,91 @@ function jalankanMigrasi(){
 }
 $("sk-migrasi-ya").addEventListener("click",jalankanMigrasi);
 $("sk-keluar").addEventListener("click",function(){$("keluar").click();});
+/* ===== v6.10 — PENGATURAN AKUN di Akun & Sinkronisasi (4 Des 2026) ===== */
+/* Kunci localStorage untuk toggle pengingat harian (default ON). */
+var SK_PENGINGAT_KEY="sisa-pengingat-harian";
+function pengingatHarianAktif(){
+  try{var v=localStorage.getItem(SK_PENGINGAT_KEY);if(v===null)return state&&state.pengingat?!!state.pengingat.aktif:true;return v==="1";}catch(e){return true;}
+}
+/* Akun Google saja = semua provider "google" (tidak punya kata sandi). */
+function skHanyaGoogle(){
+  var u=userAktif;if(!u)return false;
+  var prov=(u.app_metadata&&u.app_metadata.providers)||null;
+  if(Array.isArray(prov)&&prov.length)return prov.every(function(p){return p==="google";});
+  var ids=u.identities||[];
+  if(ids.length)return ids.every(function(x){return x.provider==="google";});
+  return (u.app_metadata&&u.app_metadata.provider)==="google";
+}
+/* Isi seksi Profil + atur visibilitas form sandi/email/hapus (dipanggil
+   renderSinkron setiap kali layar Akun & Sinkronisasi dibuka). */
+function renderSkAkun(){
+  var demo=!userIdAktif;
+  var md=userAktif&&userAktif.user_metadata;
+  var nama=(state&&state.nama)||(md&&(md.full_name||md.name))||"";
+  var nm=$("sk-nama"), em=$("sk-profil-email"), pv=$("sk-provider"), av=$("sk-avatar"), dm=$("sk-profil-demo");
+  if(nm)nm.textContent=demo?"Mode demo":(nama||emailAktif||"—");
+  if(em)em.textContent=demo?"Data hanya di perangkat ini":(emailAktif||"—");
+  if(pv)pv.textContent=demo?"Demo":(skHanyaGoogle()?"Google":"Email");
+  var foto=md&&(md.avatar_url||md.picture);
+  if(av){if(foto&&!demo){av.src=foto;av.hidden=false;}else{av.hidden=true;av.removeAttribute("src");}}
+  if(dm)dm.hidden=!demo;
+  var hg=skHanyaGoogle();
+  var f=$("sk-sandi-form");if(f)f.hidden=demo||hg;
+  var g=$("sk-sandi-google");if(g)g.hidden=demo||!hg;
+  var d=$("sk-sandi-demo");if(d)d.hidden=!demo;
+  var ef=$("sk-email-form");if(ef)ef.hidden=demo;
+  var ed=$("sk-email-demo");if(ed)ed.hidden=!demo;
+  var hc=$("sk-hapus-card");if(hc)hc.hidden=demo;
+  var t=$("sk-pengingat-toggle");if(t)t.checked=pengingatHarianAktif();
+}
+/* Ganti kata sandi (akun email): via Supabase updateUser. */
+$("sk-sandi-simpan").addEventListener("click",async function(){
+  var p1=$("sk-sandi-baru").value, p2=$("sk-sandi-ulang").value, ps=$("sk-sandi-pesan");
+  if(!userIdAktif){ps.textContent="Masuk dulu untuk mengganti kata sandi.";ps.className="msg err";return;}
+  if(p1.length<6){ps.textContent="Kata sandi baru minimal 6 karakter.";ps.className="msg err";return;}
+  if(p1!==p2){ps.textContent="Ulangi kata sandi baru belum sama dengan kata sandi baru.";ps.className="msg err";return;}
+  await siapkanSb();
+  if(!sb){authGagalMuat(ps);return;}
+  ps.textContent="Menyimpan…";ps.className="msg";
+  var r=await sb.auth.updateUser({password:p1});
+  if(r.error){ps.textContent=pesanAuth(r.error);ps.className="msg err";return;}
+  $("sk-sandi-baru").value="";$("sk-sandi-ulang").value="";
+  ps.textContent="Kata sandi baru tersimpan.";ps.className="msg ok";
+  tampilToast("Kata sandi baru tersimpan.",{sukses:true});
+});
+/* Ganti email: Supabase kirim tautan konfirmasi ke email baru; email baru
+   berlaku setelah dikonfirmasi (Confirm email AKTIF). */
+$("sk-email-simpan").addEventListener("click",async function(){
+  var e=$("sk-email-baru").value.trim(), ps=$("sk-email-pesan");
+  if(!userIdAktif){ps.textContent="Masuk dulu untuk mengganti email.";ps.className="msg err";return;}
+  if(!emailValid(e)){ps.textContent="Isi email baru yang benar, contoh: nama@email.com.";ps.className="msg err";return;}
+  if(e.toLowerCase()===(emailAktif||"").toLowerCase()){ps.textContent="Itu email yang sedang kamu pakai.";ps.className="msg err";return;}
+  await siapkanSb();
+  if(!sb){authGagalMuat(ps);return;}
+  ps.textContent="Mengirim tautan konfirmasi…";ps.className="msg";
+  var r=await sb.auth.updateUser({email:e.toLowerCase()});
+  if(r.error){ps.textContent=pesanAuth(r.error);ps.className="msg err";return;}
+  $("sk-email-baru").value="";
+  ps.textContent="Tautan konfirmasi dikirim ke "+e+". Email baru berlaku setelah kamu mengonfirmasi lewat inbox email barumu.";ps.className="msg ok";
+  tampilToast("Tautan konfirmasi dikirim ke email barumu.",{sukses:true});
+});
+/* Pengingat harian: toggle simpan di localStorage + sinkron ke sakelar
+   utama state.pengingat.aktif (layar Pengingat). Pengingat muncul di
+   Beranda saat aplikasi dibuka — bukan push saat tertutup. */
+$("sk-pengingat-toggle").addEventListener("change",function(){
+  var on=this.checked;
+  try{localStorage.setItem(SK_PENGINGAT_KEY,on?"1":"0");}catch(e){}
+  if(state&&state.pengingat){state.pengingat.aktif=on;save();}
+  var ps=$("sk-pengingat-pesan");
+  if(ps){ps.textContent=on?"Pengingat harian aktif.":"Pengingat harian mati.";ps.className="msg ok";}
+  tampilToast(on?"Pengingat harian aktif.":"Pengingat harian mati.",{sukses:true});
+});
+$("sk-masuk").addEventListener("click",function(){tampilkanLogin();});
+/* Hapus akun dari layar Akun & Sinkronisasi: pakai alur yang sama seperti
+   tombol di kartu Profil (2 ketuk, copy jujur — akun auth TIDAK terhapus). */
+$("sk-hapus").addEventListener("click",function(){$("sk-hapus-pilihan").hidden=!$("sk-hapus-pilihan").hidden;});
+$("sk-hapus-batal").addEventListener("click",function(){$("sk-hapus-pilihan").hidden=true;});
+$("sk-hapus-ya").addEventListener("click",function(){$("sk-hapus-pilihan").hidden=true;$("hapus-ya").click();});
 /* Analytics: HANYA metrik nyata dari state lokal. Bila belum ada data,
    tampilkan "Belum ada data" — jangan pernah menampilkan angka contoh. */
 function renderAnalytics(){

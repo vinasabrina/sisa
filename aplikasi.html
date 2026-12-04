@@ -2146,10 +2146,10 @@ html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj .sub:first-child:
         </section>
         <section class="card" style="margin-top:14px">
           <h2>Kelola transaksi</h2>
-          <p class="sub">Tambah catatan baru, unduh periode ini sebagai CSV, atau hapus semua transaksi pada periode yang sedang dilihat.</p>
+          <p class="sub">Tambah catatan baru, unduh periode ini sebagai Excel, atau hapus semua transaksi pada periode yang sedang dilihat.</p>
           <div class="row" style="flex-wrap:wrap">
             <button class="btn" id="rw-tambah" type="button">Tambah transaksi</button>
-            <button class="btn-ghost" id="rw-ekspor" type="button">Ekspor CSV</button>
+            <button class="btn-ghost" id="rw-ekspor" type="button">Ekspor Excel</button>
             <button class="btn-bahaya" id="rw-hapus-semua" type="button">Hapus semua</button>
           </div>
           <p class="msg" id="rw-kelola-pesan" role="status" aria-live="polite"></p>
@@ -2282,7 +2282,7 @@ html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj .sub:first-child:
           <button class="menu-row" type="button" data-goto="tema"><span class="ic">&#127769;</span><span>Mode gelap<span class="sub">Ikuti sistem, terang, atau gelap</span></span><span class="panah">&#8250;</span></button>
         </div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-dashboard-v6.18</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-dashboard-v6.20</p>
         <footer>
           <p><button id="reset" type="button">Reset data demo</button> &middot; <a href="index.html">Kembali ke landing page</a> &middot; <a href="privasi.html">Kebijakan Privasi</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
@@ -2306,7 +2306,7 @@ html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj .sub:first-child:
           </div>
           <button class="ikon-btn tema-ikon-btn" type="button" data-tema-toggle aria-label="Ganti tema">&#9790;</button>
         </div>
-        <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="akun" id="kembali-siklus">&larr; Kembali ke Akun &amp; Lainnya</button>
+        <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="beranda">&larr; Kembali ke Beranda</button>
         <div class="stack" style="max-width:none">
           <section class="card"><h2>Tanggal gajian</h2>
             <div class="fld" style="margin-top:0"><p class="h">Pilih tanggal gaji masuk (1&ndash;31). Periode berikutnya dihitung dari tanggal ini.</p><input id="sg" type="number" min="1" max="31" step="1" inputmode="numeric" aria-label="Tanggal gajian"></div>
@@ -2404,7 +2404,7 @@ html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj .sub:first-child:
           </div>
           <button class="ikon-btn tema-ikon-btn" type="button" data-tema-toggle aria-label="Ganti tema">&#9790;</button>
         </div>
-        <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="akun">&larr; Kembali ke Akun &amp; Lainnya</button>
+        <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="beranda">&larr; Kembali ke Beranda</button>
         <div class="card">
           <p style="margin:0 0 6px"><b>Data tersimpan di perangkat ini</b></p>
           <p class="hint" style="margin:0">Tanpa akun, catatanmu tidak keluar dari HP. Foto struk hanya dipakai untuk membaca nominal.</p>
@@ -2419,7 +2419,7 @@ html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj .sub:first-child:
           </div>
           <div class="bar-pilihan"><div><b>Bagikan data analitik anonim</b><span class="sub">Membantu perbaikan Sisa</span></div><label class="switch"><input type="checkbox" id="pv-analitik" aria-label="Bagikan data analitik anonim"><i></i></label></div>
         </div>
-        <div style="margin-top:14px"><button class="btn-ghost btn-block" id="pv-ekspor" type="button">Ekspor data (CSV)</button></div>
+        <div style="margin-top:14px"><button class="btn-ghost btn-block" id="pv-ekspor" type="button">Ekspor data (Excel)</button></div>
         <div style="margin-top:10px"><button class="btn-bahaya btn-block" id="pv-hapus-data" type="button">Hapus semua data</button></div>
         <div class="reset-pilihan" id="pv-hapus-pilihan" hidden style="margin-top:12px">
           <div class="card">
@@ -2442,7 +2442,7 @@ html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj .sub:first-child:
           </div>
           <button class="ikon-btn tema-ikon-btn" type="button" data-tema-toggle aria-label="Ganti tema">&#9788;</button>
         </div>
-        <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="akun">&larr; Kembali ke Akun &amp; Lainnya</button>
+        <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="beranda">&larr; Kembali ke Beranda</button>
         <div class="card">
           <div class="auth-seg" role="group" aria-label="Pilih tema" id="tema-seg">
             <button type="button" data-tema-pilih="system">Ikuti sistem</button>
@@ -2475,7 +2475,7 @@ html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj .sub:first-child:
           </div>
           <button class="ikon-btn tema-ikon-btn" type="button" data-tema-toggle aria-label="Ganti tema">&#9790;</button>
         </div>
-        <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="akun">&larr; Kembali ke Akun &amp; Lainnya</button>
+        <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="beranda">&larr; Kembali ke Beranda</button>
         <div class="card">
           <div class="bar-pilihan"><div><b id="sk-status">Tersinkron</b><span class="sub" id="sk-email">nama@email.com</span></div><b id="sk-terbaru" style="color:var(--green)"></b></div>
         </div>
@@ -2559,7 +2559,7 @@ html[data-theme="dark"] #beranda .grid5>.col5:first-child>#gaj .sub:first-child:
           </div>
           <span class="chip on" style="cursor:default">Fase 2</span>
         </div>
-        <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="akun">&larr; Kembali ke Akun &amp; Lainnya</button>
+        <button class="btn-ghost btn-kembali-v66" type="button" data-kembali="beranda">&larr; Kembali ke Beranda</button>
         <div class="card">
           <p class="hint" style="margin:0 0 6px">Pengingat muncul di Beranda saat kamu membuka aplikasi — tagihan yang mau jatuh tempo, atau hari ini belum mencatat. Aplikasi ini tidak mengirim notifikasi saat tertutup.</p>
           <div class="bar-pilihan"><div><b>Pengingat</b><span class="sub">Aktif atau mati</span></div><span class="row" style="gap:6px"><button class="chip on" type="button" id="pg-aktif">Aktif</button><button class="chip" type="button" id="pg-mati">Mati</button></span></div>
@@ -4797,7 +4797,121 @@ function renderRiwayat(v,hariAgg,arsipAktif){
   if(rd&&!rd.value)rd.value=tanggalDefaultCatat();
   if(rd){rd.min=v.mulaiISO;rd.max=iso(addDays(parseISO(v.akhirISO),-1));}
 }
-/* Kelola transaksi (v6.3): tambah / ekspor CSV / hapus semua periode ini. */
+/* Ekspor Excel (v6.19): ganti CSV -> .xlsx (ExcelJS lokal, lazy-load saat ekspor).
+   Template: logo + "Sisa" pojok kiri atas, judul, subjudul periode,
+   header biru, border semua sel, zebra, nominal angka format Rp, baris total. */
+var _excelJSJanji=null;
+function muatExcelJS(){
+  if(window.ExcelJS)return Promise.resolve();
+  if(_excelJSJanji)return _excelJSJanji;
+  _excelJSJanji=new Promise(function(selesai,gagal){
+    var s=document.createElement("script");
+    s.src="assets/exceljs.min.js";
+    s.onload=function(){if(window.ExcelJS)selesai();else gagal(new Error("ExcelJS tidak termuat"));};
+    s.onerror=function(){gagal(new Error("Gagal memuat assets/exceljs.min.js"));};
+    document.head.appendChild(s);
+  });
+  return _excelJSJanji;
+}
+function logoSisaPng(){
+  /* Render SVG dompet (sama seperti .brand-logo) ke canvas -> dataURL PNG. */
+  return new Promise(function(selesai){
+    try{
+      var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 64" width="132" height="128"><g transform="translate(2,9)"><rect x="0" y="0" width="62" height="46" rx="10" fill="#1D4ED8" stroke="#F6F4EE" stroke-width="3"/><rect x="40" y="6" width="24" height="18" rx="6" fill="#F6F4EE" stroke="#17231C" stroke-width="2.5"/><circle cx="52" cy="15" r="2.5" fill="#1D4ED8"/><text x="23" y="34" font-family="sans-serif" font-size="28" font-weight="800" fill="#FFFFFF" text-anchor="middle">S</text></g></svg>';
+      var img=new Image();
+      img.onload=function(){
+        try{
+          var c=document.createElement("canvas");c.width=132;c.height=128;
+          c.getContext("2d").drawImage(img,0,0,132,128);
+          selesai(c.toDataURL("image/png"));
+        }catch(e){selesai(null);}
+      };
+      img.onerror=function(){selesai(null);};
+      img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+    }catch(e){selesai(null);}
+  });
+}
+function unduhExcel(daftar,subPeriode,elPesan){
+  if(!daftar||!daftar.length){elPesan.textContent="Belum ada transaksi untuk diekspor.";elPesan.className="msg";return;}
+  var rows=daftar.slice().sort(function(a,b){return a.tanggal<b.tanggal?1:-1;});
+  var totalIn=0,totalOut=0;
+  rows.forEach(function(t){if(t.jenis==="in")totalIn+=t.nominal;else totalOut+=t.nominal;});
+  muatExcelJS().then(function(){return logoSisaPng();}).then(function(logo){
+    var wb=new ExcelJS.Workbook();
+    wb.creator="Sisa";
+    var ws=wb.addWorksheet("Transaksi");
+    ws.getColumn(1).width=16;ws.getColumn(2).width=18;ws.getColumn(3).width=34;ws.getColumn(4).width=14;ws.getColumn(5).width=18;
+    ws.pageSetup={orientation:"landscape",paperSize:9,fitToPage:true,fitToWidth:1,fitToHeight:0};
+    var BIRU="FF1D4ED8",BIRU_GELAP="FF1E3A8A",ABU="FF94A3B8",ZEBRA="FFEAF1FE",PUTIH="FFFFFFFF";
+    function borderSemua(sel){
+      sel.border={top:{style:"thin",color:{argb:ABU}},left:{style:"thin",color:{argb:ABU}},bottom:{style:"thin",color:{argb:ABU}},right:{style:"thin",color:{argb:ABU}}};
+    }
+    ws.getRow(1).height=40;
+    ws.getRow(2).height=26;
+    ws.getRow(3).height=18;
+    ws.getRow(4).height=8;
+    ws.getRow(5).height=22;
+    if(logo){
+      var idGambar=wb.addImage({base64:logo.split(",")[1],extension:"png"});
+      ws.addImage(idGambar,{tl:{col:0,row:0},ext:{width:40,height:39}});
+    }
+    var selNama=ws.getCell("B1");
+    selNama.value="Sisa";selNama.font={bold:true,size:14,color:{argb:BIRU}};selNama.alignment={vertical:"middle"};
+    ws.mergeCells("A2:E2");
+    var selJudul=ws.getCell("A2");
+    selJudul.value="Sisa \u2014 Laporan Transaksi";selJudul.font={bold:true,size:16,color:{argb:BIRU}};selJudul.alignment={vertical:"middle"};
+    ws.mergeCells("A3:E3");
+    var selSub=ws.getCell("A3");
+    selSub.value=subPeriode+" \u00b7 Diekspor "+fmtTgl(hariIni());selSub.font={size:11,color:{argb:"FF5B6B82"}};selSub.alignment={vertical:"middle"};
+    var header=["Tanggal","Kategori","Catatan","Jenis","Nominal"];
+    header.forEach(function(h,i){
+      var sel=ws.getCell(5,i+1);
+      sel.value=h;sel.font={bold:true,size:11,color:{argb:PUTIH}};sel.fill={type:"pattern",pattern:"solid",fgColor:{argb:BIRU}};sel.alignment={horizontal:"center",vertical:"middle"};
+      sel.border={top:{style:"thin",color:{argb:BIRU_GELAP}},left:{style:"thin",color:{argb:BIRU_GELAP}},bottom:{style:"thin",color:{argb:BIRU_GELAP}},right:{style:"thin",color:{argb:BIRU_GELAP}}};
+    });
+    rows.forEach(function(t,i){
+      var r=6+i;
+      ws.getRow(r).height=18;
+      var vals=[fmtTgl(parseISO(t.tanggal)),t.kategori,t.catatan||"",t.jenis==="in"?"Pemasukan":"Pengeluaran",t.nominal];
+      vals.forEach(function(v,j){
+        var sel=ws.getCell(r,j+1);
+        sel.value=v;sel.font={size:11};sel.alignment={vertical:"middle"};
+        if(j===4){sel.numFmt='"Rp"#,##0';sel.alignment={horizontal:"right",vertical:"middle"};}
+        if(i%2===1)sel.fill={type:"pattern",pattern:"solid",fgColor:{argb:ZEBRA}};
+        borderSemua(sel);
+      });
+    });
+    var rTot=6+rows.length;
+    [["Total Pemasukan",totalIn],["Total Pengeluaran",totalOut],["Selisih",totalIn-totalOut]].forEach(function(pas,i){
+      var r=rTot+i;
+      ws.getRow(r).height=22;
+      ws.mergeCells("A"+r+":D"+r);
+      var selL=ws.getCell("A"+r);
+      selL.value=pas[0];selL.font={bold:true,size:11};selL.alignment={horizontal:"right",vertical:"middle"};
+      var selN=ws.getCell("E"+r);
+      selN.value=pas[1];selN.numFmt='"Rp"#,##0';selN.font={bold:true,size:11};selN.alignment={horizontal:"right",vertical:"middle"};
+      for(var j=1;j<=5;j++){
+        var sel=ws.getCell(r,j);
+        if(i===0)sel.border={top:{style:"medium",color:{argb:BIRU}}};
+        if(i===2)sel.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFDBEAFE"}};
+      }
+    });
+    return wb.xlsx.writeBuffer();
+  }).then(function(buf){
+    var blob=new Blob([buf],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="sisa-transaksi-"+iso(hariIni())+".xlsx";
+    document.body.appendChild(a);a.click();
+    setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
+    elPesan.textContent="Excel diunduh ("+rows.length+" transaksi).";
+    elPesan.className="msg ok";
+  }).catch(function(){
+    elPesan.textContent="Gagal memuat pustaka Excel (assets/exceljs.min.js). Coba lagi.";
+    elPesan.className="msg err";
+  });
+}
+/* Kelola transaksi (v6.3): tambah / ekspor Excel / hapus semua periode ini. */
 $("rw-tambah").addEventListener("click",function(){
   var c=$("rw-tambah-card");
   if(c)c.scrollIntoView({block:"start"});
@@ -4806,20 +4920,10 @@ $("rw-tambah").addEventListener("click",function(){
 $("rw-ekspor").addEventListener("click",function(){
   var ps=$("rw-kelola-pesan");
   var daftar=(terakhirVView&&terakhirVView.tx)?terakhirVView.tx.slice():[];
-  if(!daftar.length){ps.textContent="Belum ada transaksi untuk diekspor.";ps.className="msg";return;}
-  var baris=[["tanggal","kategori","catatan","jenis","nominal"]];
-  daftar.slice().sort(function(a,b){return a.tanggal<b.tanggal?1:-1;}).forEach(function(t){
-    baris.push([t.tanggal,t.kategori,t.catatan||"",jenisTx(t),t.nominal]);
-  });
-  var csv=baris.map(function(r){return r.map(function(x){return '"'+String(x).replace(/"/g,'""')+'"';}).join(",");}).join("\r\n");
-  var blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
-  var a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="sisa-transaksi-"+iso(hariIni())+".csv";
-  document.body.appendChild(a);a.click();
-  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
-  ps.textContent="CSV diunduh ("+daftar.length+" transaksi).";
-  ps.className="msg ok";
+  var v=terakhirVView;
+  var sub="Periode berjalan";
+  if(v&&v.mulaiISO&&v.akhirISO)sub="Periode "+fmtTglISO(v.mulaiISO)+" \u2013 "+fmtTgl(addDays(parseISO(v.akhirISO),-1));
+  unduhExcel(daftar,sub,ps);
 });
 $("rw-hapus-semua").addEventListener("click",function(){
   var n=rwTxTerlihat.length, dlg=$("dlg-hapus-semua");
@@ -6036,17 +6140,7 @@ var SUB_BERANDA=["jatah","catat","catat-lengkap","ocr"];
 /* Tombol "Ubah ..." (Beranda + kartu Pemasukan/Pengeluaran) -> Set Up Inputan
    di bawah Siklus Gajian (v6.3). Delegasi dokumen karena tombol di kartu
    dirender ulang tiap render(). */
-/* v6.18: tombol kembali layar Siklus konteks-sadar — masuk dari Beranda
-   ("Ubah modal gajian"/"Ubah tanggal") kembali ke Beranda; masuk dari menu
-   Akun kembali ke Akun & Lainnya. Handler .btn-kembali-v66 membaca
-   data-kembali saat diklik, jadi cukup ubah atribut + teksnya. */
-function aturKembaliSiklus(asal){
-  var b=$("kembali-siklus");if(!b)return;
-  b.setAttribute("data-kembali",asal);
-  b.innerHTML=asal==="beranda"?"&larr; Kembali ke Beranda":"&larr; Kembali ke Akun &amp; Lainnya";
-}
 function bukaSetup(){
-  aturKembaliSiklus("beranda");
   tampilkanTab("siklus-gajian");
   var p=$("setup-panel");
   if(p)setTimeout(function(){p.scrollIntoView({block:"start"});},80);
@@ -6330,15 +6424,15 @@ $("f-ke-ocr").addEventListener("click",function(){tampilkanTab("ocr");});
 /* Pratinjau insight di Beranda (diisi renderInsight): maks. 3 kartu teratas
    (HP) + Insight utama bernomor & Rekomendasi (aside desktop, prototipe 00). */
 
-/* Tombol kembali v6.6 (revisi Client 4 Des 2026): sub-layar Akun & Lainnya
-   dan Jatah Harian kembali ke tab induknya. */
+/* Tombol kembali (v6.20, perintah ARIEF 4 Des 2026): semua sub-layar Akun &
+   Lainnya dan Jatah Harian kembali ke Beranda. */
 document.querySelectorAll(".btn-kembali-v66").forEach(function(b){
   b.addEventListener("click",function(){tampilkanTab(b.getAttribute("data-kembali"));});
 });
 
 /* Menu Akun + tombol-tombol pindah layar. */
 document.querySelectorAll("[data-goto]").forEach(function(b){
-  b.addEventListener("click",function(){if(b.getAttribute("data-goto")==="siklus-gajian")aturKembaliSiklus("akun");tampilkanTab(b.getAttribute("data-goto"));});
+  b.addEventListener("click",function(){tampilkanTab(b.getAttribute("data-goto"));});
 });
 $("ke-siklus-berjalan").addEventListener("click",function(){gantiPeriode("berjalan");});
 $("peta-catat-pertama").addEventListener("click",function(){tampilkanTab("catat");});
@@ -6398,7 +6492,7 @@ $("ocr-gunakan").addEventListener("click",function(){
   tampilkanTab("beranda");
 });
 $("ocr-ulang").addEventListener("click",ocrResetLayar);
-/* Privasi: sembunyikan nominal / PIN / analitik / ekspor CSV / hapus data. */
+/* Privasi: sembunyikan nominal / PIN / analitik / ekspor Excel / hapus data. */
 function renderPrivasi(){
   var pv=(state&&state.privasi)||{sembunyi:false,analitik:false};
   var s=$("pv-sembunyi");if(s)s.checked=!!pv.sembunyi;
@@ -6442,20 +6536,7 @@ $("pv-pin-simpan").addEventListener("click",function(){
   renderPrivasi();
 });
 $("pv-ekspor").addEventListener("click",function(){
-  if(!state||!state.transaksi.length){$("pv-pesan").textContent="Belum ada transaksi untuk diekspor.";$("pv-pesan").className="msg";return;}
-  var baris=[["tanggal","kategori","catatan","jenis","nominal"]];
-  state.transaksi.slice().sort(function(a,b){return a.tanggal<b.tanggal?1:-1;}).forEach(function(t){
-    baris.push([t.tanggal,t.kategori,t.catatan||"",jenisTx(t),t.nominal]);
-  });
-  var csv=baris.map(function(r){return r.map(function(x){return '"'+String(x).replace(/"/g,'""')+'"';}).join(",");}).join("\r\n");
-  var blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
-  var a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="sisa-transaksi-"+iso(hariIni())+".csv";
-  document.body.appendChild(a);a.click();
-  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);
-  $("pv-pesan").textContent="CSV diunduh ("+state.transaksi.length+" transaksi).";
-  $("pv-pesan").className="msg ok";
+  unduhExcel((state&&state.transaksi)?state.transaksi.slice():[],"Semua transaksi",$("pv-pesan"));
 });
 $("pv-hapus-data").addEventListener("click",function(){
   $("pv-hapus-pilihan").hidden=false;

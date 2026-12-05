@@ -2362,7 +2362,7 @@ ul.riwayat .tx-nom{font-size:1rem}
 
         <div style="margin-top:14px"><button class="btn-ghost btn-block" id="akun-keluar" type="button">Keluar</button></div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-05-dashboard-v6.24</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-05-dashboard-v6.25</p>
         <footer>
           <p><button id="reset" type="button">Reset data demo</button> &middot; <a href="index.html">Kembali ke landing page</a> &middot; <a href="privasi.html">Kebijakan Privasi</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
@@ -4923,8 +4923,8 @@ function logoSisaPng(){
 function unduhExcel(daftar,subPeriode,elPesan){
   if(!daftar||!daftar.length){elPesan.textContent="Belum ada transaksi untuk diekspor.";elPesan.className="msg";return;}
   var rows=daftar.slice().sort(function(a,b){return a.tanggal<b.tanggal?1:-1;});
-  var totalIn=0,totalOut=0;
-  rows.forEach(function(t){if(t.jenis==="in")totalIn+=t.nominal;else totalOut+=t.nominal;});
+  var totalIn=0,totalOut=0,totalTab=0;
+  rows.forEach(function(t){if(isPemasukan(t))totalIn+=t.nominal;else if(isKeluar(t))totalOut+=t.nominal;else if(t.kategori==="Tabungan")totalTab+=t.nominal;});
   muatExcelJS().then(function(){return logoSisaPng();}).then(function(logo){
     var wb=new ExcelJS.Workbook();
     wb.creator="Sisa";
@@ -4971,7 +4971,10 @@ function unduhExcel(daftar,subPeriode,elPesan){
       });
     });
     var rTot=6+rows.length;
-    [["Total Pemasukan",totalIn],["Total Pengeluaran",totalOut],["Selisih",totalIn-totalOut]].forEach(function(pas,i){
+    var footer=[["Total Pemasukan",totalIn],["Total Pengeluaran",totalOut]];
+    if(totalTab>0)footer.push(["Disisihkan ke Tabungan",totalTab]);
+    footer.push(["Selisih",totalIn-totalOut]);
+    footer.forEach(function(pas,i){
       var r=rTot+i;
       ws.getRow(r).height=22;
       ws.mergeCells("A"+r+":D"+r);
@@ -4982,7 +4985,7 @@ function unduhExcel(daftar,subPeriode,elPesan){
       for(var j=1;j<=5;j++){
         var sel=ws.getCell(r,j);
         if(i===0)sel.border={top:{style:"medium",color:{argb:BIRU}}};
-        if(i===2)sel.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFDBEAFE"}};
+        if(i===footer.length-1)sel.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FFDBEAFE"}};
       }
     });
     return wb.xlsx.writeBuffer();

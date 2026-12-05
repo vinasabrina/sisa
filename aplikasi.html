@@ -1707,6 +1707,39 @@ html[data-theme="dark"] .pp-row.aktif{background:var(--blue);border-color:var(--
 #siklus-prev .tx-row .sp-meta .d{flex:1 1 auto;min-width:0}
 #siklus-prev .tx-row .sp-meta .tag5,#siklus-prev .tx-row .sp-meta .tag-berjalan{margin-left:0;flex:none}
 #siklus-prev .tx-row .sp-meta .pp-hapus{flex:none}
+
+/* ===== v6.24 — HAPUS DROPDOWN PERIODE PETA + SAMAKAN FONT HEADER/SUBJUDUL
+   KARTU + RAPIKAN FONT DAFTAR TRANSAKSI (5 Des 2026, revisi Client;
+   ARIEF: "Gas, bangun v6.24" + butir 6 + koreksi Total).
+   #2 Jarak di atas judul Peta: celah baris pill biru -> h1 "Peta Uang &
+   Insight" terlalu rapat (12px). margin-top .layar-head khusus tab Peta
+   6px -> 36px; margin vertikal collapse jadi celah 12px -> 36px (naik
+   24px = setara satu baris kosong). Tab lain TIDAK berubah (hanya #peta).
+   #4 Header kartu disamakan ke 1.05rem (16.8px): "Pengeluaran kumulatif vs
+   batas jatah" SUDAH 1.05rem (#beranda #chartCard h2); "Pemasukan" +
+   "Pengeluaran" masih default h2 24px — diturunkan ke 1.05rem.
+   #3+#5 Subjudul kartu disamakan + dikecilkan ke .72rem (11.52px): "Garis
+   biru di bawah garis putus-putus..." + "Semua uang yang masuk siklus
+   ini." + "Ke mana pemasukanmu dibagi." — ketiganya <p class="sub"> tanpa
+   aturan ukuran sendiri (sebelumnya 16px warisan body). .72rem = ukuran
+   teks legend pill "Batas jatah" (#beranda #chartCard .leg span).
+   #6 Daftar transaksi (Riwayat) — HANYA font, struktur .hd TIDAK diubah
+   (Total TETAP di samping judul, koreksi ARIEF): h2 "Daftar transaksi" ->
+   1.05rem (sama seperti header kartu #4); Total #rw-total -> .85rem;
+   header tanggal .riwayat-tgl .88rem -> .85rem (.riwayat-tgl-total ikut
+   mewarisi); nama + nominal dikunci 1rem; kategori + tombol Ubah/Hapus
+   dikunci .85rem. Skala akhir: header 16.8 / primer 16 / sekunder 13.6 /
+   subjudul 11.52 — konsisten. Ellipsis nama TIDAK disentuh. ===== */
+#peta .layar-head{margin-top:36px}
+#beranda #inCard .hd h2,#beranda #outCard .hd h2{font-size:1.05rem}
+#beranda #chartCard>p.sub,#beranda #inCard .hd .sub,#beranda #outCard .hd .sub{font-size:.72rem}
+#riwayat .hd h2{font-size:1.05rem}
+#rw-total{font-size:.85rem}
+.riwayat-tgl{font-size:.85rem}
+ul.riwayat .tx-tumbuh b{font-size:1rem}
+ul.riwayat .tx-tumbuh span{font-size:.85rem}
+ul.riwayat .tx-nom{font-size:1rem}
+.tx-aksi button{font-size:.85rem}
 </style>
 </head>
 <body>
@@ -2228,10 +2261,6 @@ html[data-theme="dark"] .pp-row.aktif{background:var(--blue);border-color:var(--
           </div>
           <button class="ikon-btn tema-ikon-btn" type="button" data-tema-toggle aria-label="Ganti tema">&#9790;</button>
         </div>
-        <div class="periode-row" style="margin-top:0">
-          <label for="peta-periode">Pilih Periode</label>
-          <select id="peta-periode" aria-label="Pilih periode siklus"></select>
-        </div>
         <div class="card fade-masuk" id="peta-kosong" style="margin-top:14px" hidden>
           <div class="kosong">
             <div class="kosong-ikon">&#128188;</div>
@@ -2333,7 +2362,7 @@ html[data-theme="dark"] .pp-row.aktif{background:var(--blue);border-color:var(--
 
         <div style="margin-top:14px"><button class="btn-ghost btn-block" id="akun-keluar" type="button">Keluar</button></div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-04-dashboard-v6.23</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-05-dashboard-v6.24</p>
         <footer>
           <p><button id="reset" type="button">Reset data demo</button> &middot; <a href="index.html">Kembali ke landing page</a> &middot; <a href="privasi.html">Kebijakan Privasi</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
@@ -3971,8 +4000,7 @@ function renderBeranda(st,ref,c,v,hariAgg,arsipAktif,hero){
   function R(n){return sembunyi?"Rp \u2022\u2022\u2022":rp(n);}
   function tglSingkat(s){var d=parseISO(s);return d.getDate()+" "+BULAN[d.getMonth()];}
 
-  /* Dropdown periode di Peta + Riwayat (Insight ikut periodeLihat, tanpa dropdown sendiri — v6.22 #10). */
-  isiOpsiPeriode($("peta-periode"),st,c);
+  /* Dropdown periode di Riwayat saja (Peta + Insight ikut periodeLihat, tanpa dropdown sendiri — Peta dihapus v6.24, Insight v6.22 #10). */
   isiOpsiPeriode($("riwayat-periode"),st,c);
   /* v6.6 revisi 6: pilihan siklus di form tambah/edit transaksi. */
   isiOpsiSiklus($("r-siklus"),st,c);
@@ -4441,7 +4469,6 @@ function gantiPeriode(val){
   render();
   ulangCountUpBeranda();
 }
-$("peta-periode").addEventListener("change",function(){gantiPeriode(this.value);});
 $("riwayat-periode").addEventListener("change",function(){gantiPeriode(this.value);});
 $("ke-siklus-berjalan").addEventListener("click",function(){
   periodeLihat="berjalan";

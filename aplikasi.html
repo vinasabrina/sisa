@@ -2374,7 +2374,7 @@ ul.riwayat .tx-nom{font-size:1rem}
 
         <div style="margin-top:14px"><button class="btn-ghost btn-block" id="akun-keluar" type="button">Keluar</button></div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-05-dashboard-v6.26</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-05-dashboard-v6.27</p>
         <footer>
           <p><button id="reset" type="button">Reset data</button> &middot; <a href="index.html">Kembali ke landing page</a> &middot; <a href="privasi.html">Kebijakan Privasi</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
@@ -3356,6 +3356,7 @@ async function siapkanSb(){
    yang dipakai; TIDAK ADA service_role key di sini.
    Aturan menang: updated_at (ISO, dibandingkan sebagai angka waktu) yang
    lebih baru menang; updated_at lokal hanya naik bila isi state berubah.
+   Penghapusan memakai tombstone (v6.27 P0-2): hapusServer() menulis penanda {tombstone:true} alih-alih DELETE, supaya perangkat lain tidak membangkitkan data yang sudah dihapus. Bila server yang lebih baru mengganti data lokal, salinan lokal dicadangkan dulu + toast jujur (v6.27 P0-3).
    Rekonsiliasi awal DITUNGGU (dibatasi 5 detik) sebelum aplikasi tampil,
    supaya data perangkat lain tidak tertimpa data lokal yang lebih lama.
    Semua query memakai .retry(false): postgrest-js mengulang request gagal
@@ -3381,17 +3382,42 @@ function tandaiDirty(v){
   try{if(v)localStorage.setItem(SYNC_DIRTY_KEY,"1");else localStorage.removeItem(SYNC_DIRTY_KEY);}catch(e){}
 }
 function sinkronDirtyAda(){if(!SYNC_DIRTY_KEY)return false;try{return localStorage.getItem(SYNC_DIRTY_KEY)==="1";}catch(e){return false;}}
+/* v6.27 P0-2: tombstone — penanda "data ini sudah dihapus" yang disimpan
+   sebagai BARIS server (bukan DELETE), supaya perangkat lain yang masih
+   menyimpan salinan lokal tidak mengunggah ulang data yang sudah dihapus. */
+function barisTombstone(row){return !!(row&&row.data&&row.data.tombstone===true);}
+/* v6.27 P0-2: server menyimpan tombstone yang lebih baru — data ini sudah
+   dihapus dari perangkat lain. Hapus salinan lokal (tanpa menulis server
+   lagi) dan arahkan ke onboarding. */
+function terapkanTombstone(){
+  try{localStorage.removeItem(KEY);}catch(e){}
+  tandaiDirty(false);capLokalTerakhir=null;capTerkirim=null;
+  if(sinkronTimer){clearTimeout(sinkronTimer);sinkronTimer=null;}
+  state=null;riwayatTab="semua";editingId=null;
+  tampilToast("Data ini sudah dihapus dari perangkat lain.",{durasi:8000});
+  tampilkanOnboarding();
+}
 async function ambilServer(){
   if(!sb||!userIdAktif)return null;
   try{
     var r=await sb.from("user_data").select("data,updated_at").eq("user_id",userIdAktif).maybeSingle().retry(false);
     if(r.error)throw r.error;
-    if(r.data&&r.data.data&&typeof r.data.data.gaji==="number")return r.data;
+    /* v6.27 P0-2: kembalikan juga baris tombstone (data tanpa gaji) supaya
+       pemanggil bisa mengenalinya; baris korup (bukan tombstone, tanpa
+       gaji) tetap dianggap tidak ada seperti sebelumnya. */
+    if(r.data&&r.data.data&&typeof r.data.data==="object"&&(r.data.data.tombstone===true||typeof r.data.data.gaji==="number"))return r.data;
     return null;
   }catch(e){try{console.warn("[sinkron] ambil server gagal:",e&&e.message?e.message:e);}catch(e2){}return null;}
 }
 function terapkanServer(row){
   if(!row||!row.data||typeof row.data.gaji!=="number")return false;
+  /* v6.27 P0-3: server mengganti data lokal yang masih ada — cadangkan dulu
+     salinan lokal (edit offline bisa ikut tertimpa) dan beri tahu pengguna
+     dengan jujur. Bila isinya sama persis, tidak ada yang hilang: lewati. */
+  if(state&&capState(state)!==capState(row.data)){
+    simpanCadangan();
+    tampilToast("Data di perangkat ini diganti dengan versi lebih baru dari perangkat lain. Salinan lamamu disimpan sebagai cadangan (sisa-app-v2:cadangan).",{durasi:8000});
+  }
   state=row.data;
   normalisasiState(state);
   if(row.updated_at)state.updated_at=row.updated_at;
@@ -3400,10 +3426,14 @@ function terapkanServer(row){
   tandaiDirty(false);
   return true;
 }
+/* v6.27 P0-2: penghapusan lintas perangkat memakai TOMBSTONE, bukan DELETE —
+   baris server diganti penanda {tombstone:true, dihapusPada}, supaya
+   perangkat lain yang masih menyimpan salinan lokal tidak mengunggah ulang
+   data yang sudah dihapus. */
 async function hapusServer(){
   if(!sb||!userIdAktif)return false;
   try{
-    var r=await sb.from("user_data").delete().eq("user_id",userIdAktif).retry(false);
+    var r=await sb.from("user_data").upsert({user_id:userIdAktif,data:{tombstone:true,dihapusPada:new Date().toISOString()},updated_at:new Date().toISOString()},{onConflict:"user_id"}).retry(false);
     if(r.error)throw r.error;
     try{if(SYNC_HAPUS_KEY)localStorage.removeItem(SYNC_HAPUS_KEY);}catch(e){}
     return true;
@@ -3415,6 +3445,12 @@ async function kirimSekarang(){
   var cap=capState(state);
   try{
     var srv=await ambilServer();
+    if(srv&&barisTombstone(srv)&&srv.updated_at&&waktuStempel(srv.updated_at)>waktuStempel(state.updated_at)){
+      /* v6.27 P0-2: server menyimpan tombstone yang lebih baru — data ini
+         sudah dihapus dari perangkat lain. Hapus lokal, jangan unggah ulang. */
+      terapkanTombstone();
+      return false;
+    }
     if(srv&&srv.updated_at&&waktuStempel(srv.updated_at)>waktuStempel(state.updated_at)){
       /* Server lebih baru (diubah perangkat lain) — pakai server, jangan timpa. */
       if(terapkanServer(srv)){tampilkanApp();render();}
@@ -3440,7 +3476,11 @@ async function sinkronAwal(){
     var row=await ambilServer();
     if(row){
       var lokalBaru=state&&state.updated_at&&waktuStempel(state.updated_at)>waktuStempel(row.updated_at);
-      if(!state){ if(terapkanServer(row)){tampilkanApp();render();} }
+      if(barisTombstone(row)&&state&&!lokalBaru){
+        /* v6.27 P0-2: tombstone lebih baru — data dihapus dari perangkat lain. */
+        terapkanTombstone();
+      }
+      else if(!state){ if(terapkanServer(row)){tampilkanApp();render();} }
       else if(!lokalBaru){ if(terapkanServer(row)){tampilkanApp();render();} }
       else{ await kirimSekarang(); }
     }else if(state){
@@ -3507,7 +3547,10 @@ async function masukDenganSesi(session){
       /* Rekonsiliasi dulu (dibatasi 5 detik) sebelum tampil — data lokal
          yang lebih lama tidak boleh menimpa data server yang lebih baru. */
       await Promise.race([sinkronAwal(),new Promise(function(res){setTimeout(function(){res(null);},SYNC_TIMEOUT_MS);})]);
-      tampilkanApp();render();
+      /* v6.27 P0-2: sinkronAwal bisa mengosongkan state (tombstone dari
+         perangkat lain) — bila begitu, onboarding sudah ditampilkan oleh
+         terapkanTombstone; jangan tampilkan aplikasi dengan state kosong. */
+      if(state){tampilkanApp();render();}
     }else{
       /* Belum ada data lokal: coba server dulu (dibatasi 5 detik) supaya
          pengguna yang sudah punya data di perangkat lain tidak dilempar ke
@@ -3519,7 +3562,11 @@ async function masukDenganSesi(session){
       }else{
         try{row=await Promise.race([ambilServer(),new Promise(function(res){setTimeout(function(){res(null);},SYNC_TIMEOUT_MS);})]);}catch(e){row=null;}
       }
-      if(row&&terapkanServer(row)){tampilkanApp();render();}
+      /* v6.27 P0-2: server tombstone + lokal kosong — akun ini sudah dihapus
+         dari perangkat lain; jangan buat state baru dari tombstone, lanjut
+         onboarding (bukan dashboard kosong). */
+      if(row&&barisTombstone(row)){tampilkanOnboarding();}
+      else if(row&&terapkanServer(row)){tampilkanApp();render();}
       else if(onboardingSudahSelesai()){state=buatStateOb(0,hariIni().getDate(),0,0,0);save();tampilkanApp();render();}
       else tampilkanOnboarding();
       sinkronSiap=true;
@@ -6337,7 +6384,7 @@ $("profil-simpan-nama").addEventListener("click",function(){
 });
 
 /* ---------- Hapus akun (Pengaturan profil, 27 Nov 2026, maunya Client) ----------
-   Menghapus SEMUA data pengguna (baris user_data di server + salinan lokal),
+   Menghapus SEMUA data pengguna (tombstone di server + salinan lokal),
    lalu keluar ke layar masuk. Pola konfirmasi 2 ketuk mengikuti Reset.
    Akun auth di Supabase TIDAK bisa dihapus dari sisi klien (butuh service
    role — hanya lewat Edge Function); bila email yang sama masuk lagi, ia
@@ -6349,7 +6396,7 @@ $("hapus-batal").addEventListener("click",function(){$("hapus-pilihan").hidden=t
 $("hapus-ya").addEventListener("click",async function(){
   var btn=$("hapus-ya");
   btn.disabled=true;btn.textContent="Menghapus…";
-  /* Hapus baris server dulu (bila offline, tandai agar dihapus saat online —
+  /* Tulis tombstone ke server dulu (bila offline, tandai agar ditulis saat online —
      pola yang sama seperti Reset "Mulai kosong"; dibatasi 5 detik). */
   if(userIdAktif){
     try{if(SYNC_HAPUS_KEY)localStorage.setItem(SYNC_HAPUS_KEY,"1");}catch(e){}

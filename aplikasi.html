@@ -1782,6 +1782,61 @@ ul.riwayat .tx-nom{font-size:1rem}
 .fab.buka svg{transform:rotate(45deg)}
 .fab.buka:active{transform:scale(.92)}
 @media(min-width:1024px){.fab{display:none}}
+
+/* ===== v6.29 — PILL GOOGLE + NAPAS BUTTON + SAPAAN + ONBOARDING GELAP
+   (5 Des 2026, ARIEF: "google taruh di samping kanan" + "button terlalu
+   mepet, terapkan untuk semua button" + "sapaan Halo, NAI tidak kelihatan"
+   + "onboarding di mode gelap bingkai gelap"). ===== */
+/* 1) Pill "Google" ke kanan kartu Profil: .sk-profil jadi space-between;
+   blok nama+email (flex:1, min-width:0) di kiri, pill di kanan, sejajar
+   vertikal (align-items:center sudah ada); jarak ke tepi kanan kartu =
+   padding kartu 18px. */
+#sinkron .sk-profil{justify-content:space-between}
+#sinkron .sk-profil-teks{flex:1;min-width:0}
+#sinkron .sk-profil-email{overflow-wrap:anywhere}
+#sinkron #sk-provider-wrap{flex:none;margin-top:0}
+/* 2) Button jangan mepet — napas 12px (standar jarak aplikasi: .msg 12px,
+   .btn-kembali-v66 12px bawah, #sk-masuk 12px). Hanya yang menempel
+   langsung pada input/teks di atasnya; yang sudah berjarak (12px/14px/
+   10px spacer, .acts inline 12px, .banner .row 12px, .addrow 10px,
+   flex gap #quickCard 12px, auth-btn 16px/10px) TIDAK diubah. */
+input + .btn, input + .btn-ghost, input + .btn-bahaya{margin-top:12px}
+input + .row{margin-top:12px}
+p.sub + .acts, p.msg + .acts{margin-top:12px}
+p.sub + .row{margin-top:12px}
+#hapus-sheet-teks + .row{margin-top:12px}
+#beranda #quickCard #quick-ocr{margin-top:10px}
+/* 3) Sapaan hero Beranda: lebih besar + var(--ink) supaya kontras di mode
+   terang (#0E1E33 di #EAF1FE) DAN mode gelap (#E6EEFB di #081226).
+   JANGAN warna gelap hardcoded — hilang di mode gelap. */
+#beranda .hero-salam{color:var(--ink);font-size:1.15rem;font-weight:700}
+/* 4) Onboarding mode gelap: section terang menutup seluruh area konten
+   (margin negatif menutup padding .konten + min-height viewport;
+   radius 0 supaya tidak ada gelap mengintip di sudut). Hanya di
+   [data-theme="dark"] — mode terang tidak berubah. Sidebar tidak disentuh
+   (tetap gelap by design; section hanya menutup .konten). */
+html[data-theme="dark"] #onboarding{margin:-14px -16px -128px;border-radius:0;
+  min-height:100vh;min-height:100dvh}
+@media(min-width:1024px){
+  html[data-theme="dark"] #onboarding{margin:-28px -36px -64px}
+}
+
+/* 5) Peta Uang 2x2 Beranda: kartu jadi flex column, bar Total di-pin ke
+   bawah (margin-top:auto) supaya Total pemasukan sejajar Total pengeluaran;
+   di #alloc, bar+legenda dipusatkan vertikal (bar margin-top:auto,
+   legenda margin-bottom:auto). #cats TIDAK di-flex (baris .cat mengandalkan
+   margin collapsing blok). Hanya layout — angka/teks/warna/rumus tidak berubah. */
+#beranda #inCard,#beranda #outCard,#beranda #alloc{display:flex;flex-direction:column}
+#beranda #inCard>.tot,#beranda #outCard>.tot{margin-top:auto}
+#beranda #alloc>.alokasi-bar{margin-top:auto}
+#beranda #alloc>.leg{margin-bottom:auto}
+/* 5b) Saat kartu menumpuk (<=760px, .two jadi 1 kolom) tidak ada ruang bebas
+   untuk diserap margin auto (=0) — kembalikan margin alami: .tot 8px,
+   .alokasi-bar 12px, supaya bar tidak menempel pada teks di atasnya. */
+@media(max-width:760px){
+  #beranda #inCard>.tot,#beranda #outCard>.tot{margin-top:8px}
+  #beranda #alloc>.alokasi-bar{margin-top:12px}
+}
 </style>
 </head>
 <body>
@@ -2195,10 +2250,10 @@ ul.riwayat .tx-nom{font-size:1rem}
           <label for="f-qris">Bukti QRIS (opsional)</label>
           <input id="f-qris" type="file" accept="image/*">
           <p class="hint" style="margin:6px 0 0">Unggah foto struk/bukti bayar QRIS sebagai bukti. Nominal &amp; merchant tetap kamu cek sendiri sebelum simpan.</p>
-          <div id="f-qris-preview" style="margin-top:8px" hidden><img id="f-qris-img" alt="Bukti QRIS" style="max-width:100%;border-radius:8px;border:1px solid var(--line)"><button class="btn-ghost" type="button" id="f-qris-hapus" style="margin-top:6px">Hapus bukti</button></div>
+          <div id="f-qris-preview" style="margin-top:8px" hidden><img id="f-qris-img" alt="Bukti QRIS" style="max-width:100%;border-radius:8px;border:1px solid var(--line)"><button class="btn-ghost" type="button" id="f-qris-hapus" style="margin-top:10px">Hapus bukti</button></div>
           <p class="hint" id="f-pratinjau" style="margin-top:14px"></p>
-          <button class="btn btn-block" type="submit" id="f-simpan" style="margin-top:8px">Simpan</button>
-          <button class="btn-ghost btn-block" type="button" id="f-batal" hidden>Batalkan ubahan</button>
+          <button class="btn btn-block" type="submit" id="f-simpan" style="margin-top:12px">Simpan</button>
+          <button class="btn-ghost btn-block" type="button" id="f-batal" hidden style="margin-top:10px">Batalkan ubahan</button>
           <p class="msg" id="f-pesan" role="status" aria-live="polite"></p>
           <p class="hint" style="text-align:center;margin:10px 0 0">Nominal cepat, kategori, Simpan: 3 ketukan.</p>
         </form>
@@ -2404,7 +2459,7 @@ ul.riwayat .tx-nom{font-size:1rem}
 
         <div style="margin-top:14px"><button class="btn-ghost btn-block" id="akun-keluar" type="button">Keluar</button></div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-05-dashboard-v6.28</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-05-dashboard-v6.29</p>
         <footer>
           <p><button id="reset" type="button">Reset data</button> &middot; <a href="index.html">Kembali ke landing page</a> &middot; <a href="privasi.html">Kebijakan Privasi</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
@@ -2614,11 +2669,11 @@ ul.riwayat .tx-nom{font-size:1rem}
           <h3>Profil</h3>
           <div class="sk-profil">
             <img id="sk-avatar" class="sk-avatar" alt="Foto profil" hidden>
-            <div>
+            <div class="sk-profil-teks">
               <div class="sk-profil-nama" id="sk-nama">—</div>
               <span class="sk-profil-email" id="sk-profil-email">—</span>
-              <div style="margin-top:6px" id="sk-provider-wrap"><span class="chip on" id="sk-provider" style="cursor:default">—</span></div>
             </div>
+            <div id="sk-provider-wrap"><span class="chip on" id="sk-provider" style="cursor:default">—</span></div>
           </div>
           <p class="hint" id="sk-profil-demo" hidden>Masuk untuk menyimpan datamu di akun.</p>
           <button class="btn btn-block" id="sk-masuk" type="button" hidden style="margin-top:12px">Masuk / Daftar</button>
@@ -3405,7 +3460,12 @@ var SYNC_DIRTY_KEY=null;
 var SYNC_HAPUS_KEY=null;
 var SYNC_DEBOUNCE_MS=1000;
 var SYNC_TIMEOUT_MS=5000;
-function capState(st){try{return JSON.stringify(st,function(k,v){return k==="updated_at"?undefined:v;});}catch(e){return null;}}
+/* v6.29 item 6 — cap KANONIK: key objek diurutkan abjad di semua level dan
+   updated_at diabaikan. Kolom data jsonb di Supabase mengurutkan ulang key
+   saat menyimpan, jadi JSON.stringify mentah akan selalu "berbeda" meski
+   isinya sama persis (pemicu toast palsu saat pindah tab). Urutan ARRAY
+   dipertahankan (urutan transaksi/kategori bermakna). */
+function capState(st){try{return JSON.stringify(st,function(k,v){if(k==="updated_at")return undefined;if(v&&typeof v==="object"&&!Array.isArray(v)){var o={};Object.keys(v).sort().forEach(function(kk){o[kk]=v[kk];});return o;}return v;});}catch(e){return null;}}
 function waktuStempel(s){var t=Date.parse(s||"");return isNaN(t)?0:t;}
 function tandaiDirty(v){
   if(!SYNC_DIRTY_KEY)return;
@@ -3439,12 +3499,38 @@ async function ambilServer(){
     return null;
   }catch(e){try{console.warn("[sinkron] ambil server gagal:",e&&e.message?e.message:e);}catch(e2){}return null;}
 }
+/* v6.29 item 6 — bandingkan isi lokal vs server secara KANONIK (key diurutkan,
+   updated_at diabaikan) SETELAH normalisasi kedua sisi: salinan server lama
+   (seed/onboarding) tidak punya field default normalisasiState (mintaGajiBaru,
+   tagihanSiklus, targetSiklus, pengingat, pengingatTutup, privasi, ocrStats),
+   jadi tanpa normalisasi perbandingan selalu "berbeda" meski isi sama. */
+function kontenSamaDenganServer(lokal,srvData){
+  if(!lokal||!srvData)return false;
+  try{
+    var a=JSON.parse(JSON.stringify(lokal));
+    var b=JSON.parse(JSON.stringify(srvData));
+    normalisasiState(a);normalisasiState(b);
+    return capState(a)===capState(b);
+  }catch(e){return false;}
+}
+/* v6.29 item 6 — samakan stempel lokal dengan server tanpa mengganti isi,
+   tanpa toast, tanpa cadangan (dipakai bila isi sama persis). */
+function samakanStempelServer(row){
+  if(row&&row.updated_at&&state){
+    state.updated_at=row.updated_at;
+    simpanLokal();
+    capTerkirim=capLokalTerakhir;
+    tandaiDirty(false);
+  }
+}
 function terapkanServer(row){
   if(!row||!row.data||typeof row.data.gaji!=="number")return false;
   /* v6.27 P0-3: server mengganti data lokal yang masih ada — cadangkan dulu
      salinan lokal (edit offline bisa ikut tertimpa) dan beri tahu pengguna
-     dengan jujur. Bila isinya sama persis, tidak ada yang hilang: lewati. */
-  if(state&&capState(state)!==capState(row.data)){
+     dengan jujur. Bila isinya sama persis, tidak ada yang hilang: lewati.
+     v6.29 item 6: "sama persis" diukur kanonik + normalisasi (lihat
+     kontenSamaDenganServer) — jsonb + field default bukan perbedaan isi. */
+  if(state&&!kontenSamaDenganServer(state,row.data)){
     simpanCadangan();
     tampilToast("Data di perangkat ini diganti dengan versi lebih baru dari perangkat lain. Salinan lamamu disimpan sebagai cadangan (sisa-app-v2:cadangan).",{durasi:8000});
   }
@@ -3482,7 +3568,10 @@ async function kirimSekarang(){
       return false;
     }
     if(srv&&srv.updated_at&&waktuStempel(srv.updated_at)>waktuStempel(state.updated_at)){
-      /* Server lebih baru (diubah perangkat lain) — pakai server, jangan timpa. */
+      /* Server lebih baru (diubah perangkat lain) — pakai server, jangan timpa.
+         v6.29 item 6: bila isinya sama persis, lewati penggantian + toast
+         (samakan stempel diam-diam saja). */
+      if(kontenSamaDenganServer(state,srv.data)){samakanStempelServer(srv);return false;}
       if(terapkanServer(srv)){tampilkanApp();render();}
       return false;
     }
@@ -3506,12 +3595,23 @@ async function sinkronAwal(){
     var row=await ambilServer();
     if(row){
       var lokalBaru=state&&state.updated_at&&waktuStempel(state.updated_at)>waktuStempel(row.updated_at);
+      /* v6.29 item 6: server "lebih baru" = updated_at server STRICTLY lebih
+         besar. Setelah sinkron sukses, stempel lokal == stempel server (server
+         menyimpan string yang dikirim app), jadi kesamaan stempel BUKAN bukti
+         server lebih baru — jangan timpa lokal karenanya. Seri/imbang =
+         lokal menang (unggah), bukan unduh. */
+      var serverBaru=state&&row.updated_at&&waktuStempel(row.updated_at)>waktuStempel(state.updated_at);
       if(barisTombstone(row)&&state&&!lokalBaru){
         /* v6.27 P0-2: tombstone lebih baru — data dihapus dari perangkat lain. */
         terapkanTombstone();
       }
       else if(!state){ if(terapkanServer(row)){tampilkanApp();render();} }
-      else if(!lokalBaru){ if(terapkanServer(row)){tampilkanApp();render();} }
+      else if(serverBaru){
+        /* Server lebih baru: ganti lokal HANYA bila isinya benar-benar berbeda
+           (kanonik + normalisasi). Bila isi sama, lewati penggantian + toast. */
+        if(kontenSamaDenganServer(state,row.data)){samakanStempelServer(row);}
+        else if(terapkanServer(row)){tampilkanApp();render();}
+      }
       else{ await kirimSekarang(); }
     }else if(state){
       await kirimSekarang();

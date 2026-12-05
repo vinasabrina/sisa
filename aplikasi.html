@@ -380,10 +380,7 @@ ul.riwayat .tx-nom.in{color:var(--green)}
 .bottomnav a svg{width:20px;height:20px;flex:none;transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
 .bottomnav a.on svg{transform:scale(1.18)}
 .bottomnav a.on{color:var(--blue);background:transparent}
-#nav-notch{position:absolute;top:-4px;left:0;width:8px;height:8px;border-radius:50%;background:var(--blue);pointer-events:none;
-  transition:left .45s cubic-bezier(.3,1.4,.4,1),opacity .2s ease;z-index:2;opacity:0;
-  box-shadow:0 2px 6px rgba(15,23,42,.25)}
-#nav-notch.tanpa-anim{transition:none}
+/* v6.30: dot notch v6.0 diganti bump + lingkaran T2 (blok v6.30 di akhir style). */
 /* v6.12: biarkan browser menangani scroll vertikal secara native (pan-y)
    supaya geser diagonal tidak "macet" menunggu JS; geser horizontal tetap
    ditangani JS untuk pindah tab. */
@@ -1837,6 +1834,57 @@ html[data-theme="dark"] #onboarding{margin:-14px -16px -128px;border-radius:0;
   #beranda #inCard>.tot,#beranda #outCard>.tot{margin-top:8px}
   #beranda #alloc>.alokasi-bar{margin-top:12px}
 }
+
+/* ===== v6.30 — ANIMASI BAR BAWAH T2 "Lekuk Melengkung" + GRAFIK G1
+   (5 Des 2026, ARIEF pilih T2 13:30 + grafik G1 13:31; riset di
+   verif/riset-animasi-bar-bawah-wow.md). WARNA TETAP — tanpa ganti warna
+   background per tab. Perbaikan bounce v6.7 (overflow-x:clip) TETAP. */
+/* T2: bump = lekuk melengkung di tepi atas bar (SVG hill 72x18, digeser via
+   transform). Fill SAMA dengan background bar (kaca .85 terang / .88 gelap)
+   supaya lekuk menyatu dengan bar. */
+#nav-bump{position:absolute;left:0;top:-18px;width:72px;height:18px;pointer-events:none;z-index:0;opacity:0;
+  transition:transform .45s cubic-bezier(.3,1.4,.4,1),opacity .2s ease}
+#nav-bump svg{width:100%;height:100%;display:block}
+#nav-bump path{fill:rgb(255 255 255/.85)}
+html[data-theme="dark"] #nav-bump path{fill:rgb(10 22 48/.88)}
+#nav-bump.tanpa-anim{transition:none}
+/* T2: lingkaran biru tempat ikon aktif naik. 44px; pusatnya di ikon yang
+   terangkat (top -20px = pusat 2px di bawah tepi .nav-in = 6px di bawah
+   tepi bar, sama dengan pusat ikon terangkat). */
+#nav-circle{position:absolute;left:0;top:-20px;width:44px;height:44px;border-radius:50%;background:var(--blue);pointer-events:none;z-index:0;opacity:0;
+  transition:transform .45s cubic-bezier(.3,1.4,.4,1),opacity .2s ease;
+  box-shadow:0 6px 16px rgb(29 78 216/.45)}
+#nav-circle.tanpa-anim{transition:none}
+/* T2: ikon aktif terangkat 14px ke dalam lingkaran (pusat ikon dari 20px
+   jadi 6px di bawah tepi bar; bawah lingkaran 28px < label 31px — label
+   TIDAK tertutup). Transisi disamakan .45s dengan bump/lingkaran. */
+.bottomnav a svg{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+.bottomnav a.on svg{transform:translateY(-14px) scale(1.18)}
+/* T2: ikon aktif tergambar sendiri (stroke draw). Panjang path ikon Sisa
+   <70 unit semua, jadi dasharray 70 menutup penuh lalu tergambar. */
+.bottomnav a.on svg path,.bottomnav a.on svg circle{stroke-dasharray:70;stroke-dashoffset:70;animation:nav-ikon-gambar .45s ease .05s forwards}
+@keyframes nav-ikon-gambar{to{stroke-dashoffset:0}}
+/* G1: garis biru tergambar (pathLength=1), gradien memudar masuk, garis
+   batas coklat di-wipe (tetap putus-putus), dot akhir pop. */
+#beranda-chart .chart-garis{stroke-dasharray:1;stroke-dashoffset:1;animation:chart-garis 1s ease-in-out .05s forwards}
+@keyframes chart-garis{to{stroke-dashoffset:0}}
+#beranda-chart .chart-isi{opacity:0;animation:chart-isi .7s ease .65s forwards}
+@keyframes chart-isi{to{opacity:1}}
+#beranda-chart .chart-batas{clip-path:inset(0 100% 0 0);animation:chart-wipe .8s ease .4s forwards}
+@keyframes chart-wipe{to{clip-path:inset(0 0 0 0)}}
+#beranda-chart .chart-dot{transform:scale(0);transform-box:fill-box;transform-origin:center;animation:chart-pop .45s cubic-bezier(.34,1.56,.64,1) .95s forwards}
+@keyframes chart-pop{to{transform:scale(1)}}
+/* v6.30: hormati prefers-reduced-motion — lompat ke keadaan akhir. */
+@media (prefers-reduced-motion:reduce){
+  #nav-bump,#nav-circle,.bottomnav a svg{transition:none!important}
+  .bottomnav a.on svg path,.bottomnav a.on svg circle{animation:none!important;stroke-dashoffset:0}
+  #beranda-chart .chart-garis,#beranda-chart .chart-isi,#beranda-chart .chart-batas,#beranda-chart .chart-dot{animation:none!important}
+  #beranda-chart .chart-garis{stroke-dashoffset:0}
+  #beranda-chart .chart-isi{opacity:1}
+  #beranda-chart .chart-batas{clip-path:none}
+  #beranda-chart .chart-dot{transform:scale(1)}
+}
+
 </style>
 </head>
 <body>
@@ -2459,7 +2507,7 @@ html[data-theme="dark"] #onboarding{margin:-14px -16px -128px;border-radius:0;
 
         <div style="margin-top:14px"><button class="btn-ghost btn-block" id="akun-keluar" type="button">Keluar</button></div>
 
-        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-05-dashboard-v6.29</p>
+        <p class="versi-app" id="versi-app">Versi aplikasi: 2026-12-05-dashboard-v6.30</p>
         <footer>
           <p><button id="reset" type="button">Reset data</button> &middot; <a href="index.html">Kembali ke landing page</a> &middot; <a href="privasi.html">Kebijakan Privasi</a></p>
           <div class="reset-pilihan" id="reset-pilihan" hidden>
@@ -2766,7 +2814,8 @@ html[data-theme="dark"] #onboarding{margin:-14px -16px -128px;border-radius:0;
      terlihat penuh di 360px. Tombol profil di header HP tetap ada. -->
 <nav id="bottomnav" class="bottomnav" aria-label="Menu utama" hidden>
   <div class="nav-in">
-    <span id="nav-notch" aria-hidden="true"></span>
+    <span id="nav-bump" aria-hidden="true"><svg viewBox="0 0 72 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0,18 C12,2 24,0 36,0 C48,0 60,2 72,18 Z"/></svg></span>
+    <span id="nav-circle" aria-hidden="true"></span>
     <a href="#beranda" data-tab="beranda" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10H3z"/></svg>Beranda</a>
     <a href="#riwayat" data-tab="riwayat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5l3 2M3 12a9 9 0 1 0 3-6.7"/></svg>Riwayat</a>
     <a href="#peta" data-tab="peta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Peta Uang &amp; Insight</a>
@@ -4383,10 +4432,13 @@ function gambarGrafikBeranda(v){
     var bHari=(v.mode==="berjalan"&&bi===n-1)?fair*(n-1):fair*(bi+1);
     ptsBatas.push(X(bi).toFixed(1)+" "+Y(bHari).toFixed(1));
   }
-  s+='<path d="M'+ptsBatas.join(" L")+'" fill="none" stroke="#B26A00" stroke-width="1.5" stroke-dasharray="5 4"/>';
+  var areaD="M"+X(0).toFixed(1)+" "+Y(kum[0]).toFixed(1)+" "+kum.map(function(a,i){return "L"+X(i).toFixed(1)+" "+Y(a).toFixed(1);}).join(" ")+" L"+X(n-1).toFixed(1)+" "+(H-PB)+" L"+X(0).toFixed(1)+" "+(H-PB)+" Z";
+  s+='<defs><linearGradient id="chart-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563EB" stop-opacity=".22"/><stop offset="1" stop-color="#2563EB" stop-opacity="0"/></linearGradient></defs>';
+  s+='<path class="chart-isi" d="'+areaD+'" fill="url(#chart-grad)"/>';
+  s+='<path class="chart-batas" d="M'+ptsBatas.join(" L")+'" fill="none" stroke="#B26A00" stroke-width="1.5" stroke-dasharray="5 4"/>';
   var pts=kum.map(function(a,i){return X(i).toFixed(1)+","+Y(a).toFixed(1);}).join(" ");
-  s+='<polyline points="'+pts+'" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
-  s+='<circle cx="'+X(n-1)+'" cy="'+Y(jalan)+'" r="4" fill="#1D4ED8"/>';
+  s+='<polyline class="chart-garis" points="'+pts+'" pathLength="1" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  s+='<circle class="chart-dot" cx="'+X(n-1)+'" cy="'+Y(jalan)+'" r="4" fill="#1D4ED8"/>';
   var ticks=[0,Math.floor((n-1)/3),Math.floor(2*(n-1)/3),n-1];
   ticks.forEach(function(i,ti){
     var anchor=ti===0?"start":(ti===ticks.length-1?"end":"middle");
@@ -6621,24 +6673,27 @@ var arahToken=0;
 /* Indikator pill tab aktif — bergeser mengikuti tab yang dipilih. */
 /* Indikator pill tab aktif — mengikuti tab yang dipilih di sidebar
    (vertikal di desktop, horizontal di HP). */
-/* v6.0: notch melayang (Floating Notch) di atas tab aktif — biru, bukan hijau. */
+/* v6.30: T2 Lekuk Melengkung — bump + lingkaran biru menggantikan dot notch
+   v6.0. Digerakkan via transform (BUKAN left) supaya tidak melebarkan
+   dokumen (perbaikan bounce v6.7: overflow-x:clip). Warna tetap. */
 function posisiNotch(anim){
-  var dot=$("nav-notch");
-  if(!dot)return;
+  var bump=$("nav-bump"), ling=$("nav-circle");
+  if(!bump||!ling)return;
   var nav=$("bottomnav");
-  if(!nav||nav.hidden||window.innerWidth>=1024){dot.style.opacity="0";return;}
+  if(!nav||nav.hidden||window.innerWidth>=1024){bump.style.opacity="0";ling.style.opacity="0";return;}
   var aktif=null;
   nav.querySelectorAll("a[data-tab]").forEach(function(a){if(a.classList.contains("on"))aktif=a;});
-  if(!aktif){dot.style.opacity="0";return;}
-  dot.style.opacity="1";
-  var cx=aktif.offsetLeft+aktif.offsetWidth/2-4;
+  if(!aktif){bump.style.opacity="0";ling.style.opacity="0";return;}
+  var cx=aktif.offsetLeft+aktif.offsetWidth/2;
   var kurangGerak=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if(!anim||kurangGerak)dot.classList.add("tanpa-anim");
-  dot.style.left=cx+"px";
+  if(!anim||kurangGerak){bump.classList.add("tanpa-anim");ling.classList.add("tanpa-anim");}
+  bump.style.opacity="1";ling.style.opacity="1";
+  bump.style.transform="translateX("+(cx-36)+"px)";
+  ling.style.transform="translateX("+(cx-22)+"px)";
   if(!anim||kurangGerak){
-    void dot.offsetWidth;
-    dot.classList.remove("tanpa-anim");
-  } /* v6.12: bounce notch 450ms dihapus — dot cukup bergeser lewat transisi left .45s; bounce menunda settled. */
+    void bump.offsetWidth;
+    bump.classList.remove("tanpa-anim");ling.classList.remove("tanpa-anim");
+  }
 }
 function posisiPill(anim){
   posisiNotch(anim);
